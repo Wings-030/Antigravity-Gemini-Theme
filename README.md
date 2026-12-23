@@ -12,7 +12,7 @@ A paired **Dark & Light** starry Gemini UI theme plugin for **Google Antigravity
 ## Preview / 效果预览
 
 <p align="center">
-  <img src="previews/chibi-pet-showcase.gif" alt="Animated Chibi Gemini Catgirl and Floating Star-Spirit Pet" width="420" />
+  <img src="previews/chibi-pet-showcase.gif" alt="Animated Chibi Gemini Catgirl and Floating Star-Spirit Pet Patrolling Across the Composer" width="600" />
 </p>
 
 | Dark Mode (`Gemini Starlight`) | Light Mode (`Gemini Starlight`) |
@@ -26,10 +26,16 @@ A paired **Dark & Light** starry Gemini UI theme plugin for **Google Antigravity
 ## Features / 特性
 
 - **Paired Dark & Light Modes** (`Gemini Starlight`): Switch seamlessly between deep midnight cosmos (`#0b0e1d`) and airy pastel lavender twilight (`#f6f5fa`) under one unified preset name.
-- **Full Surface Coverage**:
-  - **Home (`wallpapers.home`)**: 32-frame animated `.webp` featuring watercolor starry nebula edges, twinkling four-pointed Gemini stars, and the animated chibi Gemini Catgirl + bouncing star-spirit pet.
+- **Full Surface Coverage & Desktop-Pet Patrol Animation (`v1.0.0`)**:
+  - **Chat Column (`wallpapers.chatColumn`)**: Aspect-ratio-safe animated `.svg` (`preserveAspectRatio="xMidYMax meet"`) anchored directly along the top edge of your chat composer. Features an **18-second seamless 6-act desktop-pet patrol** across the input box with **12 custom chibi sprites** (8 catgirl poses + 4 star-spirit pet poses):
+    1. **Rightward Patrol Run** — Catgirl jogs cheerfully from left to right across the composer while her floating star-spirit pet zooms behind her.
+    2. **Cozy Laptop Coding** — Stops on the right to type on her glowing Gemini star laptop with playful winks.
+    3. **Starry Celebration** — Joyful hop and proudly holding up a glowing four-pointed Gemini star.
+    4. **Leftward Patrol Run** — Turns around (keeping canonical heterochromatic eyes!) and jogs back across the composer chasing her zooming pet.
+    5. **Cozy Stretch & Nap** — Stops on the left for a cute `> ▽ <` stretch while her pet curls into a blissful sleepy mochi loaf (`u ω u`).
+    6. **Joyful Finale** — Perks up with a happy hop and cheerful peace sign before patrolling again!
+  - **Home (`wallpapers.home`)**: 60-frame animated `.webp` featuring watercolor starry nebula edges, twinkling four-pointed Gemini stars, and the patrolling chibi Gemini Catgirl + bouncing star-spirit pet.
   - **Chat Background (`wallpapers.chat`)**: Watercolor starry nebula framing the left/right edges with a clean, distraction-free center for maximum reading comfort.
-  - **Chat Column (`wallpapers.chatColumn`)**: Aspect-ratio-safe animated `.svg` (`preserveAspectRatio="xMidYMax meet"`) anchored directly above the chat composer, cycling smoothly between cozy star-laptop typing, playful winking, joyful hopping, and peace-sign poses alongside her bobbing, squishing star-slime pet.
 - **Accessible & Readable**:
   - All body text, primary controls, links, status tokens, and code comments meet or exceed **WCAG AA** contrast ratios.
   - Respects `@media (prefers-reduced-motion: reduce)` in SVG animations.
