@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E1B4B"/>
+      <stop offset="50%" stop-color="#131633"/>
+      <stop offset="100%" stop-color="#0B0E1D"/>
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#67E8F9"/>
+      <stop offset="50%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#F472B6"/>
+    </linearGradient>
+    <linearGradient id="starGrad" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#7DD3FC"/>
+      <stop offset="45%" stop-color="#9B8CFF"/>
+      <stop offset="100%" stop-color="#F472B6"/>
+    </linearGradient>
+    <linearGradient id="earGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8B7CF6"/>
+      <stop offset="100%" stop-color="#5B4BC4"/>
+    </linearGradient>
+    <linearGradient id="innerEar" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F9A8D4"/>
+      <stop offset="100%" stop-color="#E879F9"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="52%" r="42%">
+      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.45"/>
+      <stop offset="60%" stop-color="#38BDF8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0B0E1D" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 10% empty margin baked in: badge sits inside 26..230 -->
+  <rect x="26" y="26" width="204" height="204" rx="52" fill="url(#bgGrad)" stroke="url(#ringGrad)" stroke-width="5"/>
+  <circle cx="128" cy="132" r="82" fill="url(#glow)"/>
+
+  <!-- Subtle starry dust -->
+  <circle cx="62" cy="70" r="2.2" fill="#E0E7FF" opacity="0.8"/>
+  <circle cx="196" cy="76" r="1.8" fill="#67E8F9" opacity="0.85"/>
+  <circle cx="66" cy="186" r="2" fill="#F9A8D4" opacity="0.75"/>
+  <circle cx="190" cy="188" r="2.4" fill="#FDE68A" opacity="0.85"/>
+
+  <!-- Cute Cat Ears perched behind/above the Gemini star -->
+  <!-- Left ear -->
+  <path d="M 74 102 L 62 54 Q 60 46 68 49 L 112 78 Z" fill="url(#earGrad)" stroke="#E0E7FF" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 79 94 L 72 63 L 101 81 Z" fill="url(#innerEar)" opacity="0.9"/>
+  <!-- Right ear -->
+  <path d="M 182 102 L 194 54 Q 196 46 188 49 L 144 78 Z" fill="url(#earGrad)" stroke="#E0E7FF" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 177 94 L 184 63 L 155 81 Z" fill="url(#innerEar)" opacity="0.9"/>
+
+  <!-- Central Iridescent 4-pointed Gemini Star -->
+  <path d="M 128 74
+           C 134 114, 144 124, 184 130
+           C 144 136, 134 146, 128 186
+           C 122 146, 112 136, 72 130
+           C 112 124, 122 114, 128 74 Z"
+        fill="url(#starGrad)" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round"/>
+
+  <!-- Heterochromatic cute sparkle eyes inside star center! (pink left, gold right) -->
+  <circle cx="117" cy="131" r="4.8" fill="#F43F5E"/>
+  <circle cx="115.5" cy="129.3" r="1.8" fill="#FFFFFF"/>
+  <circle cx="139" cy="131" r="4.8" fill="#F59E0B"/>
+  <circle cx="137.5" cy="129.3" r="1.8" fill="#FFFFFF"/>
+  <!-- Cute tiny cat mouth -->
+  <path d="M 123 137 Q 125.5 140 128 137.5 Q 130.5 140 133 137" fill="none" stroke="#1E1B4B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Mini gold sparkle accent -->
+  <path d="M 186 102 C 187.5 110, 190 112.5, 198 114 C 190 115.5, 187.5 118, 186 126 C 184.5 118, 182 115.5, 174 114 C 182 112.5, 184.5 110, 186 102 Z" fill="#FDE68A"/>
+  <path d="M 70 148 C 71 153, 73 155, 78 156 C 73 157, 71 159, 70 164 C 69 159, 67 157, 62 156 C 67 155, 69 153, 70 148 Z" fill="#67E8F9"/>
+</svg>
