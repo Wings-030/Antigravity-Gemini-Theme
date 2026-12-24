@@ -49,12 +49,12 @@ export function foot(i,side,depth){
   const lift=[0,0,0,0,0,0,0,0,0,3.1,6.2,8.3,7.8,6.2,4,1.8][i]
   return [(side?74:81)+ahead[i],floor-depth[side](pitch)-lift,pitch]
 }
-function leg(i,side,hipY,depth){
+function leg(i,side,hipY,depth,pose){
   const {knee,ankle}=legs[side]
-  const [x,y,pitch]=foot(i,side,depth)
+  const [x,y,pitch]=pose?.feet[side] ?? foot(i,side,depth)
   const dx=x-(side?74:81), dy=y-hipY
   // Angular offset from the hip-to-ankle ray. Flex on load and during recovery.
-  const flex=[2,5,8,9,8,6,4,2,2,7,14,19,21,18,13,6][i]
+  const flex=pose?.flex ?? [2,5,8,9,8,6,4,2,2,7,14,19,21,18,13,6][i]
   const a=atan2(dx,dy)-flex*rad
   const length=legScale*hypot(knee-ankle,195)
   const kx=x-length*sin(a), ky=y-length*cos(a)
@@ -71,12 +71,12 @@ function pose(i){
   const lean=.78*sin(2*t-.5)+1.18*cos(t)
   return {t,cx,cy,lean}
 }
-export function bodyTransform(i){
-  const {cx,cy,lean}=pose(i)
+export function bodyTransform(i,override){
+  const {cx,cy,lean}=override ?? pose(i)
   return `translate(${cx+5} ${cy}) rotate(${lean}) scale(${bodyScale}) translate(${-pivot[0]} ${-pivot[1]})`
 }
-export function render(i,model,size,depth,body){
-  const {t,cx,cy,lean}=pose(i)
+export function render(i,model,size,depth,body,override){
+  const {t,cx,cy,lean}=override ?? pose(i)
   const swing=cos(t-.30)
   const joint=(x,y)=>{
     const dx=(x-pivot[0])*bodyScale,dy=(y-pivot[1])*bodyScale
@@ -87,14 +87,14 @@ export function render(i,model,size,depth,body){
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${size}" height="${size}" viewBox="0 0 148 148">
     <defs>${masks}<image id="model" width="1254" height="1254" xlink:href="data:image/png;base64,${model}"/></defs>
     <g transform="translate(5 0)">
-    ${part('tail',cx-5,cy+4,1140,1026,.146,-11+9*sin(t-1.15)+2.2*sin(2*t-.5))}
-    ${part('rightArm',bx,by,969,514,.121,32-29*swing)}
-    ${leg((i+8)%16,0,cy,depth)}
-    ${leg(i,1,cy,depth)}
+    ${part('tail',cx-5,cy+4,1140,1026,.146,override?.tail ?? -11+9*sin(t-1.15)+2.2*sin(2*t-.5))}
+    ${part('rightArm',bx,by,969,514,.121,override?.far ?? 32-29*swing)}
+    ${leg((i+8)%16,0,cy,depth,override)}
+    ${leg(i,1,cy,depth,override)}
     </g>
-    <image transform="${bodyTransform(i)}" width="1254" height="1254" xlink:href="data:image/png;base64,${body}"/>
+    <image transform="${bodyTransform(i,override)}" width="1254" height="1254" xlink:href="data:image/png;base64,${body}"/>
     <g transform="translate(5 0)">
-    ${part('leftArm',ax,ay,1049,190,.113,-51+43*swing)}
+    ${part('leftArm',ax,ay,1049,190,.113,override?.near ?? -51+43*swing)}
     </g>
   </svg>`
 }
