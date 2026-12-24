@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import {paint,sharp} from './render.mjs'
-import {sequence,duration,loop} from './timeline.mjs'
+import {sequence,duration,loop,start,columns} from './timeline.mjs'
 
 const dim=444, side=148
 const rgba=(width,height=width)=>({width,height,channels:4})
@@ -28,7 +28,7 @@ for(const [i,p] of sequence.entries()){
   for(let y=0;y<dim;y++)assert(alpha[y*dim]<128&&alpha[y*dim+dim-1]<128,'horizontal clipping '+i)
   frames.push(raw)
   tiny.push(await sharp(input).resize(side).raw().toBuffer())
-  tiles.push({input,left:(i%9)*dim,top:Math.floor(i/9)*dim})
+  tiles.push({input,left:(i%columns)*dim,top:Math.floor(i/columns)*dim})
   const ms=elapsed%3240,oldFrame=ms<1080||(ms>=1980&&ms<2700)?0:1
   compare.push(await sharp(panel).composite([
     {input:old[oldFrame],left:22,top:43-Math.round(2-2*Math.cos(ms*Math.PI/540))},
@@ -37,10 +37,11 @@ for(const [i,p] of sequence.entries()){
   elapsed+=duration[i]
 }
 console.log('Contact',baselines.join(','))
-assert.equal(new Set(tiny.slice(22,38).map(f=>f.toString('base64'))).size,16)
-assert.equal(sequence.length,81)
+assert.equal(new Set(tiny.slice(start,start+16).map(f=>f.toString('base64'))).size,16)
+assert.equal(sequence.length,duration.length)
+assert.equal(sequence.length%columns,0)
 assert(baselines.every(y=>Math.abs(y-432)<=1),'contact drift')
-const atlas=sharp({create:{...rgba(9*dim),background:'#00000000'}})
+const atlas=sharp({create:{...rgba(columns*dim,sequence.length/columns*dim),background:'#00000000'}})
 await atlas.composite(tiles).png().toFile('sequence.png')
 async function animate(name,samples,w,h,delay){
   const stack=sharp(Buffer.concat(samples),{raw:{...rgba(w,h*samples.length),pageHeight:h}})
@@ -55,5 +56,5 @@ async function animate(name,samples,w,h,delay){
 }
 await animate('typing.webp',frames,dim,dim,duration)
 await animate('actual.webp',tiny,side,side,duration)
-await animate('keys.webp',frames.slice(22,22+loop.length),dim,dim,loop.map(()=>80))
+await animate('keys.webp',frames.slice(start,start+loop.length),dim,dim,loop.map(()=>80))
 await animate('compare.gif',compare,680,370,duration)

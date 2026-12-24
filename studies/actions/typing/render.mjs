@@ -1,3 +1,4 @@
+import {foldArt} from './fold.mjs'
 // Draw in the painter's 1254px coordinate system. Export at 3x composer size.
 import {createRequire} from 'node:module'
 export const sharp=createRequire(new URL('../../walk-16/package.json',import.meta.url))('sharp')
@@ -70,9 +71,16 @@ function seated({open=1,bring=1,l=0,r=0,eyes,mouth,resting=false}){
 
 // Smoothly varying joint weights preserve painted contours across the neck,
 // shoulders, ears and long curls. Inverse sampling keeps the base stationary.
-function articulate(data,{nod=0,sway=0,ear=0,tail=0,gaze=0,bend=0,fold=0,l=0,r=0},size){
+function articulate(data,{nod=0,sway=0,ear=0,tail=0,gaze=0,bend=0,l=0,r=0,fold,lean=0,rising=false},size){
   const out=Buffer.alloc(data.length)
   const k=size/148
+  // Keep the eyeline continuous when weight transfers to the hands. Turn
+  // about the eye line, decoupled from the rotation around the knees.
+  const turning=fold!==undefined
+  const pitch=turning?((rising?10:8)-lean)*PI/180:0
+  const ox=turning?96-10*fold+46*sin(lean*PI/180):0
+  const oy=turning?65+22*fold+bend:0
+  const lookX=turning?88+6*fold+(rising?1:0):0
   for(let j=0;j<size;j++)for(let i=0;i<size;i++){
     const x=i/k,y=j/k
     const head=smooth((120-y)/27),tip=smooth((63-x)/51)
@@ -85,10 +93,15 @@ function articulate(data,{nod=0,sway=0,ear=0,tail=0,gaze=0,bend=0,fold=0,l=0,r=0
     const angle=nod*.017453*head
     let u=(y-96)*sin(angle)+(x-84)*(cos(angle)-1)
     let v=-(x-84)*sin(angle)+(y-96)*(cos(angle)-1)
+    if(turning){
+      const neck=smooth((oy+44-y)/30)
+      u+=neck*(ox-lookX+(x-lookX)*(cos(pitch)-1)+(y-oy)*sin(pitch))
+      v+=neck*((y-oy)*(cos(pitch)-1)-(x-lookX)*sin(pitch))
+    }
     u+=ear*(leftEar*3-rightEar*1.5)+sway*(curls*1.8+tuft*3)-tail*plume*1.5
     v+=ear*(leftEar*2+rightEar)+sway*(curls*4-tuft*1.8)+tail*plume*5*(tail<0?smooth((144-y)/11):1)
     v-=nod*.26*head+bend*weight
-    u+=fold*smooth((y-117)/25)*smooth((112-x)/32)*smooth((x-40)/28)*9
+
     if(gaze && y>65 && y<96){
       const eye=Math.max(0,1-((x-87)/7)**2-((y-82)/6)**2,1-((x-102)/5)**2-((y-79)/6)**2)
       v-=gaze*eye
@@ -109,8 +122,8 @@ function articulate(data,{nod=0,sway=0,ear=0,tail=0,gaze=0,bend=0,fold=0,l=0,r=0
 }
 export async function paint(p){
   if(p.walk!==undefined)return sharp(Buffer.from(render(p.walk,model,888,depth,calm,p.stop))).resize(444).png().toBuffer()
-  const tx=p.squat?'translate(82 144.25) scale(.097) translate(-770 -1242)':'translate(82 144.25) scale(.096) translate(-717 -1194)'
-  const scene=group(tx,p.squat?image(squat):seated(p))
+  const tx='translate(82 144.25) scale(.096) translate(-717 -1194)'
+  const scene=p.fold!=null?foldArt(p,squat,calm):group(tx,seated(p))
   const size=592
   const data=await sharp(svg(scene,size)).ensureAlpha().raw().toBuffer()
   return sharp(articulate(data,p,size),{raw:{width:size,height:size,channels:4}}).resize(444).png().toBuffer()

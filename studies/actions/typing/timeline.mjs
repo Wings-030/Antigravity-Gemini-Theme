@@ -1,12 +1,36 @@
 import {stop} from './render.mjs'
 const {sin,cos,PI}=Math
-const entry=[
-  stop(0,1),stop(.04,.68),stop(.02,.29),stop(0),stop(.08),stop(.28),stop(.59),stop(.94),
-  {squat:true,bend:-3,nod:1,tail:.6},{squat:true,bend:1,nod:3,sway:.4},
-  {squat:true,bend:4,fold:.8,nod:5,sway:.8},
-  {resting:true,bring:0,eyes:'blink',nod:5,bend:-3,sway:.7},
-  {resting:true,bring:0,eyes:'blink',nod:6,bend:1,sway:-.3},
-  {resting:true,bring:0,nod:4,sway:-.5},
+// Keep the lead shoe planted, gather the trailing foot under the near hip.
+// Follow-through is delayed relative to chest pitch, especially on the rise.
+function load(drop,tilt,lag,step=0){
+  const p=stop(drop,step,lag)
+  const v=p.stop
+  v.feet[1][0]-=6*(1-step)
+  v.lean=tilt
+  v.flex=4+drop*25
+  v.near=-44-drop*31-step*28
+  v.far=22+drop*4+step*24
+  v.cx=77-3*drop
+  return p
+}
+const rest=(nod,bend,sway,tail,eyes='open',ear=0)=>({
+  resting:true,bring:0,nod,bend,sway,tail,eyes,ear
+})
+function kneel(fold,lean,lag,rising=false){
+  const arc=sin(PI*fold)
+  return {fold,lean,lag,rising,bend:-2-6*fold,
+    press:rising?2*arc:0,sway:(rising?-.5:.7)*arc,ear:.22*lag}
+}
+const down=[
+  load(0,0,0,1),load(.045,1,.3,.68),load(.02,1,.55,.29),load(0,0,.45),
+  load(.02,1,.25),load(.10,3,0),load(.26,5.4,-.25),load(.48,7.7,-.32),
+  load(.72,9.5,-.18),load(.94,10,.1),
+  ...[0,.06,.135,.235,.35,.48,.61,.73,.83,.91,.965,1].map((t,i)=>
+    kneel(t,1+8*t,[1,3,5,6,6,5,3,0,-2,-4,-6,-7][i])),
+  rest(7,1.8,.6,.7,'blink'),rest(6,1,.28,.4,'blink'),
+  rest(4,-.25,-.2,-.05),rest(3,0,-.38,-.24)
+]
+const opening=[
   {bring:.22,open:0,nod:2},{bring:.58,open:0,nod:3},{bring:1,open:0,nod:5},
   {open:.18,nod:6},{open:.36,nod:6},{open:.57,nod:5},{open:.82,nod:4},{open:.98,nod:4}
 ]
@@ -25,9 +49,28 @@ const typing=Array.from({length:40},(_,i)=>{
     ear:([.4,1,.2,-.35,0][i-13]??0)+([.4,.9,-.1][i-24]??0),
     bend:.34*sin(phase)}
 })
-const exit=entry.slice(3).reverse().map((p,i)=>p.stop?stop((p.stop.cy-93)/16,Math.max(0,(i-16)*.36),.6):{
+// She looks up first, rocks over the knees, plants the near foot and
+// pushes off. Hips lead the recovery, the upper body catches up afterwards.
+const up=[
+  rest(3,-.35,-.4,-.3),rest(1,-1,-.25,-.42),rest(2,-.6,.05,-.3),
+  rest(5,.45,.32,0),rest(8,1.4,.65,.4),
+  ...[1,.97,.91,.82,.71,.59,.46,.335,.225,.13,.055,0].map((t,i)=>
+    kneel(t,3+8*t,[-7,-5,-2,1,3,4,4,3,2,1,0,-1][i],true)),
+  load(.96,12,-.3),load(.84,11.4,-.48),load(.66,10,-.65),
+  load(.43,8,-.65),load(.20,5.6,-.35),load(.045,3,.1),
+  load(-.04,.8,.5),load(-.055,-.55,.8),load(-.02,-.65,.6),
+  load(.015,0,.3,.28),load(.025,.3,0,.65)
+]
+const closing=opening.toReversed().map((p,i)=>({
   ...p,sway:-.54*sin(i*.57),tail:.62*cos(i*.49),ear:.3*sin(i*.78)
-})
-export const sequence=[...entry,...typing,...exit]
-export const duration=sequence.map((_,i)=>i===3||i===13||i===77?160:i<8?60:i<22?70:i<62?80:70)
+}))
+export const start=down.length+opening.length
+export const sequence=[...down,...opening,...typing,...closing,...up]
+export const duration=[
+  60,60,60,100,60,50,50,50,50,50,...Array(12).fill(40),50,60,70,90,
+  ...opening.map(()=>70),...typing.map(()=>80),...closing.map(()=>70),
+  80,70,60,60,50,...Array(12).fill(40),50,50,40,40,40,40,50,50,60,60,60
+]
 export const loop=typing.slice(0,16)
+export const columns=11
+export const turns=[down.length,up.length]

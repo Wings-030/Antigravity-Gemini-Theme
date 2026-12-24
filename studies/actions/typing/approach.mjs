@@ -1,8 +1,8 @@
 // Isolate the last stride and foot plant. The track moves only while walking.
 import assert from 'node:assert/strict'
-import {sharp,paint,stop} from './render.mjs'
+import {sharp} from './render.mjs'
 import {stride} from '../../walk-16/motion.mjs'
-import {duration} from './timeline.mjs'
+import {duration,start,columns} from './timeline.mjs'
 
 const width=352,height=178
 const frames=[],delay=[]
@@ -25,15 +25,9 @@ for(let i=0;i<28;i++){
   const tile=await sharp(walk).extract({left:k%4*444,top:Math.floor(k/4)*444,width:444,height:444}).png().toBuffer()
   await add(tile,226-(27-i)*step,i<24?(i%2?50:40):[50,60,70,90][i-24])
 }
-for(let i=0;i<22;i++){
-  let input=await sharp('sequence.png').extract({left:i%9*444,top:Math.floor(i/9)*444,width:444,height:444}).png().toBuffer()
-  if(i<3){
-    const p=stop([0,.04,.02][i],[1,.68,.29][i])
-    p.stop.near=[-72,-60,-50][i]
-    p.stop.far=[46,37,28][i]
-    input=await paint(p)
-  }
-  await add(input,226+5*[0,.32,.71,1][Math.min(3,i)],i===21?650:duration[i])
+for(let i=0;i<start;i++){
+  const input=await sharp('sequence.png').extract({left:i%columns*444,top:Math.floor(i/columns)*444,width:444,height:444}).png().toBuffer()
+  await add(input,226+5*[0,.32,.71,1][Math.min(3,i)],i===start-1?650:duration[i])
 }
 await sharp(Buffer.concat(frames),{raw:{channels:4,width,height:height*frames.length,pageHeight:height}})
  .gif({delay,loop:0,dither:.2,effort:3}).toFile('approach.gif')
