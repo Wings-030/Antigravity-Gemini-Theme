@@ -7,9 +7,9 @@
 | 深色 | 浅色 |
 | --- | --- |
 | ![深色首页巡逻](preview-dark.gif) | ![浅色首页巡逻](preview-light.gif) |
-| [原尺寸 WebP](home-dark.webp) · [v1.0.4 对照](../../previews/gemini-starlight-dark.gif) | [原尺寸 WebP](home-light.webp) · [v1.0.4 对照](../../previews/gemini-starlight-light.gif) |
+| [原尺寸 WebP](home-dark.webp) · [v1.0.4 对照](https://github.com/Wings-030/Antigravity-Gemini-Theme/blob/v1.0.4/previews/gemini-starlight-dark.gif) | [原尺寸 WebP](home-light.webp) · [v1.0.4 对照](https://github.com/Wings-030/Antigravity-Gemini-Theme/blob/v1.0.4/previews/gemini-starlight-light.gif) |
 
-此目录为验收样片。两张 WebP 均为 1344 × 756，两张 GIF 均为 640 × 360，保留全部 524 帧及每帧时长。每圈 21.6 秒，按以下时间点查看。
+候选包使用本目录的两份首页壁纸和两份预览。两张 WebP 均为 1344 × 756，两张 GIF 均为 640 × 360，保留全部 524 帧及每帧时长。每圈 21.6 秒，按以下时间点查看。
 
 | 时间 | 画面 |
 | --- | --- |

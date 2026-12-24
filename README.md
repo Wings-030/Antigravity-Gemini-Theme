@@ -1,84 +1,49 @@
-# Gemini Starlight — Antigravity UI Theme Plugin ✨🐱💜
+# Gemini Starlight ✨ A starry theme for Antigravity
 
 <p align="center">
-  <strong>English</strong> | <a href="README.zh-CN.md">简体中文</a>
+  <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a>
 </p>
 
-Give **Google Antigravity** a watercolor night sky and a **chibi Gemini Catgirl** a little stretch of your composer to patrol! She comes trotting along the top edge with a floating star spirit in tow, gives you a wink, and opens her tiny laptop for a little pair programming. 🐾
+**Mrrrow! Starlight Patrol, sound off!** 😼
 
-One **Gemini Starlight** preset pairs **Light & Dark** modes. Misty lavender by day, deep indigo by night. The patrol takes both shifts! (๑•̀ㅂ•́)و✧
-
-> **Character Attribution & Non-Commercial Notice:**
-> The chibi Gemini Catgirl featured in this theme is a **non-commercial fan derivative work** based on the original Gemini Catgirl character design by **ZipZipPipe** (Bilibili). This repository is released under **[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)** and is **strictly prohibited from any commercial use**. See [Credits & License](#credits--license) for full details.
-
----
-
-## Preview
-
-### 🐾 v1.0.4 · Tap tap tap… caught you looking! 💻
+One! Gemini Catgirl, reporting for pair programming duty! Two! …Two? Who left a sleepy little mochi on your chat box? Wake up, star spirit, we're on! 🐾
 
 <p align="center">
-  <img src="previews/chibi-pet-showcase.gif" alt="Gemini Catgirl and her star spirit patrol the composer, stopping to type, hop, and stretch" width="600" />
+  <img src="previews/chibi-pet-showcase.gif" alt="Gemini Catgirl and her star spirit patrol the composer, type, jump with a star, race back, yawn and flash a peace sign" width="680" />
 </p>
 
-Watch her [settle in, type and hop back up](studies/actions/typing/typing.webp) in 110 frames. She starts out looking very serious about her rounds. Then comes a tiny “Ooh!” Watch those pink and gold eyes for a pair of four-pointed stars. If you catch her grinning, you’ll spot a little fang, too! ✨
+Paint **Google Antigravity** with watercolor skies. Pick **Gemini Starlight** once for misty lavender by day and deep indigo by night. You write the first line. I'll cheer you on from the top of your composer! (๑•̀ㅂ•́)و✧
 
-<p align="center">
-  <img src="studies/walk-16/expressions.png" alt="Five close-ups of Gemini looking calm, curious, smiling, showing a tiny fang, and beaming with her eyes closed" width="680" />
-</p>
+[Bring the patrol home](#installation) · [See both skies](#home-skies) · [Character credits and non-commercial license](#credits--license)
 
-<p align="center">
-  <a href="studies/walk-16/walk-calm.webp">Watch her walk up close</a> · <a href="studies/walk-16/walk-calm.png">See all 16 frames</a>
-</p>
+## 🐾 v1.1.0 · Six scenes in 21.6 seconds
 
-### 🎬 In rehearsal · A little wink just for you!
+1. **Tip-tap, off we go!** Tail up, paws to the right! My star spirit zooms after me in a trail of stardust and nearly bumps into my heels.
+2. **Clickety-clack!** Sit down, flip open the laptop, left paw, right paw. I snuck a wink into those 110 frames. Did you catch it?
+3. **It runs!** I turn to face you and jump up with a four-pointed star just for you. Little paws up beside me, too. Pop, pop, pop! Three tiny hearts. 💜
+4. **Hey, we said on three!** I barely get to “one” before my buddy darts left. Watch me turn to give chase. My golden eye and star clip stay on your right.
+5. **Biiig stretch…** One yawn, a little eye rub, and our speed champion has already curled up into a sleeping mochi. 💤
+6. **Three, two, one, cheese!** A wink and a peace sign! That woke someone up just in time to wave. Another lap, meow? ✌️
 
-<p align="center">
-  <img src="studies/actions/patrol.gif" alt="Six-scene rehearsal with the new front-facing star jump, sleepy stretch, eye rub and winking peace sign" width="600" />
-</p>
+## Home skies
 
-The code runs! She faces you and [holds up a four-pointed star](studies/actions/celebrate/rail.gif) ✨ Back from her lap, she [stretches and rubs her eyes](studies/actions/rest/rail.gif). Sleepy? Who, her? [One wink and a peace sign](studies/actions/peace/rail.gif) ✌️
-
-This **21.6-second work in progress** now includes the turns. Watch the [return trip before and after](studies/actions/turn/compare.gif) to see her star clip stay above her golden eye. The [little star spirit](studies/actions/spirit/spirit.webp) races ahead, sends up hearts, then nods off until the next jump! [Compare the two versions](studies/actions/spirit/compare.gif). The new moves are in the preview only. 🐾
-
-[Preview the new Home animation](studies/home/README.md) · [Dark WebP](studies/home/home-dark.webp) · [Light WebP](studies/home/home-light.webp)
-
-### 🌌 Home skies
-
-| Dark Mode (`Gemini Starlight`) | Light Mode (`Gemini Starlight`) |
+| 🌙 Deep indigo | ☀️ Misty lavender |
 | :---: | :---: |
-| ![Gemini Starlight Dark](previews/gemini-starlight-dark.gif) | ![Gemini Starlight Light](previews/gemini-starlight-light.gif) |
+| ![Dark Home with the patrol on a ribbon of light among indigo clouds](previews/gemini-starlight-dark.gif) | ![Light Home with the patrol under a lavender sky](previews/gemini-starlight-light.gif) |
 
-> **A little animation tip** 💫 The v1.0.4 preview shows the full 21.6-second patrol from the download. The plugin uses animated SVG in chat and a 96-frame animated WebP on Home. Install the originals from `assets/` and save the GIFs in `previews/` for sharing!
+**Shooting star challenge!** Look up on Home while I'm typing, then again when I stretch. If you spot both, can my little buddy have the second wish? 🌠
 
----
-
-## Features
-
-- **Paired Dark & Light Modes (`Gemini Starlight`)**: Seamlessly switches between deep midnight cosmos (`#0b0e1d`) and airy pastel lavender twilight (`#f6f5fa`) under a single unified preset name.
-- **Meet the composer patrol (`wallpapers.chatColumn`)** 🐱
-  - **16 walking frames and 7 expressions.** Each frame lasts 45 ms, so a full left–right stride takes 0.72 seconds. Knees lift, arms swing, and her tail swishes as her shoes land on the edge of your composer. Her expressions follow their own rhythm, from a quiet blink to a starry-eyed grin.
-  - **Six little scenes in 21.6 seconds.** Guess who leads the way home? (≧▽≦)
-    1. **Off we go!** She trots to the right, with her little star spirit bobbing along behind.
-    2. **Time to code!** She settles down on the right, opens her starry laptop, and sneaks you a wink between keystrokes.
-    3. **Yippee!** Both hands go up as she hops for joy. Little hearts pop up over her buddy. 💜
-    4. **Hey, wait for me!** The star spirit doubles back to the left. Now she’s the one playing catch-up!
-    5. **Biiig stretch!** She stretches with a happy `> ▽ <` while her buddy curls up into a sleepy mochi ball `u ω u`.
-    6. **All charged up!** One last hop, a cheeky pose, and they’re off on another lap! 🐾
-  - The animated SVG uses `preserveAspectRatio="xMidYMax meet"` to keep her proportions as the window resizes. Turn on reduced motion and she’ll sit quietly with her laptop and her buddy by her side.
-- **Home (`wallpapers.home`)**: 96-frame animated `.webp` featuring watercolor starry nebula edges, twinkling four-pointed Gemini stars, and the patrolling chibi Gemini Catgirl + bouncing star-spirit pet.
-- **Chat Background (`wallpapers.chat`)**: Watercolor starry nebula framing the left and right edges with a clean, uncluttered center for effortless readability.
-- **Accessible & Readable**:
-  - Body text, primary controls, links, status badges, and syntax comments meet or exceed **WCAG AA** contrast thresholds.
-
----
+- **Home** plays the six scenes in an animated WebP along the upper sky, leaving the center open for a new chat.
+- **Chat** keeps the watercolor clouds and golden star charts at the edges, clear of your messages and code.
+- **The composer** scales the SVG patrol with your window. When your client passes along the system's reduced motion setting, I'll sit still with my laptop and my buddy by my side. The Home WebP keeps playing.
 
 ## Installation
 
 ### 📦 Grab the ZIP
 
-1. [Download Gemini Starlight v1.0.4](https://github.com/Wings-030/Antigravity-Gemini-Theme/releases/download/v1.0.4/antigravity-gemini-theme-v1.0.4.zip), unzip it, and put the entire `antigravity-gemini-theme/` folder in `~/.gemini/config/plugins/`. On Windows, paste `%USERPROFILE%\.gemini\config\plugins\` into the File Explorer address bar.
-2. Check that `plugin.json` sits directly inside `antigravity-gemini-theme/`, then [apply the theme](#apply-the-theme). Time for her first shift! 🐾
+1. Look for `antigravity-gemini-theme-v1.1.0.zip` on [GitHub Releases](https://github.com/Wings-030/Antigravity-Gemini-Theme/releases). If that version isn't listed yet, use the source instructions below with a checkout containing the new patrol.
+2. Unzip it and put the entire `antigravity-gemini-theme/` folder in `~/.gemini/config/plugins/`. On Windows, paste `%USERPROFILE%\.gemini\config\plugins\` into the File Explorer address bar.
+3. Check that `plugin.json` sits directly inside `antigravity-gemini-theme/`, then [apply the theme](#apply-the-theme).
 
 ### 🛠️ Install from source
 
@@ -99,50 +64,41 @@ mkdir -p ~/.gemini/config/plugins/antigravity-gemini-theme
 cp -R plugin.json README.md README.zh-CN.md LICENSE themes assets ~/.gemini/config/plugins/antigravity-gemini-theme/
 ```
 
-> Do not symlink files outside the plugin root — Antigravity rejects wallpaper paths that resolve outside the plugin directory.
+> Copy the files into the plugin directory. Antigravity ignores wallpaper links that resolve outside it.
 
 ### Apply the Theme
 
-1. Open Antigravity and go to **Plugins / Customizations** → **Gemini Starlight** → click **Apply** under **Themes** (or select **Gemini Starlight** under **Settings → Appearance → Preset**).
-2. Switch between **Dark** and **Light** appearance to preview both paired modes.
-3. Open **New chat** (Home) and any **Conversation** (Chat) to see the animated wallpapers and composer desktop pet in action.
-
----
+1. In Antigravity, open **Plugins / Customizations → Gemini Starlight → Themes** and click **Apply**, or select **Gemini Starlight** under **Settings → Appearance → Preset**.
+2. Choose Dark or Light appearance, open **New chat** to hunt for shooting stars, then open a conversation and look just above the composer.
+3. See two little paws tapping away? Yay, we're on the same shift! 😼
 
 ## Directory Structure
 
+These are the files needed for installation. The repository also contains three demo GIFs in `previews/` and the artwork, animation studies and build scripts in `studies/`.
+
 ```text
 antigravity-gemini-theme/
-├── plugin.json                        # Plugin manifest
-├── README.md                          # English documentation (default)
-├── README.zh-CN.md                    # Simplified Chinese documentation
-├── LICENSE                            # CC BY-NC-SA 4.0 & character attribution
+├── plugin.json
+├── README.md
+├── README.zh-CN.md
+├── LICENSE
 ├── themes/
-│   ├── gemini-starlight-dark.json     # Paired Dark mode palette, syntax & wallpapers
-│   └── gemini-starlight-light.json    # Paired Light mode palette, syntax & wallpapers
-├── assets/
-│   ├── logo.svg                       # Plugin icon
-│   ├── home-dark.webp                 # 96-frame animated Home wallpaper (Dark)
-│   ├── home-light.webp                # 96-frame animated Home wallpaper (Light)
-│   ├── chat-dark.webp                 # Edge-framed Chat wallpaper (Dark)
-│   ├── chat-light.webp                # Edge-framed Chat wallpaper (Light)
-│   ├── chat-column-dark.svg           # 16-frame walk and 7 expressions (Dark)
-│   └── chat-column-light.svg          # 16-frame walk and 7 expressions (Light)
-├── studies/walk-16/                   # Walk and expression artwork, sprite sheets and build scripts
-├── studies/actions/                   # Action artwork, sprite sheets, build scripts and six-scene rehearsal
-└── previews/
-    ├── chibi-pet-showcase.gif         # Composer-top stepping patrol GIF preview
-    ├── gemini-starlight-dark.gif      # Dark mode Home GIF preview
-    └── gemini-starlight-light.gif     # Light mode Home GIF preview
+│   ├── gemini-starlight-dark.json
+│   └── gemini-starlight-light.json
+└── assets/
+    ├── logo.svg
+    ├── home-dark.webp
+    ├── home-light.webp
+    ├── chat-dark.webp
+    ├── chat-light.webp
+    ├── chat-column-dark.svg
+    └── chat-column-light.svg
 ```
-
----
 
 ## Credits & License
 
-- **Original Character Design**: The Gemini Catgirl character design featured in this theme originates from **ZipZipPipe** (Bilibili). This repository is a non-commercial fan derivative project.
-- **License**: Released under the **[Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/)** license. See [LICENSE](LICENSE) for details.
-- **Non-Commercial Terms**:
-  - **Attribution (BY)**: Credit the original character author (**ZipZipPipe**) and this repository.
-  - **NonCommercial (NC)**: Strictly forbidden for any commercial use (merchandise, brand collaborations, paid content, advertisements, or any direct/indirect monetization).
-  - **ShareAlike (SA)**: Derivative works must be distributed under the same **CC BY-NC-SA 4.0** license.
+Original Gemini Catgirl design by **ZipZipPipe (Bilibili)**. This chibi adaptation is a non-commercial fan work licensed under **[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)**. See [LICENSE](LICENSE) for details.
+
+- **Attribution (BY)** Credit ZipZipPipe and this repository.
+- **NonCommercial (NC)** Commercial use is strictly forbidden, including merchandise, brand collaborations, advertising, paid content and direct or indirect monetization.
+- **ShareAlike (SA)** Distribute adaptations under the same CC BY-NC-SA 4.0 license.

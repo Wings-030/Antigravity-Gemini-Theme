@@ -1,42 +1,23 @@
-// Sample the shipped composer artwork without launching Antigravity.
-// GIF playback alternates 40 and 50 ms to represent the 45 ms walking tick.
 import sharp from 'sharp'
 import {frames,typeFrame,times,images,defs,ns,source} from './source.mjs'
 import assert from 'node:assert/strict'
-import {ticks,codeStart,codeEnd,poseAt,tickMs} from './patrol.mjs'
+import {ticks,tickMs} from './patrol.mjs'
 
 const {cos,PI}=Math
 const ease=t=>(1-cos(t*PI))/2
-const keys=[[22,0],[25,-2],[28,0],[31,-2],[34,0],[37,-2],[40,0],[42.8,-22,.97,1.04],
-  [45.2,2,1.04,.96],[47.5,-4],[52,0],[74,0],[78,-3,.96,1.06],[82,-4,.96,1.06],
-  [86.5,1,1.02,.98],[88,0],[90.8,-20,.97,1.04],[93.2,2,1.04,.96],[96,-4],[100,0]]
-function action(p){
-  const j=keys.findIndex(([t])=>t>p)
-  const a=keys[j-1],b=keys[j], f=ease((p-a[0])/(b[0]-a[0]))
-  const val=i=>(a[i]??1)*(1-f)+(b[i]??1)*f
-  return `translate(0 ${784+val(1)}) scale(${val(2)} ${val(3)}) translate(0 -784)`
-}
-// --study leaves the shipped preview and both SVGs untouched.
+// --study also regenerates the spirit artwork and turn comparisons.
 const study=process.argv.includes('--study')
-const clock=Array.from({length:ticks},(_,tick)=>({tick,duration:tick%2?50:40}))
-const base=study?await (await import('../actions/patrol.mjs')).studyTimeline(frames,typeFrame,times):clock
-const timeline=study?await (await import('../actions/spirit/build.mjs')).build(base,images):base
+const base=study?await (await import('../actions/patrol.mjs')).studyTimeline(frames,typeFrame,times):null
+const timeline=study
+  ?await (await import('../actions/spirit/build.mjs')).build(base,images)
+  :await (await import('../home/timeline.mjs')).timeline()
+const {onRail}=await import('../actions/spirit/rig.mjs')
 const width=680,height=230
 const output=Buffer.alloc(width*height*4*timeline.length)
 const stars=source.match(/<(?:path|circle) class="twinkle-[abc]"[^>]+>/g)
-for(const [index,{tick:i,src,translateY,x:trackX,overlay}] of timeline.entries()){
-  const p=poseAt(i), ms=i*tickMs, coding=i>=codeStart && i<codeEnd
-  const left=p>=52 && p<74, walking=p<22 || left, n=left?i-288:i
-  const x=trackX??(p<22?220+400*n/88:p<52?620:left?620-400*n/88:220)
-  const px=p<22?126+400*p/22:p<50?526:p<74?526-400*(p-50)/24:126
-  const type=p<28 || (p>=33 && p<37)
-  const pose=p<45.2?'jump':p<52?'star':p<88?'stretch':p<93.2?'jump':'peace'
-  const pet=p<22 || (p>=50 && p<74)?'dash':p>=74 && p<88?'sleepy':
-    (p<40 && type) || p>=96?'idle':'happy'
-  const f=ease((ms%1800)/900)
-  if(study)assert(src && x>=220 && x<=620)
-  const cat=src??(walking?frames[n]:coding?await typeFrame(i):images['c-'+pose])
-  const transform=src?'translate(0 '+translateY+')':walking||coding?(left?'scale(-1 1)':''):action(p)
+for(const [index,{tick:i,src,translateY,x:trackX,overlay,spirit}] of timeline.entries()){
+  const ms=i*tickMs
+  assert(src && trackX>=220 && trackX<=620)
   const sparkle=stars.map((star,j)=>{
     const duration=[2600,3200,2300,3200,2600][j]
     const alpha=.35+.65*ease(2*ms/duration)
@@ -52,13 +33,9 @@ for(const [index,{tick:i,src,translateY,x:trackX,overlay}] of timeline.entries()
     <g transform="translate(340 155) scale(.83) translate(-420 -784)">
       ${sparkle}
       <rect x="70" y="784" width="700" height="2" fill="url(#stardustLine)"/>
-      <ellipse cx="${x-30}" cy="780" rx="145" ry="18" fill="url(#floorGlow)"/>
-      ${overlay??`<g transform="translate(${px} ${742-13*f}) rotate(${11*f-5}) scale(${(p>=50 && p<74?-1:1)*(1.04-.08*f)} ${.96+.09*f})">
-        <image x="-42" y="-42" width="84" height="84" xlink:href="${images['p-'+pet]}"/>
-      </g>`}
-      <g transform="translate(${x} 0) ${transform}">
-        <image x="-74" y="${walking||coding||src?640:636}" width="148" height="148" xlink:href="${cat}"/>
-      </g>
+      <ellipse cx="${trackX-30}" cy="780" rx="145" ry="18" fill="url(#floorGlow)"/>
+      ${overlay??onRail(spirit)}
+      <image x="${trackX-74}" y="${640+translateY}" width="148" height="148" xlink:href="${src}"/>
     </g></svg>`
   const frame=await sharp(Buffer.from(svg)).ensureAlpha().raw().toBuffer()
   frame.copy(output,index*frame.length)

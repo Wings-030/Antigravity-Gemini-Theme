@@ -17,12 +17,10 @@ const keyframes=`@keyframes typing {
         0%, ${percent(codeEnd)}%, 100% { opacity: 0; transform: translate(0px, 0px); }
 ${rules.join('\n')}
       }`
-for(const mode of ['dark','light']){
-  const file='../../assets/chat-column-'+mode+'.svg'
-  const svg=await readFile(file,'utf8')
-  const result=svg.replace(/@keyframes typing \{[^]*?\n      \}/,keyframes)
-    .replace(/(<image class="typing"[^>]+href=")[^"]*"/,`$1data:image/png;base64,${strip.toString('base64')}"`)
-  assert(result.includes(keyframes)&&result.includes(strip.toString('base64')))
-  await writeFile(file,result)
-  console.log(mode,result.length,'bytes')
-}
+const file='v1.0.4.svg'
+const svg=await readFile(file,'utf8')
+const result=svg.replace(/@keyframes typing \{[^]*?\n      \}/,keyframes)
+  .replace(/(<image class="typing"[^>]+href=")[^"]*"/,`$1data:image/png;base64,${strip.toString('base64')}"`)
+assert(result.includes(keyframes)&&result.includes(strip.toString('base64')))
+await writeFile(file,result)
+console.log(file,result.length,'bytes')

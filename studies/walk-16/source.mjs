@@ -1,9 +1,9 @@
-// Shared access to the published walk and typing cels for the study timelines.
+// Shared access to the v1.0.4 walk and typing cels for the study timelines.
 import sharp from 'sharp'
 import {readFile} from 'node:fs/promises'
 import {typingTicks} from './patrol.mjs'
 
-const source=await readFile(new URL('../../assets/chat-column-dark.svg',import.meta.url),'utf8')
+const source=await readFile(new URL('./v1.0.4.svg',import.meta.url),'utf8')
 const images=Object.fromEntries([...source.matchAll(/<image class="([^"]+)"[^>]+href="([^"]+)"/g)]
   .map(([,key,data])=>[key,data]))
 const defs=source.slice(source.indexOf('<radialGradient'),source.indexOf('<style>'))

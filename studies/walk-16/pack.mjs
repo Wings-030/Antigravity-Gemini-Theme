@@ -39,14 +39,12 @@ const images={
   'walk-poses':await strip(222*columns,222,body),
   'walk-features':await strip(144*columns,108*rows,face)
 }
-for(const mode of ['dark','light']){
-  const file='../../assets/chat-column-'+mode+'.svg'
-  let svg=await readFile(file,'utf8')
-  for(const [id,src] of Object.entries(images)){
-    const pattern=new RegExp('(<image class="'+id+'"[^>]+href=")[^"]*(")')
-    assert(pattern.test(svg),'Missing strip '+id)
-    svg=svg.replace(pattern,'$1'+src+'$2')
-  }
-  await writeFile(file,svg)
-  console.log(mode,svg.length,'bytes')
+const file='v1.0.4.svg'
+let svg=await readFile(file,'utf8')
+for(const [id,src] of Object.entries(images)){
+  const pattern=new RegExp('(<image class="'+id+'"[^>]+href=")[^"]*(")')
+  assert(pattern.test(svg),'Missing strip '+id)
+  svg=svg.replace(pattern,'$1'+src+'$2')
 }
+await writeFile(file,svg)
+console.log(file,svg.length,'bytes')

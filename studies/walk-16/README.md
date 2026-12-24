@@ -28,8 +28,21 @@
 
 深浅色对话页均采用 B 版。首页与停下时的六张动作图沿用原版。每趟走 3.96 秒，播放样片的前 88 帧，覆盖全部七种表情组合。样片末尾另有 8 帧自然表情，供独立循环。
 
-在本目录运行 `npm ci`、`npm run calm`、`npm run pack`、`npm run showcase`，依次安装依赖、生成 B 版、更新两份 SVG 里的步态与表情素材、重建 18 秒输入框巡逻 GIF。预览用模拟输入框展示插件中的精灵与时间线。
+在 v1.0.3 标签的本目录运行 `npm ci`、`npm run calm`、`npm run pack`、`npm run showcase`，依次安装依赖、生成 B 版、更新两份 SVG 里的步态与表情素材、重建 18 秒输入框巡逻 GIF。预览用模拟输入框展示插件中的精灵与时间线。
 
 ## v1.0.4
 
-在 [打字样片](../actions/typing/README.md) 重建后，从本目录运行 `node pack-typing.mjs` 再运行 `npm run showcase`。正式六幕为 480 拍，每拍 45 ms，共 21.6 秒。打字占第 88 至 239 拍，按 7 秒样片各帧的相对时长分配 6.84 秒。回程从第 288 拍开始，步态从第一帧重新起步。
+在 v1.0.4 标签中，[打字样片](../actions/typing/README.md) 重建后，从本目录运行 `node pack-typing.mjs` 再运行 `npm run showcase`。正式六幕为 480 拍，每拍 45 ms，共 21.6 秒。打字占第 88 至 239 拍，按 7 秒样片各帧的相对时长分配 6.84 秒。回程从第 288 拍开始，步态从第一帧重新起步。
+
+## v1.1.0 六幕巡逻
+
+[v1.0.4.svg](v1.0.4.svg) 保留旧版深色 SVG 中的步态、表情、打字精灵表和星空装饰，供 [source.mjs](source.mjs) 读取。更新这些原稿时，`npm run pack` 和 `node pack-typing.mjs` 只改本目录的素材副本。
+
+在仓库根目录使用 Node 22.12+。已有[首页](../home/README.md)和[星灵](../actions/spirit/README.md)成片时，下面两行即可重建双模式输入框 SVG、同步首页 WebP 和三份预览 GIF。
+
+```sh
+npm ci --prefix studies/walk-16
+node studies/walk-16/release.mjs
+```
+
+[release.mjs](release.mjs) 校验成片逐帧时长和循环标记，把猫娘与星灵的透明帧分别排成内嵌 WebP 精灵表。输入框按共用时间线逐帧切换，减少动态效果时停在打字坐姿。单独重建输入框 GIF 可在本目录运行 `npm run showcase`。如改动星灵原稿，请先运行 `npm run showcase -- --study`，再重建首页和插件资源。
