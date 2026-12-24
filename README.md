@@ -125,15 +125,14 @@ antigravity-gemini-theme/
 │   ├── chibi-pet-showcase.gif
 │   ├── gemini-starlight-dark.gif
 │   └── gemini-starlight-light.gif
-├── studies/                           # Repo-only artwork, animation studies & build pipelines
-│   ├── walk-16/                       # 16-frame walk cycle, expressions & release assembler
-│   ├── actions/                       # Typing, celebrate, turn, rest, peace & star spirit studies
+├── studies/                           # Repo-only artwork, animation sources & build pipelines
+│   ├── walk-16/                       # Walk cycle, expressions & release assembler
+│   ├── actions/                       # Typing, celebrate, turn, rest, peace & star spirit sources
 │   └── home/                          # Animated Home wallpaper scene & verification scripts
 └── scripts/
+    ├── optimize_assets.mjs            # Asset optimizer fitting <=512 KiB SVG & <=4 MiB WebP limits
     └── package_release.py             # Release ZIP & SHA-256 packaging script
 ```
-
-Curious how the animation was crafted? Check out the [Action Production Log](https://github.com/Wings-030/antigravity-gemini-theme/blob/main/studies/actions/README.md), [Walk & Expressions Study](https://github.com/Wings-030/antigravity-gemini-theme/blob/main/studies/walk-16/README.md), and [Home Sky Build Notes](https://github.com/Wings-030/antigravity-gemini-theme/blob/main/studies/home/README.md).
 
 ---
 

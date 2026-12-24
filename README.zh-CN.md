@@ -125,15 +125,14 @@ antigravity-gemini-theme/
 │   ├── chibi-pet-showcase.gif
 │   ├── gemini-starlight-dark.gif
 │   └── gemini-starlight-light.gif
-├── studies/                           # 仅仓库保留：原画、动作样片与构建脚本
-│   ├── walk-16/                       # 16 帧步态、表情特写与发版合成脚本
-│   ├── actions/                       # 打字、托星、转身、伸懒腰、比耶与星灵样片
+├── studies/                           # 仅仓库保留：原画、动作素材与构建脚本
+│   ├── walk-16/                       # 步态、表情特写与发版合成脚本
+│   ├── actions/                       # 打字、托星、转身、伸懒腰、比耶与星灵素材
 │   └── home/                          # 首页动态壁纸场景合成与校验脚本
 └── scripts/
+    ├── optimize_assets.mjs            # 壁纸压缩优化脚本（适配 <=512 KiB SVG 与 <=4 MiB WebP 限制）
     └── package_release.py             # Release ZIP 与 SHA-256 打包脚本
 ```
-
-想看动画幕后制作过程？欢迎翻阅[动作制作记录](https://github.com/Wings-030/antigravity-gemini-theme/blob/main/studies/actions/README.md)、[步态与表情样片说明](https://github.com/Wings-030/antigravity-gemini-theme/blob/main/studies/walk-16/README.md)与[首页星空构建说明](https://github.com/Wings-030/antigravity-gemini-theme/blob/main/studies/home/README.md)。
 
 ---
 
