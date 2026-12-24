@@ -2,12 +2,18 @@ import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import sharp from 'sharp'
 import {stride, frameMs} from './motion.mjs'
-import {animate, count} from './expression.mjs'
+import {animate, animateCalm, count} from './expression.mjs'
 
-const svg = await readFile('../../assets/chat-column-dark.svg','utf8')
-const old = Array.from(svg.matchAll(/<image class="w(\d+)"[^>]+base64,([^"]+)"/g),
-  ([,,png]) => Buffer.from(png,'base64'))
-assert.equal(old.length,8,'Comparison requires the original v1.0.2 chat column')
+const calm=process.argv.includes('--calm')
+const gifName=calm?'faces.gif':'compare.gif'
+const webpName=calm?'walk-calm.webp':'walk.webp'
+async function originalWalk(){
+  const svg = await readFile('../../assets/chat-column-dark.svg','utf8')
+  const old = Array.from(svg.matchAll(/<image class="w(\d+)"[^>]+base64,([^"]+)"/g),
+    ([,,png]) => Buffer.from(png,'base64'))
+  assert.equal(old.length,8,'Comparison requires the original v1.0.2 chat column')
+  return old
+}
 
 const W=800, H=398, side=296
 const svgBuffer = s=>Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${s}</svg>`)
@@ -28,7 +34,7 @@ const background=svgBuffer(`<defs>
   <linearGradient id="rail" x1="0" x2="100%" y1="0" y2="0"><stop stop-color="#0b0e1d"/><stop offset=".26" stop-color="#87a4ff"/><stop offset=".72" stop-color="#ac8dff"/><stop offset="1" stop-color="#0b0e1d"/></linearGradient>
   </defs><rect width="800" height="398" fill="#0b0e1d"/>
   <path d="M400 28V370" stroke="#343357"/>
-  ${panel(200,'8 FRAMES','#b8bbd7')}${panel(600,'16 FRAMES','#8cdeff')}`)
+  ${panel(200,calm?'A':'8 FRAMES','#b8bbd7')}${panel(600,calm?'B':'16 FRAMES','#8cdeff')}`)
 function marks(i) {
   let ticks=''
   for(const center of [200,600]){
@@ -43,18 +49,25 @@ function marks(i) {
 }
 const toAnimation = (frames,width,pageHeight)=>sharp(Buffer.concat(frames),
   {raw:{width,height:frames.length*pageHeight,pageHeight,channels:4}})
-const atlas=await readFile('walk.png')
-const webp=[], comparison=[]
-const frames=[]
-for(let i=0;i<16;i++){
-  frames.push(await sharp(atlas).extract({left:i%4*444,top:Math.floor(i/4)*444,width:444,height:444}).png().toBuffer())
+async function loadAtlas(file){
+  const atlas=await readFile(file)
+  const frames=[]
+  for(let i=0;i<16;i++){
+    frames.push(await sharp(atlas).extract({left:i%4*444,top:Math.floor(i/4)*444,width:444,height:444}).png().toBuffer())
+  }
+  return frames
 }
+const webp=[], comparison=[]
+const frames=await loadAtlas(calm?'walk-calm.png':'walk.png')
+const old=calm?await loadAtlas('walk.png'):await originalWalk()
+const acting=calm?animateCalm:animate
 for(let n=0;n<count;n++){
   const i=n%16
-  const sprite=await animate(sharp(frames[i]),n)
+  const sprite=await acting(sharp(frames[i]),n)
   const rgba=await sprite.raw().toBuffer()
   webp.push(rgba)
-  const before=await sharp(old[i>>1]).resize(side).png().toBuffer()
+  const source=calm?await (await animate(sharp(old[i]),n)).png().toBuffer():old[i>>1]
+  const before=await sharp(source).resize(side).png().toBuffer()
   const after=await sharp(rgba,{raw:{width:444,height:444,channels:4}}).resize(side).png().toBuffer()
   comparison.push(await sharp(background).composite([
     {input:marks(i),left:0,top:0},
@@ -62,16 +75,28 @@ for(let n=0;n<count;n++){
     {input:after,left:600-side/2,top:70}
   ]).raw().toBuffer())
 }
-await toAnimation(webp,444,444).webp({loop:0,delay:webp.map(()=>frameMs),quality:94,alphaQuality:100}).toFile('walk.webp')
+await toAnimation(webp,444,444).webp({loop:0,delay:webp.map(()=>frameMs),quality:94,alphaQuality:100}).toFile(webpName)
 // GIF delays are integer centiseconds. Each pair must still equal one original frame.
 const delay=comparison.map((_,i)=>i%2===0?40:50)
-await toAnimation(comparison,W,H).gif({loop:0,delay,dither:.25,effort:2}).toFile('compare.gif')
-for(const name of ['walk.webp','compare.gif']){
+await toAnimation(comparison,W,H).gif({loop:0,delay,dither:.25,effort:2}).toFile(gifName)
+for(const name of [webpName,gifName]){
   const meta=await sharp(name,{animated:true}).metadata()
   assert.equal(meta.pages,count)
   assert.equal(meta.loop,0)
-  assert.deepEqual(meta.delay,name==='walk.webp'?webp.map(()=>frameMs):delay)
+  assert.deepEqual(meta.delay,name===webpName?webp.map(()=>frameMs):delay)
   const duration=meta.delay.reduce((a,b)=>a+b)
   assert.equal(duration,frameMs*count)
   console.log(name,meta.pages,'frames,',duration,'ms')
+}
+// Selected poses at native sprite resolution for reviewing small expressions.
+if(calm){
+  const portraits=[0,29,37,47,59].map((n,index)=>({
+    input:webp[n],raw:{width:444,height:444,channels:4},index
+  }))
+  const strips=await Promise.all(portraits.map(async ({input,raw,index})=>({
+    input:await sharp(input,{raw}).extract({left:110,top:0,width:244,height:220}).png().toBuffer(),
+    left:index*248,top:0
+  })))
+  await sharp({create:{width:1236,height:220,channels:4,background:'#15152b'}})
+    .composite(strips).png().toFile('expressions.png')
 }

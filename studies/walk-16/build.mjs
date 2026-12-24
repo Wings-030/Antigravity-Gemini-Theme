@@ -6,7 +6,8 @@ import {smilingBody} from './expression.mjs'
 
 const size = 444
 const model = await readFile('model.png','base64')
-const joy = await smilingBody()
+const calm=process.argv.includes('--calm')
+const body = calm ? await readFile('calm.png','base64') : await smilingBody()
 const image = sharp('model.png')
 const {width,height,hasAlpha} = await image.metadata()
 assert(width===1254 && height===1254 && hasAlpha, 'model coordinate system changed')
@@ -14,7 +15,7 @@ const depth = soles(await image.extractChannel(3).raw().toBuffer())
 const tiles = []
 const bases = []
 for (let i=0; i<16; i++) {
-  const input = await sharp(Buffer.from(render(i,model,size*2,depth,joy))).resize(size).png().toBuffer()
+  const input = await sharp(Buffer.from(render(i,model,size*2,depth,body))).resize(size).png().toBuffer()
   const alpha = await sharp(input).extractChannel(3).raw().toBuffer()
   const baseline = Math.floor(alpha.findLastIndex(x=>x>=128)/size)
   bases.push(baseline)
@@ -32,4 +33,4 @@ for(const side of [0,1]){
 console.log('Baseline (3×)', bases.join(' '))
 assert(bases.every(y=>y===432), 'shoe contact moved off the baseline')
 await sharp({create:{width:4*size,height:4*size,channels:4,background:'#00000000'}})
-  .composite(tiles).png().toFile('walk.png')
+  .composite(tiles).png().toFile(calm?'walk-calm.png':'walk.png')

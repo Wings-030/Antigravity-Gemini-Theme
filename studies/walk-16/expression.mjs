@@ -27,6 +27,7 @@ async function features(file) {
 }
 const closed=await features('blink.png')
 const open=await features('joy.png')
+const resting=await features('calm-blink.png')
 function clip(id,d,art){
   return `<clipPath id="${id}"><path d="${d}"/></clipPath><g clip-path="url(#${id})">${art}</g>`
 }
@@ -43,6 +44,44 @@ export async function animate(sprite,i){
   if(eyes!=='open') detail+=clip('eyes',eyes==='closed'?eyeL+eyeR:eyeR,closed)
   if(mouth==='laugh') detail+=clip('mouth',mouthArea,open)
   if(mouth==='grin') detail+=grin
+  return overlay(sprite,i,detail)
+}
+
+// B spends the start and end of the loop looking ahead. Its resting blink
+// and happy squint have different eyelid shapes.
+export function calmExpression(i){
+  let eyes='open', mouth='neutral'
+  if(i>=14 && i<17) eyes='blink'
+  if(i>=57 && i<63) eyes='happy'
+  if(i>=27 && i<33) mouth='curious'
+  if(i>=33 && i<69) mouth='smile'
+  if(i>=40 && i<56) mouth='grin'
+  if(i>=43 && i<53) mouth='laugh'
+  return {eyes,mouth}
+}
+
+// Allow room for the tips of the outside lashes.
+const lids='M638 458 Q690 431 707 399 L775 413 832 469 824 536 694 541 651 518Z '+
+  'M864 445 L901 381 975 378 1014 463 985 510 901 513Z'
+function twinkle(x,y,r){
+  return `<path transform="translate(${x} ${y}) scale(${r})" fill="#fffaf1"
+    d="M0 -1 Q.14 -.12 .88 0 Q.14 .12 0 1 Q-.14 .12 -.88 0 Q-.14 -.12 0 -1Z"/>`
+}
+export async function animateCalm(sprite,i){
+  const {eyes,mouth}=calmExpression(i)
+  let detail=''
+  if(eyes!=='open') detail+=clip('lids',lids,eyes==='blink'?resting:closed)
+  if(mouth==='neutral'||mouth==='curious') detail+=clip('mouth',mouthArea,resting)
+  if(mouth==='curious') detail+='<ellipse cx="870" cy="557" rx="12" ry="13" fill="#d07680" stroke="#9a4555" stroke-width="3"/>'
+  if(mouth==='grin') detail+=grin
+  if(mouth==='laugh') detail+=clip('mouth',mouthArea,open)
+  if(i>=40 && i<55){
+    const radius=20*Math.sin((i-39)*Math.PI/16)
+    detail+=twinkle(752,486,radius)+twinkle(917,458,radius*.85)
+  }
+  return overlay(sprite,i,detail)
+}
+async function overlay(sprite,i,detail){
   if(!detail) return sprite
   const layer=svg(888,148,`<g transform="${bodyTransform(i%16)}">${detail}</g>`)
   const patch=await sharp(layer).resize(444).png().toBuffer()

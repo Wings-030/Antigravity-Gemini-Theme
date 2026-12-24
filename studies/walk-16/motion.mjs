@@ -75,7 +75,7 @@ export function bodyTransform(i){
   const {cx,cy,lean}=pose(i)
   return `translate(${cx+5} ${cy}) rotate(${lean}) scale(${bodyScale}) translate(${-pivot[0]} ${-pivot[1]})`
 }
-export function render(i,model,size,depth,joy){
+export function render(i,model,size,depth,body){
   const {t,cx,cy,lean}=pose(i)
   const swing=cos(t-.30)
   const joint=(x,y)=>{
@@ -92,7 +92,7 @@ export function render(i,model,size,depth,joy){
     ${leg((i+8)%16,0,cy,depth)}
     ${leg(i,1,cy,depth)}
     </g>
-    <image transform="${bodyTransform(i)}" width="1254" height="1254" xlink:href="data:image/png;base64,${joy}"/>
+    <image transform="${bodyTransform(i)}" width="1254" height="1254" xlink:href="data:image/png;base64,${body}"/>
     <g transform="translate(5 0)">
     ${part('leftArm',ax,ay,1049,190,.113,-51+43*swing)}
     </g>
