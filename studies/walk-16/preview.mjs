@@ -8,11 +8,9 @@ const calm=process.argv.includes('--calm')
 const gifName=calm?'faces.gif':'compare.gif'
 const webpName=calm?'walk-calm.webp':'walk.webp'
 async function originalWalk(){
-  const svg = await readFile('../../assets/chat-column-dark.svg','utf8')
-  const old = Array.from(svg.matchAll(/<image class="w(\d+)"[^>]+base64,([^"]+)"/g),
-    ([,,png]) => Buffer.from(png,'base64'))
-  assert.equal(old.length,8,'Comparison requires the original v1.0.2 chat column')
-  return old
+  const strip=await readFile('walk-v1.0.2.png')
+  return Promise.all(Array.from({length:8},(_,i)=>sharp(strip)
+    .extract({left:148*i,top:0,width:148,height:148}).png().toBuffer()))
 }
 
 const W=800, H=398, side=296

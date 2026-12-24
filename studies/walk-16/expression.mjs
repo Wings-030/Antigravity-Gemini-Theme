@@ -68,6 +68,9 @@ function twinkle(x,y,r){
     d="M0 -1 Q.14 -.12 .88 0 Q.14 .12 0 1 Q-.14 .12 -.88 0 Q-.14 -.12 0 -1Z"/>`
 }
 export async function animateCalm(sprite,i){
+  return overlay(sprite,i,calmDetail(i))
+}
+function calmDetail(i){
   const {eyes,mouth}=calmExpression(i)
   let detail=''
   if(eyes!=='open') detail+=clip('lids',lids,eyes==='blink'?resting:closed)
@@ -79,11 +82,14 @@ export async function animateCalm(sprite,i){
     const radius=20*Math.sin((i-39)*Math.PI/16)
     detail+=twinkle(752,486,radius)+twinkle(917,458,radius*.85)
   }
-  return overlay(sprite,i,detail)
+  return detail
+}
+export async function faceLayer(i,detail=calmDetail(i)){
+  if(!detail) return null
+  const layer=svg(888,148,`<g transform="${bodyTransform(i%16)}">${detail}</g>`)
+  return sharp(layer).resize(444).png().toBuffer()
 }
 async function overlay(sprite,i,detail){
-  if(!detail) return sprite
-  const layer=svg(888,148,`<g transform="${bodyTransform(i%16)}">${detail}</g>`)
-  const patch=await sharp(layer).resize(444).png().toBuffer()
-  return sprite.composite([{input:patch}])
+  const input=await faceLayer(i,detail)
+  return input?sprite.composite([{input}]):sprite
 }
