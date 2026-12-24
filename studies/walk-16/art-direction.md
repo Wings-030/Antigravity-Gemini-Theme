@@ -4,13 +4,21 @@
 
 ## B 版 · 日常表情
 
-[日常表情](calm.png) 以 A 版的 [笑脸主体](joy.png) 为底稿。保留头发、星形发饰、异瞳和服装，改为圆瞳、下垂的眼尾、圆形高光和小小的平嘴。两版共用同一套身体动作。
+[日常表情](calm.png) 以 A 版的 [笑脸主体](joy.png) 为底稿，参考原画的面部特写与主题原有的走路精灵。眼睛保留粉金异瞳、椭圆瞳孔和一侧眼白，嘴角有轻微弧度。两版共用同一套身体动作。
 
 <details>
 <summary>B 版日常表情 · 内置 ImageGen 提示词</summary>
 
-Precise expression and face design edit for a chibi animation. My uploaded PNG is the exact sprite layer. Please edit ONLY the facial features inside the face. Do NOT change the position, scale, angle, costume, hair, ears, silhouette, shoulder caps, art style, jewelry or cropping of this image. Keep its exact pixel registration so we can animate it. Keep the current transparent background as-is. Do not add arms, legs or other parts.
-Give this same chibi catgirl an irresistibly cute NEW FACE with a soft, calm, quietly curious everyday expression. A slightly vacant, innocent '...?' look, very relaxed. Very round and soft, sweet little mochi cheeks. The big change is the eyes. Replace the excited star-shaped pupils with beautifully detailed huge round glossy boba-like eyes with large rounded dark plum pupils, warm soft brown-violet lashes that curve gently DOWN at the outer corners, bright watery layered pink gemstone tones in the iris on the viewer's LEFT and warm glowing honey-gold tones on viewer's RIGHT, with two soft WHITE ROUND catchlights of different sizes in each eye, NO star inside either eye. Both eyes fully open, kind, glancing very subtly toward the viewer. Short soft eyebrows, no tension. Tiny pale pink oval blushes low on both cheeks with two little white glints, no heavy red stripes. A very very small closed neutral mouth, a tiny level soft line with no upturned corners, no pout, no smile, no frown. No teeth. Composed and endearingly adorable even at rest. Keep the iridescent multicolor four-pointed star hair clips and every strand of hair UNCHANGED, no other change outside the face. Premium Japanese hand painted anime game art, same weight delicate tinted ink and shading as original. Transparent PNG.
+A subtle premium chibi illustration retouch. Image 1 is our actual walking sprite. Image 2 is a portrait of this exact character showing her original personality. Image 3 is a tiny example of her soft chibi proportions. Make a polished new expression for the sprite in Image 1, absolutely no other changes to its silhouette or composition. Please keep this very specific recognizable character's gentle, playful, sweet look from image 2 but translated into a cuter miniature version as drawn in image 1. The moment is a shy, quietly affectionate little glance, as if our little cat just noticed us watching her. It must feel alive. She looks directly at us while walking to the right. Very small closed shy kitten mouth with a tiny soft waviness and rounded corners. Pink cheeks with a soft glow and two very fine tiny blush strokes. Soft, full, round chibi cheeks. Relaxed thin small curved brows.
+Key: keep the beautiful open rounded anime eye shape, lash direction and size of Image 1; change the irises to the expressive eyes of Image 2. Big bright clear raspberry-pink and honey-golden irises with a real dark oval cat pupil in each, soft berry shadow under sweeping lashes, translucent jewel-like luminous bottoms, a bright small round white catchlight off center, the tiniest reflected specks of color. No large symbols or stars within the eyes. Leave some white showing. Eye on viewer LEFT is pink and viewer RIGHT is yellow gold. Bright attentive gaze with subtle asymmetry, sweet, innocent, very chibi. Keep the original gentle curves, avoid sharp eyeliner wings or narrowed eyelids.
+The edit must preserve everything outside the face of IMAGE 1 exactly: precise alignment and scale, head tilt, whole flowing hair, hair stars, ears, shoulder caps, neck, torso and skirt as one piece. Exact pixel registration for the animation, no additions. No hands, arms, legs, tail, lettering or background. Single transparent square PNG.
+
+</details>
+
+<details>
+<summary>日常眨眼与放松嘴型 · 内置 ImageGen 提示词</summary>
+
+Animation cel edit. Match the attached transparent chibi sprite EXACTLY. Edit ONLY the eyes. She is in the middle of an ordinary calm blink. Both eyes fully shut, relaxed upper eyelids resting down, draw both lashes as lovely thin, soft dark plum crescent lines that dip DOWN in the middle like a shallow U, with tiny delicate outer lashes. No irises, no pupils, no whites. Serene, relaxed. Leave the tiny neutral mouth exactly where it is, her under-eye blush with the two little white dots on each cheek, eyebrows, head position, hair silhouette and bangs and whole body completely unchanged. No smiling. Exact same framing, colors, composition, size, pixel registration, ink and shading, same alpha as input. Do not add anything, no extra body parts. Transparent background, no letters.
 
 </details>
 
