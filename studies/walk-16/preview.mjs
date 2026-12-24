@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import sharp from 'sharp'
-import {stride, frameMs} from './art.mjs'
+import {stride, frameMs} from './motion.mjs'
 
 const svg = await readFile('../../assets/chat-column-dark.svg','utf8')
 const old = Array.from(svg.matchAll(/<image class="w(\d+)"[^>]+base64,([^"]+)"/g),
