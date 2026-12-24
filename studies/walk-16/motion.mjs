@@ -24,7 +24,7 @@ for (const [side,{knee:x,min,max,seam}] of legs.entries()){
   crops['calf'+side]=`M${min} 949H${x-35}A35 35 0 0 1 ${x+35} 949H${max}V1140L${x+8} 1151L${x-57} 1140V1112H${min}Z`
   crops['shoe'+side]=seam
 }
-function part(id,x,y,px,py,scale,angle){
+export function part(id,x,y,px,py,scale,angle){
   return `<g transform="translate(${x} ${y}) rotate(${angle}) scale(${scale}) translate(${-px} ${-py})"><use xlink:href="#model" clip-path="url(#${id})"/></g>`
 }
 // Find the contact point on the actual sole after rotating the shoe.
@@ -49,7 +49,7 @@ export function foot(i,side,depth){
   const lift=[0,0,0,0,0,0,0,0,0,3.1,6.2,8.3,7.8,6.2,4,1.8][i]
   return [(side?74:81)+ahead[i],floor-depth[side](pitch)-lift,pitch]
 }
-function leg(i,side,hipY,depth,pose){
+export function leg(i,side,hipY,depth,pose){
   const {knee,ankle}=legs[side]
   const [x,y,pitch]=pose?.feet[side] ?? foot(i,side,depth)
   const dx=x-(side?74:81), dy=y-hipY
@@ -83,9 +83,8 @@ export function render(i,model,size,depth,body,override){
     return [cx+dx*cos(lean*rad)-dy*sin(lean*rad),cy+dy*cos(lean*rad)+dx*sin(lean*rad)]
   }
   const [ax,ay]=joint(760,700),[bx,by]=joint(887,693)
-  const masks=Object.entries(crops).map(([id,d])=>`<clipPath id="${id}"><path d="${d}"/></clipPath>`).join('')
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${size}" height="${size}" viewBox="0 0 148 148">
-    <defs>${masks}<image id="model" width="1254" height="1254" xlink:href="data:image/png;base64,${model}"/></defs>
+    ${modelDefs(model)}
     <g transform="translate(5 0)">
     ${part('tail',cx-5,cy+4,1140,1026,.146,override?.tail ?? -11+9*sin(t-1.15)+2.2*sin(2*t-.5))}
     ${part('rightArm',bx,by,969,514,.121,override?.far ?? 32-29*swing)}
@@ -97,4 +96,9 @@ export function render(i,model,size,depth,body,override){
     ${part('leftArm',ax,ay,1049,190,.113,override?.near ?? -51+43*swing)}
     </g>
   </svg>`
+}
+
+export function modelDefs(model){
+  const masks=Object.entries(crops).map(([id,d])=>`<clipPath id="${id}"><path d="${d}"/></clipPath>`).join('')
+  return `<defs>${masks}<image id="model" width="1254" height="1254" xlink:href="data:image/png;base64,${model}"/></defs>`
 }
