@@ -15,13 +15,13 @@
 
 ## 效果预览
 
-### 🐾 v1.0.3 · 快看，她眼睛里的星星亮起来了！
+### 🐾 v1.0.4 · 哒哒哒……偷看我敲代码？💻
 
 <p align="center">
   <img src="previews/chibi-pet-showcase.gif" alt="Gemini 猫娘和星灵小宠物沿输入框顶边巡逻，途中停下来敲代码、跳跃和伸懒腰" width="600" />
 </p>
 
-刚出发时还一本正经，走着走着就「咦？」地张开小嘴。再等一小会儿，粉金色的眼睛里会闪出两颗四角星，连小虎牙都藏不住啦！✨
+来看看她的 [110 帧入座、打字和起身动画](studies/actions/typing/typing.webp)！刚出发时还一本正经，走着走着就「咦？」地张开小嘴。再等一小会儿，粉金色的眼睛里会闪出两颗四角星，连小虎牙都藏不住啦！✨
 
 <p align="center">
   <img src="studies/walk-16/expressions.png" alt="猫娘的五个表情特写，从日常、好奇、浅笑到露虎牙和眯眼笑" width="680" />
@@ -37,7 +37,7 @@
 | :---: | :---: |
 | ![Gemini Starlight Dark](previews/gemini-starlight-dark.gif) | ![Gemini Starlight Light](previews/gemini-starlight-light.gif) |
 
-> **动图小贴士** 💫 上方的 GIF 用模拟输入框展示完整的 18 秒巡逻。插件在对话页使用动态 SVG，在首页使用 96 帧动态 WebP。安装时复制 `assets/` 里的原文件就好，`previews/` 里的 GIF 留给大家预览和分享！
+> **动图小贴士** 💫 上方的 GIF 用模拟输入框展示完整的 21.6 秒巡逻。插件在对话页使用动态 SVG，在首页使用 96 帧动态 WebP。安装时复制 `assets/` 里的原文件就好，`previews/` 里的 GIF 留给大家预览和分享！
 
 ---
 
@@ -46,7 +46,7 @@
 - **成对深色 + 浅色模式（`Gemini Starlight`）**：同一主题名下无缝切换深空靛蓝（`#0b0e1d`）与柔雾薰衣草浅空（`#f6f5fa`），中心底色与星云壁纸精确衔接。
 - **输入框顶边的巡逻小队（`wallpapers.chatColumn`）** 🐱
   - **16 帧迈步，7 种表情**。每 45 毫秒换一帧，左右脚交替走完一轮只要 0.72 秒。抬膝、摆臂、尾巴轻轻一甩，鞋底正好踩在输入框上沿。表情有自己的节奏，平时自然眨眼，笑起来才有星星眼！
-  - **18 秒，6 幕小剧场**。猜猜回程时谁跑在前面？(≧▽≦)
+  - **21.6 秒，6 幕小剧场**。猜猜回程时谁跑在前面？(≧▽≦)
     1. **哒哒哒，出发！** 猫娘迈开小短腿向右走，星灵在身后一颠一颠地追。
     2. **到了，开工！** 她在右边坐下，抱起星光笔记本敲几行代码，还抽空朝你眨了下眼。
     3. **好耶！** 她高兴地举起双手蹦了一下，星灵也冒出了小爱心。💜
@@ -65,7 +65,7 @@
 
 ### 📦 下载即用
 
-1. [下载 Gemini Starlight v1.0.3 安装包](https://github.com/Wings-030/Antigravity-Gemini-Theme/releases/download/v1.0.3/antigravity-gemini-theme-v1.0.3.zip)，解压后把整个 `antigravity-gemini-theme/` 文件夹放进 `~/.gemini/config/plugins/`。Windows 用户可以在资源管理器地址栏输入 `%USERPROFILE%\.gemini\config\plugins\`。
+1. [下载 Gemini Starlight v1.0.4 安装包](https://github.com/Wings-030/Antigravity-Gemini-Theme/releases/download/v1.0.4/antigravity-gemini-theme-v1.0.4.zip)，解压后把整个 `antigravity-gemini-theme/` 文件夹放进 `~/.gemini/config/plugins/`。Windows 用户可以在资源管理器地址栏输入 `%USERPROFILE%\.gemini\config\plugins\`。
 2. 确认 `plugin.json` 就在 `antigravity-gemini-theme/` 这一层，然后[启用主题](#启用主题)。让小猫娘上班去！🐾
 
 ### 🛠️ 从源码安装

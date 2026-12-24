@@ -15,13 +15,13 @@ One **Gemini Starlight** preset pairs **Light & Dark** modes. Misty lavender by 
 
 ## Preview
 
-### 🐾 v1.0.3 · Catch the stars in her eyes!
+### 🐾 v1.0.4 · Tap tap tap… caught you looking! 💻
 
 <p align="center">
   <img src="previews/chibi-pet-showcase.gif" alt="Gemini Catgirl and her star spirit patrol the composer, stopping to type, hop, and stretch" width="600" />
 </p>
 
-She starts out looking very serious about her rounds. Then comes a tiny “Ooh!” Watch those pink and gold eyes for a pair of four-pointed stars. If you catch her grinning, you’ll spot a little fang, too! ✨
+Watch her [settle in, type and hop back up](studies/actions/typing/typing.webp) in 110 frames. She starts out looking very serious about her rounds. Then comes a tiny “Ooh!” Watch those pink and gold eyes for a pair of four-pointed stars. If you catch her grinning, you’ll spot a little fang, too! ✨
 
 <p align="center">
   <img src="studies/walk-16/expressions.png" alt="Five close-ups of Gemini looking calm, curious, smiling, showing a tiny fang, and beaming with her eyes closed" width="680" />
@@ -37,7 +37,7 @@ She starts out looking very serious about her rounds. Then comes a tiny “Ooh!�
 | :---: | :---: |
 | ![Gemini Starlight Dark](previews/gemini-starlight-dark.gif) | ![Gemini Starlight Light](previews/gemini-starlight-light.gif) |
 
-> **A little animation tip** 💫 The GIF above shows the full 18-second patrol on a mock composer. The plugin uses animated SVG in chat and a 96-frame animated WebP on Home. Install the originals from `assets/` and save the GIFs in `previews/` for sharing!
+> **A little animation tip** 💫 The GIF above shows the full 21.6-second patrol on a mock composer. The plugin uses animated SVG in chat and a 96-frame animated WebP on Home. Install the originals from `assets/` and save the GIFs in `previews/` for sharing!
 
 ---
 
@@ -46,7 +46,7 @@ She starts out looking very serious about her rounds. Then comes a tiny “Ooh!�
 - **Paired Dark & Light Modes (`Gemini Starlight`)**: Seamlessly switches between deep midnight cosmos (`#0b0e1d`) and airy pastel lavender twilight (`#f6f5fa`) under a single unified preset name.
 - **Meet the composer patrol (`wallpapers.chatColumn`)** 🐱
   - **16 walking frames and 7 expressions.** Each frame lasts 45 ms, so a full left–right stride takes 0.72 seconds. Knees lift, arms swing, and her tail swishes as her shoes land on the edge of your composer. Her expressions follow their own rhythm, from a quiet blink to a starry-eyed grin.
-  - **Six little scenes in 18 seconds.** Guess who leads the way home? (≧▽≦)
+  - **Six little scenes in 21.6 seconds.** Guess who leads the way home? (≧▽≦)
     1. **Off we go!** She trots to the right, with her little star spirit bobbing along behind.
     2. **Time to code!** She settles down on the right, opens her starry laptop, and sneaks you a wink between keystrokes.
     3. **Yippee!** Both hands go up as she hops for joy. Little hearts pop up over her buddy. 💜
@@ -65,7 +65,7 @@ She starts out looking very serious about her rounds. Then comes a tiny “Ooh!�
 
 ### 📦 Grab the ZIP
 
-1. [Download Gemini Starlight v1.0.3](https://github.com/Wings-030/Antigravity-Gemini-Theme/releases/download/v1.0.3/antigravity-gemini-theme-v1.0.3.zip), unzip it, and put the entire `antigravity-gemini-theme/` folder in `~/.gemini/config/plugins/`. On Windows, paste `%USERPROFILE%\.gemini\config\plugins\` into the File Explorer address bar.
+1. [Download Gemini Starlight v1.0.4](https://github.com/Wings-030/Antigravity-Gemini-Theme/releases/download/v1.0.4/antigravity-gemini-theme-v1.0.4.zip), unzip it, and put the entire `antigravity-gemini-theme/` folder in `~/.gemini/config/plugins/`. On Windows, paste `%USERPROFILE%\.gemini\config\plugins\` into the File Explorer address bar.
 2. Check that `plugin.json` sits directly inside `antigravity-gemini-theme/`, then [apply the theme](#apply-the-theme). Time for her first shift! 🐾
 
 ### 🛠️ Install from source

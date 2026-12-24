@@ -3,13 +3,13 @@
 import sharp from 'sharp'
 import {readFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
-import {frameMs} from './motion.mjs'
+import {ticks,codeStart,codeEnd,poseAt,typingTicks,tickMs} from './patrol.mjs'
 
 const source=await readFile('../../assets/chat-column-dark.svg','utf8')
 const images=Object.fromEntries([...source.matchAll(/<image class="([^"]+)"[^>]+href="([^"]+)"/g)]
   .map(([,key,data])=>[key,data]))
 const defs=source.slice(source.indexOf('<radialGradient'),source.indexOf('<style>'))
-const walk=source.slice(source.indexOf('<g class="cat-walk-dir">'),source.indexOf('<g class="cat-act-motion">'))
+const walk=source.slice(source.indexOf('<g class="cat-walk-dir">'),source.lastIndexOf('<g clip-path="url(#walkCell)">'))
 const ns='xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"'
 const frames=[]
 for(let i=0;i<88;i++){
@@ -33,20 +33,27 @@ function action(p){
   const val=i=>(a[i]??1)*(1-f)+(b[i]??1)*f
   return `translate(0 ${784+val(1)}) scale(${val(2)} ${val(3)}) translate(0 -784)`
 }
+const sheet=Buffer.from(images.typing.split(',')[1],'base64')
+const times=typingTicks((await sharp('../actions/typing/typing.webp',{animated:true}).metadata()).delay)
+async function typeFrame(tick){
+  const k=times.findLastIndex(t=>t<=tick)
+  const png=await sharp(sheet).extract({left:k%11*222,top:Math.floor(k/11)*222,width:222,height:222}).png().toBuffer()
+  return 'data:image/png;base64,'+png.toString('base64')
+}
 const width=680,height=230
-const output=Buffer.alloc(width*height*4*400)
+const output=Buffer.alloc(width*height*4*ticks)
 const stars=source.match(/<(?:path|circle) class="twinkle-[abc]"[^>]+>/g)
-for(let i=0;i<400;i++){
-  const p=i/4, ms=i*frameMs
-  const left=p>=52 && p<74, walking=p<22 || left, n=left?i-208:i
+for(let i=0;i<ticks;i++){
+  const p=poseAt(i), ms=i*tickMs, coding=i>=codeStart && i<codeEnd
+  const left=p>=52 && p<74, walking=p<22 || left, n=left?i-288:i
   const x=p<22?220+400*n/88:p<52?620:left?620-400*n/88:220
   const px=p<22?126+400*p/22:p<50?526:p<74?526-400*(p-50)/24:126
   const type=p<28 || (p>=33 && p<37)
-  const pose=p<40?(type?'type1':'type2'):p<45.2?'jump':p<52?'star':p<88?'stretch':p<93.2?'jump':'peace'
+  const pose=p<45.2?'jump':p<52?'star':p<88?'stretch':p<93.2?'jump':'peace'
   const pet=p<22 || (p>=50 && p<74)?'dash':p>=74 && p<88?'sleepy':
     (p<40 && type) || p>=96?'idle':'happy'
-  const f=ease((ms%1600)/800)
-  const cat=walking?frames[n]:images['c-'+pose]
+  const f=ease((ms%1800)/900)
+  const cat=walking?frames[n]:coding?await typeFrame(i):images['c-'+pose]
   const sparkle=stars.map((star,j)=>{
     const duration=[2600,3200,2300,3200,2600][j]
     const alpha=.35+.65*ease(2*ms/duration)
@@ -66,18 +73,18 @@ for(let i=0;i<400;i++){
       <g transform="translate(${px} ${742-13*f}) rotate(${11*f-5}) scale(${(p>=50 && p<74?-1:1)*(1.04-.08*f)} ${.96+.09*f})">
         <image x="-42" y="-42" width="84" height="84" xlink:href="${images['p-'+pet]}"/>
       </g>
-      <g transform="translate(${x} 0) ${walking?(left?'scale(-1 1)':''):action(p)}">
-        <image x="-74" y="${walking?640:636}" width="148" height="148" xlink:href="${cat}"/>
+      <g transform="translate(${x} 0) ${walking||coding?(left?'scale(-1 1)':''):action(p)}">
+        <image x="-74" y="${walking||coding?640:636}" width="148" height="148" xlink:href="${cat}"/>
       </g>
     </g></svg>`
   const frame=await sharp(Buffer.from(svg)).ensureAlpha().raw().toBuffer()
   frame.copy(output,i*frame.length)
 }
 const gif='../../previews/chibi-pet-showcase.gif'
-const delay=Array.from({length:400},(_,i)=>i%2?50:40)
-await sharp(output,{raw:{width,height:400*height,channels:4,pageHeight:height}})
+const delay=Array.from({length:ticks},(_,i)=>i%2?50:40)
+await sharp(output,{raw:{width,height:ticks*height,channels:4,pageHeight:height}})
   .gif({loop:0,delay,dither:.2,effort:2}).toFile(gif)
 const meta=await sharp(gif,{animated:true}).metadata()
 assert.equal(meta.loop,0)
-assert.equal(meta.delay.reduce((a,b)=>a+b),18000)
-console.log(gif,meta.pages,'frames, 18 seconds')
+assert.equal(meta.delay.reduce((a,b)=>a+b),ticks*tickMs)
+console.log(gif,meta.pages,'frames, 21.6 seconds')
