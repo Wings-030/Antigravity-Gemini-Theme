@@ -31,13 +31,23 @@
   <a href="studies/walk-16/walk-calm.webp">放大看她走一圈</a> · <a href="studies/walk-16/walk-calm.png">逐帧看她怎么迈步</a>
 </p>
 
+### 🎬 排练花絮 · 这次，面朝你啦！
+
+<p align="center">
+  <img src="studies/actions/patrol.gif" alt="六幕连播样片，猫娘敲完代码后正面托星，回程后伸懒腰、揉眼睛，再眨眼比耶" width="600" />
+</p>
+
+代码跑通啦！她朝你[捧起一颗四角星](studies/actions/celebrate/rail.gif) ✨ 跑回来又忍不住[伸个懒腰、揉揉眼睛](studies/actions/rest/rail.gif)。困了吗？才没有！[眨眼比个耶](studies/actions/peace/rail.gif) ✌️
+
+这段 **21.6 秒开发样片**沿用了 v1.0.4 的行走和打字。三个正面动作还没接入安装包，转身衔接、星灵和首页动画还在排队。🐾
+
 ### 🌌 首页星空
 
 | 深色模式（`Gemini Starlight`） | 浅色模式（`Gemini Starlight`） |
 | :---: | :---: |
 | ![Gemini Starlight Dark](previews/gemini-starlight-dark.gif) | ![Gemini Starlight Light](previews/gemini-starlight-light.gif) |
 
-> **动图小贴士** 💫 上方的 GIF 用模拟输入框展示完整的 21.6 秒巡逻。插件在对话页使用动态 SVG，在首页使用 96 帧动态 WebP。安装时复制 `assets/` 里的原文件就好，`previews/` 里的 GIF 留给大家预览和分享！
+> **动图小贴士** 💫 v1.0.4 预览展示了安装包里的 21.6 秒巡逻。插件在对话页使用动态 SVG，在首页使用 96 帧动态 WebP。安装时复制 `assets/` 里的原文件就好，`previews/` 里的 GIF 留给大家预览和分享！
 
 ---
 
@@ -117,6 +127,7 @@ antigravity-gemini-theme/
 │   ├── chat-column-dark.svg           # 16 帧迈步与 7 种表情（深色）
 │   └── chat-column-light.svg          # 16 帧迈步与 7 种表情（浅色）
 ├── studies/walk-16/                   # 行走与表情原稿、精灵表和制作脚本
+├── studies/actions/                   # 动作原画、精灵表、构建脚本与六幕连播样片
 └── previews/
     ├── chibi-pet-showcase.gif         # 输入框顶边迈步巡逻展示 GIF
     ├── gemini-starlight-dark.gif      # 深色模式首页动态预览 GIF

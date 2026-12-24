@@ -40,10 +40,14 @@ async function typeFrame(tick){
   const png=await sharp(sheet).extract({left:k%11*222,top:Math.floor(k/11)*222,width:222,height:222}).png().toBuffer()
   return 'data:image/png;base64,'+png.toString('base64')
 }
+// --study leaves the shipped preview and both SVGs untouched.
+const study=process.argv.includes('--study')
+const clock=Array.from({length:ticks},(_,tick)=>({tick,duration:tick%2?50:40}))
+const timeline=study?await (await import('../actions/patrol.mjs')).studyTimeline(clock):clock
 const width=680,height=230
-const output=Buffer.alloc(width*height*4*ticks)
+const output=Buffer.alloc(width*height*4*timeline.length)
 const stars=source.match(/<(?:path|circle) class="twinkle-[abc]"[^>]+>/g)
-for(let i=0;i<ticks;i++){
+for(const [index,{tick:i,src,translateY}] of timeline.entries()){
   const p=poseAt(i), ms=i*tickMs, coding=i>=codeStart && i<codeEnd
   const left=p>=52 && p<74, walking=p<22 || left, n=left?i-288:i
   const x=p<22?220+400*n/88:p<52?620:left?620-400*n/88:220
@@ -53,7 +57,9 @@ for(let i=0;i<ticks;i++){
   const pet=p<22 || (p>=50 && p<74)?'dash':p>=74 && p<88?'sleepy':
     (p<40 && type) || p>=96?'idle':'happy'
   const f=ease((ms%1800)/900)
-  const cat=walking?frames[n]:coding?await typeFrame(i):images['c-'+pose]
+  if(study)assert.equal(Boolean(src),!walking&&!coding)
+  const cat=walking?frames[n]:coding?await typeFrame(i):src??images['c-'+pose]
+  const transform=src?'translate(0 '+translateY+')':walking||coding?(left?'scale(-1 1)':''):action(p)
   const sparkle=stars.map((star,j)=>{
     const duration=[2600,3200,2300,3200,2600][j]
     const alpha=.35+.65*ease(2*ms/duration)
@@ -73,16 +79,16 @@ for(let i=0;i<ticks;i++){
       <g transform="translate(${px} ${742-13*f}) rotate(${11*f-5}) scale(${(p>=50 && p<74?-1:1)*(1.04-.08*f)} ${.96+.09*f})">
         <image x="-42" y="-42" width="84" height="84" xlink:href="${images['p-'+pet]}"/>
       </g>
-      <g transform="translate(${x} 0) ${walking||coding?(left?'scale(-1 1)':''):action(p)}">
-        <image x="-74" y="${walking||coding?640:636}" width="148" height="148" xlink:href="${cat}"/>
+      <g transform="translate(${x} 0) ${transform}">
+        <image x="-74" y="${walking||coding||src?640:636}" width="148" height="148" xlink:href="${cat}"/>
       </g>
     </g></svg>`
   const frame=await sharp(Buffer.from(svg)).ensureAlpha().raw().toBuffer()
-  frame.copy(output,i*frame.length)
+  frame.copy(output,index*frame.length)
 }
-const gif='../../previews/chibi-pet-showcase.gif'
-const delay=Array.from({length:ticks},(_,i)=>i%2?50:40)
-await sharp(output,{raw:{width,height:ticks*height,channels:4,pageHeight:height}})
+const gif=study?'../actions/patrol.gif':'../../previews/chibi-pet-showcase.gif'
+const delay=timeline.map(f=>f.duration)
+await sharp(output,{raw:{width,height:timeline.length*height,channels:4,pageHeight:height}})
   .gif({loop:0,delay,dither:.2,effort:2}).toFile(gif)
 const meta=await sharp(gif,{animated:true}).metadata()
 assert.equal(meta.loop,0)

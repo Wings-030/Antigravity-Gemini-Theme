@@ -31,13 +31,23 @@ Watch her [settle in, type and hop back up](studies/actions/typing/typing.webp) 
   <a href="studies/walk-16/walk-calm.webp">Watch her walk up close</a> · <a href="studies/walk-16/walk-calm.png">See all 16 frames</a>
 </p>
 
+### 🎬 In rehearsal · A little wink just for you!
+
+<p align="center">
+  <img src="studies/actions/patrol.gif" alt="Six-scene rehearsal with the new front-facing star jump, sleepy stretch, eye rub and winking peace sign" width="600" />
+</p>
+
+The code runs! She faces you and [holds up a four-pointed star](studies/actions/celebrate/rail.gif) ✨ Back from her lap, she [stretches and rubs her eyes](studies/actions/rest/rail.gif). Sleepy? Who, her? [One wink and a peace sign](studies/actions/peace/rail.gif) ✌️
+
+This **21.6-second work in progress** keeps the walk and typing from v1.0.4. The three front-facing moves are still in rehearsal and aren't in the download yet. Turns, the star spirit and Home animations are up next. 🐾
+
 ### 🌌 Home skies
 
 | Dark Mode (`Gemini Starlight`) | Light Mode (`Gemini Starlight`) |
 | :---: | :---: |
 | ![Gemini Starlight Dark](previews/gemini-starlight-dark.gif) | ![Gemini Starlight Light](previews/gemini-starlight-light.gif) |
 
-> **A little animation tip** 💫 The GIF above shows the full 21.6-second patrol on a mock composer. The plugin uses animated SVG in chat and a 96-frame animated WebP on Home. Install the originals from `assets/` and save the GIFs in `previews/` for sharing!
+> **A little animation tip** 💫 The v1.0.4 preview shows the full 21.6-second patrol from the download. The plugin uses animated SVG in chat and a 96-frame animated WebP on Home. Install the originals from `assets/` and save the GIFs in `previews/` for sharing!
 
 ---
 
@@ -117,6 +127,7 @@ antigravity-gemini-theme/
 │   ├── chat-column-dark.svg           # 16-frame walk and 7 expressions (Dark)
 │   └── chat-column-light.svg          # 16-frame walk and 7 expressions (Light)
 ├── studies/walk-16/                   # Walk and expression artwork, sprite sheets and build scripts
+├── studies/actions/                   # Action artwork, sprite sheets, build scripts and six-scene rehearsal
 └── previews/
     ├── chibi-pet-showcase.gif         # Composer-top stepping patrol GIF preview
     ├── gemini-starlight-dark.gif      # Dark mode Home GIF preview
