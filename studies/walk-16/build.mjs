@@ -2,10 +2,11 @@ import assert from 'node:assert/strict'
 import sharp from 'sharp'
 import {readFile} from 'node:fs/promises'
 import {render, foot, stride, soles} from './motion.mjs'
+import {smilingBody} from './expression.mjs'
 
 const size = 444
 const model = await readFile('model.png','base64')
-const joy = await readFile('joy.png','base64')
+const joy = await smilingBody()
 const image = sharp('model.png')
 const {width,height,hasAlpha} = await image.metadata()
 assert(width===1254 && height===1254 && hasAlpha, 'model coordinate system changed')

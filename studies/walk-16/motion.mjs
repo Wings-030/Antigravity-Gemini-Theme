@@ -64,11 +64,19 @@ function leg(i,side,hipY,depth){
     part('shoe'+side,x,y,ankle,1145,legScale,pitch)+
     part('calf'+side,kx,ky,knee,950,legScale,shin)
 }
-export function render(i,model,size,depth,joy){
+function pose(i){
   const t=i*PI/8
   const bob=2.05*sin(2*t)+.54*cos(2*t)+.25*cos(4*t)
   const cx=77+.7*sin(t-.4), cy=92.9+bob
   const lean=.78*sin(2*t-.5)+1.18*cos(t)
+  return {t,cx,cy,lean}
+}
+export function bodyTransform(i){
+  const {cx,cy,lean}=pose(i)
+  return `translate(${cx+5} ${cy}) rotate(${lean}) scale(${bodyScale}) translate(${-pivot[0]} ${-pivot[1]})`
+}
+export function render(i,model,size,depth,joy){
+  const {t,cx,cy,lean}=pose(i)
   const swing=cos(t-.30)
   const joint=(x,y)=>{
     const dx=(x-pivot[0])*bodyScale,dy=(y-pivot[1])*bodyScale
@@ -83,8 +91,9 @@ export function render(i,model,size,depth,joy){
     ${part('rightArm',bx,by,969,514,.121,32-29*swing)}
     ${leg((i+8)%16,0,cy,depth)}
     ${leg(i,1,cy,depth)}
-    <image transform="translate(${cx} ${cy}) rotate(${lean}) scale(${bodyScale})"
-      x="${-pivot[0]}" y="${-pivot[1]}" width="1254" height="1254" xlink:href="data:image/png;base64,${joy}"/>
+    </g>
+    <image transform="${bodyTransform(i)}" width="1254" height="1254" xlink:href="data:image/png;base64,${joy}"/>
+    <g transform="translate(5 0)">
     ${part('leftArm',ax,ay,1049,190,.113,-51+43*swing)}
     </g>
   </svg>`

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import sharp from 'sharp'
 import {stride, frameMs} from './motion.mjs'
+import {animate, count} from './expression.mjs'
 
 const svg = await readFile('../../assets/chat-column-dark.svg','utf8')
 const old = Array.from(svg.matchAll(/<image class="w(\d+)"[^>]+base64,([^"]+)"/g),
@@ -44,26 +45,33 @@ const toAnimation = (frames,width,pageHeight)=>sharp(Buffer.concat(frames),
   {raw:{width,height:frames.length*pageHeight,pageHeight,channels:4}})
 const atlas=await readFile('walk.png')
 const webp=[], comparison=[]
+const frames=[]
 for(let i=0;i<16;i++){
-  const sprite=sharp(atlas).extract({left:i%4*444,top:Math.floor(i/4)*444,width:444,height:444})
-  webp.push(await sprite.clone().raw().toBuffer())
+  frames.push(await sharp(atlas).extract({left:i%4*444,top:Math.floor(i/4)*444,width:444,height:444}).png().toBuffer())
+}
+for(let n=0;n<count;n++){
+  const i=n%16
+  const sprite=await animate(sharp(frames[i]),n)
+  const rgba=await sprite.raw().toBuffer()
+  webp.push(rgba)
   const before=await sharp(old[i>>1]).resize(side).png().toBuffer()
-  const after=await sprite.resize(side).png().toBuffer()
+  const after=await sharp(rgba,{raw:{width:444,height:444,channels:4}}).resize(side).png().toBuffer()
   comparison.push(await sharp(background).composite([
     {input:marks(i),left:0,top:0},
     {input:before,left:200-side/2,top:70},
     {input:after,left:600-side/2,top:70}
   ]).raw().toBuffer())
 }
-await toAnimation(webp,444,444).webp({loop:0,delay:webp.map(()=>frameMs),lossless:true}).toFile('walk.webp')
+await toAnimation(webp,444,444).webp({loop:0,delay:webp.map(()=>frameMs),quality:94,alphaQuality:100}).toFile('walk.webp')
 // GIF delays are integer centiseconds. Each pair must still equal one original frame.
 const delay=comparison.map((_,i)=>i%2===0?40:50)
-await toAnimation(comparison,W,H).gif({loop:0,delay,dither:.25,effort:7}).toFile('compare.gif')
+await toAnimation(comparison,W,H).gif({loop:0,delay,dither:.25,effort:2}).toFile('compare.gif')
 for(const name of ['walk.webp','compare.gif']){
   const meta=await sharp(name,{animated:true}).metadata()
-  assert.equal(meta.pages,16)
+  assert.equal(meta.pages,count)
   assert.equal(meta.loop,0)
   assert.deepEqual(meta.delay,name==='walk.webp'?webp.map(()=>frameMs):delay)
-  assert.equal(meta.delay.reduce((a,b)=>a+b),frameMs*16)
-  console.log(name,meta.pages,'frames,',meta.delay.join(' '),'ms')
+  const duration=meta.delay.reduce((a,b)=>a+b)
+  assert.equal(duration,frameMs*count)
+  console.log(name,meta.pages,'frames,',duration,'ms')
 }

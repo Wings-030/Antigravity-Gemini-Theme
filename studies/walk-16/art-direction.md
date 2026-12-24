@@ -4,6 +4,15 @@
 
 ## 笑脸精修
 
+[闭眼抿嘴稿](blink.png) 提供眨眼与抿嘴的局部画面。走路时默认抿嘴，微张嘴是两种嘴型之间的过渡。
+
+<details>
+<summary>闭眼与抿嘴 · 内置 ImageGen 提示词</summary>
+
+Precise expression edit for an animation cel. Preserve this sprite EXACTLY as supplied including identical composition, pixel registration, colors, posture, proportions, contours, brushwork and transparency. Change only the expression in these two small areas: 1. replace the wide open mouth with a SMALL CLOSED curved kitty smile, a subtle w-shaped content smile. No teeth or tongue. 2. Both eyes are completely closed for a happy blink. Show two pretty gently curved dark eyelashes with upturned outer lashes, both lids drawn as happy upside-down U's, no white or iris showing. Keep her warm soft pink blushing cheeks. Same bangs, same three hair stars and hair curls, EXACT head tilt, same shoulders and cropped costume. No other modifications. No arms, legs or extra elements. Keep current transparent background and square composition.
+
+</details>
+
 [笑脸主体](joy.png) 沿用 [上一稿](model.png) 的整体造型，参考 v1.0.2 走路时的笑脸，保留从呆毛到裙摆的完整绘图。原来的手臂、腿和尾巴继续使用。
 
 <details>
