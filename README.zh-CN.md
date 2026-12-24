@@ -4,7 +4,9 @@
   <a href="README.md">English</a> | <strong>简体中文</strong>
 </p>
 
-一套为 **Google Antigravity** 打造的成对**深色 + 浅色星空 Gemini 主题插件**：左右边缘柔和渐隐的水彩星云背景、经过 WCAG AA 对比度校验的配色与代码语法高亮，以及一只会踩在输入框顶边**迈步走来走去、打字、举星星、伸懒腰**的动态 Q 版猫娘与漂浮星灵小宠物！
+给 **Google Antigravity** 铺上一片水彩星空，再把输入框顶边借给一只 **Q 版 Gemini 猫娘**当巡逻路线！她会带着星灵小宠物哒哒哒地走过来，眨眨眼，掏出小笔记本，陪你一起敲代码。🐾
+
+**深色 + 浅色双主题**共用一个 `Gemini Starlight` 预设。白天是柔雾薰衣草，夜里是深空靛蓝。换个天色，巡逻小队照常上班！(๑•̀ㅂ•́)و✧
 
 > **形象来源与版权声明：**
 > 本主题中的 Q 版猫娘角色形象为基于原作者 **ZipZipPipe**（Bilibili）创作的 **Gemini 拟人猫娘形象**进行的非商用二次创作。本仓库遵循 **[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)** 协议开源，**严禁用于任何商业用途**。详情请见[鸣谢与开源协议](#鸣谢与开源协议)。
@@ -13,42 +15,64 @@
 
 ## 效果预览
 
+### 🐾 v1.0.3 · 快看，她眼睛里的星星亮起来了！
+
 <p align="center">
-  <img src="previews/chibi-pet-showcase.gif" alt="Q 版 Gemini 猫娘与漂浮星灵小宠物输入框顶边巡逻动图预览" width="600" />
+  <img src="previews/chibi-pet-showcase.gif" alt="Gemini 猫娘和星灵小宠物沿输入框顶边巡逻，途中停下来敲代码、跳跃和伸懒腰" width="600" />
 </p>
+
+刚出发时还一本正经，走着走着就「咦？」地张开小嘴。再等一小会儿，粉金色的眼睛里会闪出两颗四角星，连小虎牙都藏不住啦！✨
+
+<p align="center">
+  <img src="studies/walk-16/expressions.png" alt="猫娘的五个表情特写，从日常、好奇、浅笑到露虎牙和眯眼笑" width="680" />
+</p>
+
+<p align="center">
+  <a href="studies/walk-16/walk-calm.webp">放大看她走一圈</a> · <a href="studies/walk-16/walk-calm.png">逐帧看她怎么迈步</a>
+</p>
+
+### 🌌 首页星空
 
 | 深色模式（`Gemini Starlight`） | 浅色模式（`Gemini Starlight`） |
 | :---: | :---: |
 | ![Gemini Starlight Dark](previews/gemini-starlight-dark.gif) | ![Gemini Starlight Light](previews/gemini-starlight-light.gif) |
 
-> **关于动图格式说明：** Antigravity 主题引擎原生支持动态 `.webp` 与动态 `.svg`（CSS `@keyframes`，并支持系统减少动态效果设置），不支持直接将 `.gif` 作为主题壁纸加载。因此插件内部使用透明通道清晰的动态 `.svg`（对话页输入框上方）与 96 帧流畅动态 `.webp`（首页），同时在 `previews/` 目录下提供同步更新的 `.gif` 动图，方便开源展示与分享。
+> **动图小贴士** 💫 上方的 GIF 用模拟输入框展示完整的 18 秒巡逻。插件在对话页使用动态 SVG，在首页使用 96 帧动态 WebP。安装时复制 `assets/` 里的原文件就好，`previews/` 里的 GIF 留给大家预览和分享！
 
 ---
 
 ## 主题特性
 
 - **成对深色 + 浅色模式（`Gemini Starlight`）**：同一主题名下无缝切换深空靛蓝（`#0b0e1d`）与柔雾薰衣草浅空（`#f6f5fa`），中心底色与星云壁纸精确衔接。
-- **输入框顶边「桌面宠物」8 帧真实迈步巡逻（`v1.0.2`）**：
-  - **对话页输入框上方（`wallpapers.chatColumn`）**：采用 `preserveAspectRatio="xMidYMax meet"` 的动态 `.svg`，任何窗口尺寸下均精准贴合输入框上边缘不变形。内置 **18 张定制精灵**与 **8 帧左右脚完整交替步行循环（约 11.1 FPS，含屈膝抬腿、重心起伏与反向摆臂）**，演绎 **18 秒 6 幕无缝巡逻剧情**：
-    1. **向右自然迈步走** — 猫娘以完整 8 帧左右交替步伐（落地 → 缓冲 → 交错抬膝 → 迈步）踩着输入框顶边走往右侧，星灵小宠物加速冲刺尾随；
-    2. **右侧停下敲代码** — 坐地抱起星光笔记本认真打字并俏皮眨眼，小宠物开心回应；
-    3. **星光庆祝时刻** — 开心起跳，得意地双手举起闪耀的 Gemini 四角星；
-    4. **转身向左自然走回** — 小宠物调头冲在前面领路，猫娘迈着流畅交替步追着它走回左侧；
-    5. **左侧伸懒腰 & 小憩** — 猫娘闭眼伸个大懒腰（`> ▽ <`），小宠物团成软乎乎的麻薯球打盹（`u ω u`）；
-    6. **元气收尾** — 精神满满跳起来比耶卖萌，无缝衔接下一轮巡逻！
-  - **首页背景（`wallpapers.home`）**：96 帧流畅动态 `.webp`，水彩星空星云环绕四周、四角星闪烁，Q 版猫娘与小宠物在首页上方星空中巡逻互动。
-  - **对话页背景（`wallpapers.chat`）**：左右边缘渐隐的水彩星云与金色星图，中央留白干净清爽，长时间阅读与写代码不干扰视线。
+- **输入框顶边的巡逻小队（`wallpapers.chatColumn`）** 🐱
+  - **16 帧迈步，7 种表情**。每 45 毫秒换一帧，左右脚交替走完一轮只要 0.72 秒。抬膝、摆臂、尾巴轻轻一甩，鞋底正好踩在输入框上沿。表情有自己的节奏，平时自然眨眼，笑起来才有星星眼！
+  - **18 秒，6 幕小剧场**。猜猜回程时谁跑在前面？(≧▽≦)
+    1. **哒哒哒，出发！** 猫娘迈开小短腿向右走，星灵在身后一颠一颠地追。
+    2. **到了，开工！** 她在右边坐下，抱起星光笔记本敲几行代码，还抽空朝你眨了下眼。
+    3. **好耶！** 她高兴地举起双手蹦了一下，星灵也冒出了小爱心。💜
+    4. **诶，等等我！** 星灵抢先掉头往左冲，这回轮到猫娘追它啦。
+    5. **伸个懒腰～** 猫娘舒舒服服地一抻 `> ▽ <`，星灵已经团成了一颗打盹的麻薯 `u ω u`。
+    6. **元气回满！** 再蹦一下，摆个俏皮姿势，下一轮巡逻开始啦！🐾
+  - 动态 SVG 使用 `preserveAspectRatio="xMidYMax meet"`，随窗口等比缩放。开启系统「减少动态效果」后，猫娘就安静地抱着笔记本，星灵守在旁边。
+- **首页背景（`wallpapers.home`）**：96 帧流畅动态 `.webp`，水彩星空星云环绕四周、四角星闪烁，Q 版猫娘与小宠物在首页上方星空中巡逻互动。
+- **对话页背景（`wallpapers.chat`）**：左右边缘渐隐的水彩星云与金色星图，中央留白干净清爽，长时间阅读与写代码不干扰视线。
 - **高可读性与无障碍支持**：
-  - 全套正文、主按钮、链接、状态徽章与代码注释均达到或超过 **WCAG AA** 对比度标准；
-  - 动态 `.svg` 完整支持 `@media (prefers-reduced-motion: reduce)`。
+  - 全套正文、主按钮、链接、状态徽章与代码注释均达到或超过 **WCAG AA** 对比度标准。
 
 ---
 
 ## 安装方式
 
-将插件文件复制到 Antigravity 全局插件目录（`~/.gemini/config/plugins/`）：
+### 📦 下载即用
 
-### Windows（PowerShell）
+1. [下载 Gemini Starlight v1.0.3 安装包](https://github.com/Wings-030/Antigravity-Gemini-Theme/releases/download/v1.0.3/antigravity-gemini-theme-v1.0.3.zip)，解压后把整个 `antigravity-gemini-theme/` 文件夹放进 `~/.gemini/config/plugins/`。Windows 用户可以在资源管理器地址栏输入 `%USERPROFILE%\.gemini\config\plugins\`。
+2. 确认 `plugin.json` 就在 `antigravity-gemini-theme/` 这一层，然后[启用主题](#启用主题)。让小猫娘上班去！🐾
+
+### 🛠️ 从源码安装
+
+在仓库根目录运行对应命令，把插件复制到 Antigravity 全局插件目录（`~/.gemini/config/plugins/`）。从旧版升级也可以用同一条命令。
+
+#### Windows（PowerShell）
 
 ```powershell
 $target = "$env:USERPROFILE\.gemini\config\plugins\antigravity-gemini-theme"
@@ -56,7 +80,7 @@ New-Item -ItemType Directory -Force -Path $target | Out-Null
 Copy-Item -Recurse -Force plugin.json, README.md, README.zh-CN.md, LICENSE, themes, assets -Destination $target
 ```
 
-### macOS / Linux
+#### macOS / Linux
 
 ```bash
 mkdir -p ~/.gemini/config/plugins/antigravity-gemini-theme
@@ -90,12 +114,13 @@ antigravity-gemini-theme/
 │   ├── home-light.webp                # 96 帧动态首页壁纸（浅色）
 │   ├── chat-dark.webp                 # 边缘渐隐对话背景（深色）
 │   ├── chat-light.webp                # 边缘渐隐对话背景（浅色）
-│   ├── chat-column-dark.svg           # 8 帧交替迈步桌面宠物动态层（深色）
-│   └── chat-column-light.svg          # 8 帧交替迈步桌面宠物动态层（浅色）
+│   ├── chat-column-dark.svg           # 16 帧迈步与 7 种表情（深色）
+│   └── chat-column-light.svg          # 16 帧迈步与 7 种表情（浅色）
+├── studies/walk-16/                   # 行走与表情原稿、精灵表和制作脚本
 └── previews/
     ├── chibi-pet-showcase.gif         # 输入框顶边迈步巡逻展示 GIF
-    ├── gemini-starlight-dark.gif      # 深色模式完整动态预览 GIF
-    └── gemini-starlight-light.gif     # 浅色模式完整动态预览 GIF
+    ├── gemini-starlight-dark.gif      # 深色模式首页动态预览 GIF
+    └── gemini-starlight-light.gif     # 浅色模式首页动态预览 GIF
 ```
 
 ---

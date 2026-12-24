@@ -4,7 +4,9 @@
   <strong>English</strong> | <a href="README.zh-CN.md">简体中文</a>
 </p>
 
-A paired **Dark & Light** starry Gemini UI theme plugin for **Google Antigravity**, featuring watercolor celestial nebula wallpapers, WCAG AA verified syntax highlighting, and an **animated chibi Gemini Catgirl** with her **floating star-spirit pet** patrolling right along the top of your composer.
+Give **Google Antigravity** a watercolor night sky and a **chibi Gemini Catgirl** a little stretch of your composer to patrol! She comes trotting along the top edge with a floating star spirit in tow, gives you a wink, and opens her tiny laptop for a little pair programming. 🐾
+
+One **Gemini Starlight** preset pairs **Light & Dark** modes. Misty lavender by day, deep indigo by night. The patrol takes both shifts! (๑•̀ㅂ•́)و✧
 
 > **Character Attribution & Non-Commercial Notice:**
 > The chibi Gemini Catgirl featured in this theme is a **non-commercial fan derivative work** based on the original Gemini Catgirl character design by **ZipZipPipe** (Bilibili). This repository is released under **[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)** and is **strictly prohibited from any commercial use**. See [Credits & License](#credits--license) for full details.
@@ -13,42 +15,64 @@ A paired **Dark & Light** starry Gemini UI theme plugin for **Google Antigravity
 
 ## Preview
 
+### 🐾 v1.0.3 · Catch the stars in her eyes!
+
 <p align="center">
-  <img src="previews/chibi-pet-showcase.gif" alt="Animated Chibi Gemini Catgirl and Floating Star-Spirit Pet Patrolling Across the Composer" width="600" />
+  <img src="previews/chibi-pet-showcase.gif" alt="Gemini Catgirl and her star spirit patrol the composer, stopping to type, hop, and stretch" width="600" />
 </p>
+
+She starts out looking very serious about her rounds. Then comes a tiny “Ooh!” Watch those pink and gold eyes for a pair of four-pointed stars. If you catch her grinning, you’ll spot a little fang, too! ✨
+
+<p align="center">
+  <img src="studies/walk-16/expressions.png" alt="Five close-ups of Gemini looking calm, curious, smiling, showing a tiny fang, and beaming with her eyes closed" width="680" />
+</p>
+
+<p align="center">
+  <a href="studies/walk-16/walk-calm.webp">Watch her walk up close</a> · <a href="studies/walk-16/walk-calm.png">See all 16 frames</a>
+</p>
+
+### 🌌 Home skies
 
 | Dark Mode (`Gemini Starlight`) | Light Mode (`Gemini Starlight`) |
 | :---: | :---: |
 | ![Gemini Starlight Dark](previews/gemini-starlight-dark.gif) | ![Gemini Starlight Light](previews/gemini-starlight-light.gif) |
 
-> **About animation formats:** Antigravity's theme engine natively renders animated `.webp` and animated `.svg` (CSS `@keyframes` with `prefers-reduced-motion` support), while `.gif` is not supported as a wallpaper asset. The theme plugin uses crisp lossless-alpha animated `.svg` (Chat column) and 96-frame animated `.webp` (Home) internally, and provides matching `.gif` previews under `previews/` for documentation and sharing.
+> **A little animation tip** 💫 The GIF above shows the full 18-second patrol on a mock composer. The plugin uses animated SVG in chat and a 96-frame animated WebP on Home. Install the originals from `assets/` and save the GIFs in `previews/` for sharing!
 
 ---
 
 ## Features
 
 - **Paired Dark & Light Modes (`Gemini Starlight`)**: Seamlessly switches between deep midnight cosmos (`#0b0e1d`) and airy pastel lavender twilight (`#f6f5fa`) under a single unified preset name.
-- **Desktop-Pet Patrol Animation (`v1.0.2`)**:
-  - **Chat Column (`wallpapers.chatColumn`)**: Aspect-ratio-safe animated `.svg` (`preserveAspectRatio="xMidYMax meet"`) anchored directly along the top edge of the chat composer. Runs an **18-second seamless 6-act patrol** powered by a **true 8-frame alternating Left–Right walk cycle (`~11.1 FPS`)** with knee-bend stride physics, counter-swinging arms, and **18 custom chibi sprites**:
-    1. **Rightward Alternating Walk** — Catgirl walks briskly across the composer with full 8-frame alternating footsteps (Contact → Down → Passing → Reach on both left and right legs) while her floating star-spirit pet zooms behind her.
-    2. **Cozy Laptop Coding** — Stops on the right to type on her glowing Gemini star laptop with playful winks.
-    3. **Starry Celebration** — Joyful hop and proudly holding up a glowing four-pointed Gemini star.
-    4. **Leftward Alternating Walk** — Turns around and walks back across the composer chasing her zooming pet.
-    5. **Cozy Stretch & Nap** — Stops on the left for a cute `> ▽ <` stretch while her pet curls into a blissful sleepy mochi loaf (`u ω u`).
-    6. **Joyful Finale** — Perks up with a happy hop and cheerful peace sign before patrolling again.
-  - **Home (`wallpapers.home`)**: 96-frame animated `.webp` featuring watercolor starry nebula edges, twinkling four-pointed Gemini stars, and the patrolling chibi Gemini Catgirl + bouncing star-spirit pet.
-  - **Chat Background (`wallpapers.chat`)**: Watercolor starry nebula framing the left and right edges with a clean, uncluttered center for effortless readability.
+- **Meet the composer patrol (`wallpapers.chatColumn`)** 🐱
+  - **16 walking frames and 7 expressions.** Each frame lasts 45 ms, so a full left–right stride takes 0.72 seconds. Knees lift, arms swing, and her tail swishes as her shoes land on the edge of your composer. Her expressions follow their own rhythm, from a quiet blink to a starry-eyed grin.
+  - **Six little scenes in 18 seconds.** Guess who leads the way home? (≧▽≦)
+    1. **Off we go!** She trots to the right, with her little star spirit bobbing along behind.
+    2. **Time to code!** She settles down on the right, opens her starry laptop, and sneaks you a wink between keystrokes.
+    3. **Yippee!** Both hands go up as she hops for joy. Little hearts pop up over her buddy. 💜
+    4. **Hey, wait for me!** The star spirit doubles back to the left. Now she’s the one playing catch-up!
+    5. **Biiig stretch!** She stretches with a happy `> ▽ <` while her buddy curls up into a sleepy mochi ball `u ω u`.
+    6. **All charged up!** One last hop, a cheeky pose, and they’re off on another lap! 🐾
+  - The animated SVG uses `preserveAspectRatio="xMidYMax meet"` to keep her proportions as the window resizes. Turn on reduced motion and she’ll sit quietly with her laptop and her buddy by her side.
+- **Home (`wallpapers.home`)**: 96-frame animated `.webp` featuring watercolor starry nebula edges, twinkling four-pointed Gemini stars, and the patrolling chibi Gemini Catgirl + bouncing star-spirit pet.
+- **Chat Background (`wallpapers.chat`)**: Watercolor starry nebula framing the left and right edges with a clean, uncluttered center for effortless readability.
 - **Accessible & Readable**:
   - Body text, primary controls, links, status badges, and syntax comments meet or exceed **WCAG AA** contrast thresholds.
-  - Respects `@media (prefers-reduced-motion: reduce)` inside SVG animations.
 
 ---
 
 ## Installation
 
-Copy the plugin files into your global Antigravity plugins directory (`~/.gemini/config/plugins/`):
+### 📦 Grab the ZIP
 
-### Windows (PowerShell)
+1. [Download Gemini Starlight v1.0.3](https://github.com/Wings-030/Antigravity-Gemini-Theme/releases/download/v1.0.3/antigravity-gemini-theme-v1.0.3.zip), unzip it, and put the entire `antigravity-gemini-theme/` folder in `~/.gemini/config/plugins/`. On Windows, paste `%USERPROFILE%\.gemini\config\plugins\` into the File Explorer address bar.
+2. Check that `plugin.json` sits directly inside `antigravity-gemini-theme/`, then [apply the theme](#apply-the-theme). Time for her first shift! 🐾
+
+### 🛠️ Install from source
+
+Run the command for your platform from the repository root to copy the files into Antigravity’s global plugins directory (`~/.gemini/config/plugins/`). The same command works for upgrades.
+
+#### Windows (PowerShell)
 
 ```powershell
 $target = "$env:USERPROFILE\.gemini\config\plugins\antigravity-gemini-theme"
@@ -56,7 +80,7 @@ New-Item -ItemType Directory -Force -Path $target | Out-Null
 Copy-Item -Recurse -Force plugin.json, README.md, README.zh-CN.md, LICENSE, themes, assets -Destination $target
 ```
 
-### macOS / Linux
+#### macOS / Linux
 
 ```bash
 mkdir -p ~/.gemini/config/plugins/antigravity-gemini-theme
@@ -90,12 +114,13 @@ antigravity-gemini-theme/
 │   ├── home-light.webp                # 96-frame animated Home wallpaper (Light)
 │   ├── chat-dark.webp                 # Edge-framed Chat wallpaper (Dark)
 │   ├── chat-light.webp                # Edge-framed Chat wallpaper (Light)
-│   ├── chat-column-dark.svg           # 8-frame alternating walk desktop-pet overlay (Dark)
-│   └── chat-column-light.svg          # 8-frame alternating walk desktop-pet overlay (Light)
+│   ├── chat-column-dark.svg           # 16-frame walk and 7 expressions (Dark)
+│   └── chat-column-light.svg          # 16-frame walk and 7 expressions (Light)
+├── studies/walk-16/                   # Walk and expression artwork, sprite sheets and build scripts
 └── previews/
     ├── chibi-pet-showcase.gif         # Composer-top stepping patrol GIF preview
-    ├── gemini-starlight-dark.gif      # Dark mode animated GIF preview
-    └── gemini-starlight-light.gif     # Light mode animated GIF preview
+    ├── gemini-starlight-dark.gif      # Dark mode Home GIF preview
+    └── gemini-starlight-light.gif     # Light mode Home GIF preview
 ```
 
 ---
