@@ -39,7 +39,7 @@
 
 代码跑通啦！她朝你[捧起一颗四角星](studies/actions/celebrate/rail.gif) ✨ 跑回来又忍不住[伸个懒腰、揉揉眼睛](studies/actions/rest/rail.gif)。困了吗？才没有！[眨眼比个耶](studies/actions/peace/rail.gif) ✌️
 
-这段 **21.6 秒开发样片**沿用了 v1.0.4 的行走和打字。三个正面动作还没接入安装包，转身衔接、星灵和首页动画还在排队。🐾
+这段 **21.6 秒开发样片**里，她会收脚转身，再迈步往回走。看看[新旧返程对照](studies/actions/turn/compare.gif)，回头时金色眼睛和星星发夹还在同一边！[小星灵](studies/actions/spirit/spirit.webp)也学会了抢跑、冒爱心，打个盹又被她一跳惊醒！[看看星灵新旧对照](studies/actions/spirit/compare.gif)。这些新动作目前仅在开发样片中。🐾
 
 ### 🌌 首页星空
 

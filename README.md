@@ -39,7 +39,7 @@ Watch her [settle in, type and hop back up](studies/actions/typing/typing.webp) 
 
 The code runs! She faces you and [holds up a four-pointed star](studies/actions/celebrate/rail.gif) ✨ Back from her lap, she [stretches and rubs her eyes](studies/actions/rest/rail.gif). Sleepy? Who, her? [One wink and a peace sign](studies/actions/peace/rail.gif) ✌️
 
-This **21.6-second work in progress** keeps the walk and typing from v1.0.4. The three front-facing moves are still in rehearsal and aren't in the download yet. Turns, the star spirit and Home animations are up next. 🐾
+This **21.6-second work in progress** now includes the turns. Watch the [return trip before and after](studies/actions/turn/compare.gif) to see her star clip stay above her golden eye. The [little star spirit](studies/actions/spirit/spirit.webp) races ahead, sends up hearts, then nods off until the next jump! [Compare the two versions](studies/actions/spirit/compare.gif). The new moves are in the preview only. 🐾
 
 ### 🌌 Home skies
 

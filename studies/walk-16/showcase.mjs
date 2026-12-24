@@ -43,22 +43,23 @@ async function typeFrame(tick){
 // --study leaves the shipped preview and both SVGs untouched.
 const study=process.argv.includes('--study')
 const clock=Array.from({length:ticks},(_,tick)=>({tick,duration:tick%2?50:40}))
-const timeline=study?await (await import('../actions/patrol.mjs')).studyTimeline(clock):clock
+const base=study?await (await import('../actions/patrol.mjs')).studyTimeline(frames,typeFrame,times):clock
+const timeline=study?await (await import('../actions/spirit/build.mjs')).build(base,images):base
 const width=680,height=230
 const output=Buffer.alloc(width*height*4*timeline.length)
 const stars=source.match(/<(?:path|circle) class="twinkle-[abc]"[^>]+>/g)
-for(const [index,{tick:i,src,translateY}] of timeline.entries()){
+for(const [index,{tick:i,src,translateY,x:trackX,overlay}] of timeline.entries()){
   const p=poseAt(i), ms=i*tickMs, coding=i>=codeStart && i<codeEnd
   const left=p>=52 && p<74, walking=p<22 || left, n=left?i-288:i
-  const x=p<22?220+400*n/88:p<52?620:left?620-400*n/88:220
+  const x=trackX??(p<22?220+400*n/88:p<52?620:left?620-400*n/88:220)
   const px=p<22?126+400*p/22:p<50?526:p<74?526-400*(p-50)/24:126
   const type=p<28 || (p>=33 && p<37)
   const pose=p<45.2?'jump':p<52?'star':p<88?'stretch':p<93.2?'jump':'peace'
   const pet=p<22 || (p>=50 && p<74)?'dash':p>=74 && p<88?'sleepy':
     (p<40 && type) || p>=96?'idle':'happy'
   const f=ease((ms%1800)/900)
-  if(study)assert.equal(Boolean(src),!walking&&!coding)
-  const cat=walking?frames[n]:coding?await typeFrame(i):src??images['c-'+pose]
+  if(study)assert(src && x>=220 && x<=620)
+  const cat=src??(walking?frames[n]:coding?await typeFrame(i):images['c-'+pose])
   const transform=src?'translate(0 '+translateY+')':walking||coding?(left?'scale(-1 1)':''):action(p)
   const sparkle=stars.map((star,j)=>{
     const duration=[2600,3200,2300,3200,2600][j]
@@ -76,9 +77,9 @@ for(const [index,{tick:i,src,translateY}] of timeline.entries()){
       ${sparkle}
       <rect x="70" y="784" width="700" height="2" fill="url(#stardustLine)"/>
       <ellipse cx="${x-30}" cy="780" rx="145" ry="18" fill="url(#floorGlow)"/>
-      <g transform="translate(${px} ${742-13*f}) rotate(${11*f-5}) scale(${(p>=50 && p<74?-1:1)*(1.04-.08*f)} ${.96+.09*f})">
+      ${overlay??`<g transform="translate(${px} ${742-13*f}) rotate(${11*f-5}) scale(${(p>=50 && p<74?-1:1)*(1.04-.08*f)} ${.96+.09*f})">
         <image x="-42" y="-42" width="84" height="84" xlink:href="${images['p-'+pet]}"/>
-      </g>
+      </g>`}
       <g transform="translate(${x} 0) ${transform}">
         <image x="-74" y="${walking||coding||src?640:636}" width="148" height="148" xlink:href="${cat}"/>
       </g>
@@ -94,3 +95,4 @@ const meta=await sharp(gif,{animated:true}).metadata()
 assert.equal(meta.loop,0)
 assert.equal(meta.delay.reduce((a,b)=>a+b),ticks*tickMs)
 console.log(gif,meta.pages,'frames, 21.6 seconds')
+if(study)await (await import('../actions/turn/review.mjs')).review(base,frames)

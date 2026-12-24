@@ -9,7 +9,7 @@ const body=await sharp(art('art/drape.png').pathname).raw().toBuffer()
 const legs=await sharp(art('art/limbs.png').pathname).raw().toBuffer()
 // Discard translucent matte noise surrounding the painted limb silhouettes.
 for(let i=3;i<legs.length;i+=4)legs[i]=Math.max(0,Math.round((legs[i]-42)*255/213))
-const model=image(await sharp(legs,{raw}).png().toBuffer().then(b=>b.toString('base64')))
+export const model=image(await sharp(legs,{raw}).png().toBuffer().then(b=>b.toString('base64')))
 const faces=image(await src('art/expressions.png'))
 const gem=image(await src('../celebrate/art/front.png'))
 const tail=image(await src('../../walk-16/model.png'))
@@ -76,12 +76,12 @@ for(const face of ['star','wink','squeeze','blink','yawn']){
 }
 // The front of the knee travels out as the leg folds in depth. Foreshorten
 // thigh and shin separately, maintaining overlap at the kneecap.
-function leg(side,p){
+export function leg(side,p){
   const left=side<0, id=left?'L':'R'
   const {y,load=0,tuck=0,kick=0}=p
   const t=left?tuck:kick
-  const footX=74+side*(7+15*t)
-  const footY=144.53-(p.air?93-y:0)-t*19
+  const footX=p.foot?.x ?? 74+side*(7+15*t)
+  const footY=144.53-(p.foot?.lift ?? 0)-(p.air?93-y:0)-t*19
   const footAngle=-side*t*19
   const hipX=74+side*6
   const kneeX=hipX+side*(1+load*6+t*2)
@@ -100,7 +100,7 @@ function leg(side,p){
     clip(id+'thigh',`M${min} 20H${max}V198H${x+32}a32 32 0 0 1 -64 0H${min}`,limb))
   return shoe+lower+upper
 }
-function sleeve(side,angle,hand){
+export function sleeve(side,angle,hand){
   const left=side<0, id=left?'left':'right'
   const fist=hand!=='open'
   const x=fist?(left?783:1080):(left?188:478)

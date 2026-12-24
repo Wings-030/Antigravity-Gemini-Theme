@@ -49,8 +49,8 @@ export function foot(i,side,depth){
   const lift=[0,0,0,0,0,0,0,0,0,3.1,6.2,8.3,7.8,6.2,4,1.8][i]
   return [(side?74:81)+ahead[i],floor-depth[side](pitch)-lift,pitch]
 }
-export function leg(i,side,hipY,depth,pose){
-  const {knee,ankle}=legs[side]
+export function leg(i,side,hipY,depth,pose,art=side){
+  const {knee,ankle}=legs[art]
   const [x,y,pitch]=pose?.feet[side] ?? foot(i,side,depth)
   const dx=x-(side?74:81), dy=y-hipY
   // Angular offset from the hip-to-ankle ray. Flex on load and during recovery.
@@ -60,11 +60,11 @@ export function leg(i,side,hipY,depth,pose){
   const kx=x-length*sin(a), ky=y-length*cos(a)
   const thigh=-atan2(kx-(side?74:81),ky-hipY)/rad
   const shin=(atan2(ankle-knee,195)-a)/rad
-  return part('thigh'+side,kx,ky,knee,950,legScale,thigh)+
-    part('shoe'+side,x,y,ankle,1145,legScale,pitch)+
-    part('calf'+side,kx,ky,knee,950,legScale,shin)
+  return part('thigh'+art,kx,ky,knee,950,legScale,thigh)+
+    part('shoe'+art,x,y,ankle,1145,legScale,pitch)+
+    part('calf'+art,kx,ky,knee,950,legScale,shin)
 }
-function pose(i){
+export function pose(i){
   const t=i*PI/8
   const bob=2.05*sin(2*t)+.54*cos(2*t)+.25*cos(4*t)
   const cx=77+.7*sin(t-.4), cy=92.9+bob
