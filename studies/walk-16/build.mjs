@@ -5,6 +5,7 @@ import {render, foot, stride, soles} from './motion.mjs'
 
 const size = 444
 const model = await readFile('model.png','base64')
+const joy = await readFile('joy.png','base64')
 const image = sharp('model.png')
 const {width,height,hasAlpha} = await image.metadata()
 assert(width===1254 && height===1254 && hasAlpha, 'model coordinate system changed')
@@ -12,7 +13,7 @@ const depth = soles(await image.extractChannel(3).raw().toBuffer())
 const tiles = []
 const bases = []
 for (let i=0; i<16; i++) {
-  const input = await sharp(Buffer.from(render(i,model,size*2,depth))).resize(size).png().toBuffer()
+  const input = await sharp(Buffer.from(render(i,model,size*2,depth,joy))).resize(size).png().toBuffer()
   const alpha = await sharp(input).extractChannel(3).raw().toBuffer()
   const baseline = Math.floor(alpha.findLastIndex(x=>x>=128)/size)
   bases.push(baseline)

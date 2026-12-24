@@ -6,10 +6,10 @@ export const frameMs = 45
 const step = stride/16
 const rad = PI/180
 const floor = 144.2
-const legScale = .132
-const bodyScale = .128
+const legScale = .119
+const bodyScale = .093
+const pivot = [831,965]
 const crops = {
-  body: 'M0 0H800V493H837V816H0Z',
   leftArm: 'M805 110H1110V453H805Z',
   rightArm: 'M905 458H1200V785H905Z',
   tail: 'M710 910H1200V1170H710Z',
@@ -64,27 +64,28 @@ function leg(i,side,hipY,depth){
     part('shoe'+side,x,y,ankle,1145,legScale,pitch)+
     part('calf'+side,kx,ky,knee,950,legScale,shin)
 }
-export function render(i,model,size,depth){
+export function render(i,model,size,depth,joy){
   const t=i*PI/8
-  const bob=1.46*sin(2*t)+.48*cos(2*t)
-  const cx=77+.55*sin(t-.4), cy=87.3+bob
-  const lean=.8*sin(2*t-.5)+.9*cos(t)
-  const swing=cos(t-.21)
+  const bob=2.05*sin(2*t)+.54*cos(2*t)+.25*cos(4*t)
+  const cx=77+.7*sin(t-.4), cy=92.9+bob
+  const lean=.78*sin(2*t-.5)+1.18*cos(t)
+  const swing=cos(t-.30)
   const joint=(x,y)=>{
-    const dx=(x-595)*bodyScale,dy=(y-660)*bodyScale
+    const dx=(x-pivot[0])*bodyScale,dy=(y-pivot[1])*bodyScale
     return [cx+dx*cos(lean*rad)-dy*sin(lean*rad),cy+dy*cos(lean*rad)+dx*sin(lean*rad)]
   }
-  const [ax,ay]=joint(553,457),[bx,by]=joint(638,457)
+  const [ax,ay]=joint(760,700),[bx,by]=joint(887,693)
   const masks=Object.entries(crops).map(([id,d])=>`<clipPath id="${id}"><path d="${d}"/></clipPath>`).join('')
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${size}" height="${size}" viewBox="0 0 148 148">
     <defs>${masks}<image id="model" width="1254" height="1254" xlink:href="data:image/png;base64,${model}"/></defs>
-    <g transform="translate(3 0)">
-    ${part('tail',cx-5,cy+4,1140,1026,.146,-17+7*sin(t-1.15)+1.4*sin(2*t))}
-    ${part('rightArm',bx,by,969,514,.122,36-27*swing)}
+    <g transform="translate(5 0)">
+    ${part('tail',cx-5,cy+4,1140,1026,.146,-11+9*sin(t-1.15)+2.2*sin(2*t-.5))}
+    ${part('rightArm',bx,by,969,514,.121,32-29*swing)}
     ${leg((i+8)%16,0,cy,depth)}
     ${leg(i,1,cy,depth)}
-    ${part('body',cx,cy,595,660,bodyScale,lean)}
-    ${part('leftArm',ax,ay,1049,190,.113,-49+41*swing)}
+    <image transform="translate(${cx} ${cy}) rotate(${lean}) scale(${bodyScale})"
+      x="${-pivot[0]}" y="${-pivot[1]}" width="1254" height="1254" xlink:href="data:image/png;base64,${joy}"/>
+    ${part('leftArm',ax,ay,1049,190,.113,-51+43*swing)}
     </g>
   </svg>`
 }
