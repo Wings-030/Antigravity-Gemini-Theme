@@ -2,6 +2,20 @@
 
 角色设计来自 ZipZipPipe（Bilibili），遵循仓库的 [CC BY-NC-SA 4.0 许可](../../LICENSE)。
 
+## 笑脸精修
+
+[笑脸主体](joy.png) 沿用 [上一稿](model.png) 的整体造型，参考 v1.0.2 走路时的笑脸，保留从呆毛到裙摆的完整绘图。原来的手臂、腿和尾巴继续使用。
+
+<details>
+<summary>表情与比例调整 · 内置 ImageGen 提示词</summary>
+
+Precise character edit for our game sprite. First image is the actual asset to refine. Second image is a tiny expression reference ONLY. Produce ONLY a high-resolution version of the TOP LEFT component from the first image, on a transparent background. That means ONE artwork including the complete face, flowing hair, ears, neck, shoulders, torso, skirt and the dangling stars at skirt bottom all in ONE seamless, unbroken painting, ending exactly at the bottom hem and dangling star ornaments just as in that first image. Exclude ALL the other parts: no arms or sleeves, no hands, no legs, no shoes, no tail. This is the sprite layer for the existing animation. Preserve the exact upright walking pose facing 3/4 towards the right, shoulder sockets with small rounded bare shoulder caps, flowing hair curving out to the left, short costume, shading and colors of image ONE.
+ONLY refine her cuteness: that same catgirl should look delighted as if she just spotted her favorite friend. Rounder squishy cheeks, pretty warm strawberry-pink blush with little fine hatch marks, slightly larger round sparkling wide open eyes with big glossy irises, a delicate four-pointed white catchlight plus small glints in each, rich rose-pink iris viewer LEFT, bright golden honey iris viewer RIGHT. Slightly larger head, tiny chin, cheerful open smiling mouth with ONE tiny cute white kitty fang and pink tongue as in an excited chibi anime emote. Warm innocent exuberant happy expression, legible when scaled down. Emphasize the soft little tufts of white fur in both pink cat ears, bouncy curled ahoge, two small coiled buns, beautiful periwinkle blue violet hair swept back, lilac-pink curled ends. Keep all three faceted star clips and star jewellery and clothing details of image one. Match its exact rich painterly cel shading, crisp very fine tinted outlines. Square canvas, artwork fills the frame with even small transparent margins, every hair curl and star tip safely inside. No extra objects, no floating sparkles, no text, no floor, no shadow or background.
+
+</details>
+
+## 初稿
+
 [全身关键帧](key-pose.png) 以用户提供的原画为唯一造型参考。保持原画的异瞳、微笑、三颗星发饰、渐变长发、服装与星形配饰。脸、颈部、肩部、长发、上衣和裙装须出自同一幅画，保持投影、线条和光源一致。不要将独立头像叠到矢量身体上。
 
 <details>
