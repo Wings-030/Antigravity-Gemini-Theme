@@ -1,0 +1,1 @@
+{"name":"starlight-walk-study","private":true,"scripts":{"build":"node build.mjs"},"dependencies":{"sharp":"0.35.6"},"description":"Gemini Starlight walk cycle study"}
