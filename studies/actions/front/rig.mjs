@@ -5,7 +5,7 @@ const art=file=>new URL(file,import.meta.url)
 const raw={width:1254,height:1254,channels:4}
 const src=async f=>readFile(art(f),'base64')
 const image=s=>`<image width="1254" height="1254" xlink:href="data:image/png;base64,${s}"/>`
-const body=await sharp(art('art/body.png').pathname).raw().toBuffer()
+const body=await sharp(art('art/drape.png').pathname).raw().toBuffer()
 const legs=await sharp(art('art/limbs.png').pathname).raw().toBuffer()
 // Discard translucent matte noise surrounding the painted limb silhouettes.
 for(let i=3;i<legs.length;i+=4)legs[i]=Math.max(0,Math.round((legs[i]-42)*255/213))
@@ -19,26 +19,41 @@ const g=(tx,s)=>`<g transform="${tx}">${s}</g>`
 const clip=(id,d,s)=>`<clipPath id="${id}"><path d="${d}Z"/></clipPath><g clip-path="url(#${id})">${s}</g>`
 const use=id=>`<use xlink:href="#${id}"/>`
 const at=(x,y,a,s,u,v,sy=s)=>`translate(${x} ${y}) rotate(${a}) scale(${s} ${sy}) translate(${-u} ${-v})`
-// Pin face and waist. Tips of the two curls trail by different amounts;
-// the skirt has separate weights, with the gold charms following the hem.
-async function drape({flow=0,hem=0,ear=0,face}){
+// Keep the roots fixed under the jaw. The side locks trail the head more
+// near the tips, then blend into the dress where they overlap the skirt.
+async function drape({flow=0,hem=0,ear=0,face,lean=0}){
   const source=expressions[face]??body
   const data=Buffer.from(source)
-  for(let x=0;x<1254;x++){
-    const side=x<650?-1:1
-    const curl=smooth((Math.abs(x-650)-148)/373)
-    const rim=smooth(Math.min(x,1253-x)/15)
-    const tip=smooth((160-Math.abs(x-(side<0?355:905)))/105)
-    const skirt=smooth((Math.abs(x-650)-38)/312)
-    for(let y=48;y<1254;y++){
-      const high=smooth((400-y)/204)
-      const low=smooth((y-836)/170)
-      const dy=ear*tip*high*side*32+flow*curl*(1+side*.1)*64*(1-low)*(1-high)+hem*skirt*low*40
-      const sy=y-dy
-      if(sy<0||sy>=1253){data[(y*1254+x)*4+3]=0;continue}
-      const f=sy%1,from=(Math.floor(sy)*1254+x)*4,to=(y*1254+x)*4
-      for(let c=0;c<4;c++)data[to+c]=Math.round(source[from+c]*(1-f)+source[from+5016+c]*f)
-      data[to+3]=Math.round(data[to+3]*rim)
+  const {width,height}=raw
+  for(let y=48;y<height;y++){
+    const high=smooth((400-y)/204)
+    const low=smooth((y-836)/170)
+    const lock=smooth((y-563)/459)
+    const overlap=smooth((y-814)/216)
+    // Let the lengths hang towards gravity when the head tilts.
+    const sway=lean*rad*(y-563)
+    for(let x=1;x<width-1;x++){
+      const side=x<650?-1:1
+      const dist=Math.abs(x-650)
+      const tip=smooth((160-Math.abs(x-(side<0?355:905)))/105)
+      const skirt=smooth((dist-38)/312)
+      // A longer free section falls beyond the right edge of the skirt.
+      const edge=side>0?977:266
+      const free=smooth((side*(x-edge)-24)/98)
+      const hair=lock*smooth((dist-146)/122)*(1-overlap*(1-free))
+      const dx=hair*(sway-side*flow*29+flow*5)
+      const dy=ear*tip*high*side*32+flow*hair*(1+side*.16)*49+hem*skirt*low*40*(1-free)
+      if(dx===0 && dy===0)continue
+      const sx=x-dx,sy=y-dy
+      const to=(y*width+x)*4
+      if(sx<0||sx>=width-1||sy<0||sy>=height-1){data[to+3]=0;continue}
+      const u=sx%1,v=sy%1
+      const a=(Math.floor(sy)*width+Math.floor(sx))*4,b=a+width*4
+      for(let c=0;c<4;c++){
+        const top=source[a+c]*(1-u)+source[a+4+c]*u
+        const bottom=source[b+c]*(1-u)+source[b+4+c]*u
+        data[to+c]=Math.round(top*(1-v)+bottom*v)
+      }
     }
   }
   return image((await sharp(data,{raw}).png().toBuffer()).toString('base64'))
