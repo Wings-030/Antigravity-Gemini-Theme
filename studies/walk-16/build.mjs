@@ -23,6 +23,6 @@ for(const near of [true,false]){
   assert(Math.max(...positions)-Math.min(...positions)<1e-6, 'sliding support foot')
 }
 console.log('Baseline (3×)', bases.join(' '))
-assert(Math.max(...bases)-Math.min(...bases)<=3)
+assert(bases.every(y=>y===432), 'shoe contact moved off the baseline')
 await sharp({create:{width:4*size,height:4*size,channels:4,background:'#00000000'}})
   .composite(tiles).png().toFile('walk.png')
