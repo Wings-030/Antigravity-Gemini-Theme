@@ -41,6 +41,8 @@ The code runs! She faces you and [holds up a four-pointed star](studies/actions/
 
 This **21.6-second work in progress** now includes the turns. Watch the [return trip before and after](studies/actions/turn/compare.gif) to see her star clip stay above her golden eye. The [little star spirit](studies/actions/spirit/spirit.webp) races ahead, sends up hearts, then nods off until the next jump! [Compare the two versions](studies/actions/spirit/compare.gif). The new moves are in the preview only. 🐾
 
+[Preview the new Home animation](studies/home/README.md) · [Dark WebP](studies/home/home-dark.webp) · [Light WebP](studies/home/home-light.webp)
+
 ### 🌌 Home skies
 
 | Dark Mode (`Gemini Starlight`) | Light Mode (`Gemini Starlight`) |

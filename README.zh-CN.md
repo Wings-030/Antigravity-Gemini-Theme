@@ -41,6 +41,8 @@
 
 这段 **21.6 秒开发样片**里，她会收脚转身，再迈步往回走。看看[新旧返程对照](studies/actions/turn/compare.gif)，回头时金色眼睛和星星发夹还在同一边！[小星灵](studies/actions/spirit/spirit.webp)也学会了抢跑、冒爱心，打个盹又被她一跳惊醒！[看看星灵新旧对照](studies/actions/spirit/compare.gif)。这些新动作目前仅在开发样片中。🐾
 
+[新版首页动画样片](studies/home/README.md) · [深色 WebP](studies/home/home-dark.webp) · [浅色 WebP](studies/home/home-light.webp)
+
 ### 🌌 首页星空
 
 | 深色模式（`Gemini Starlight`） | 浅色模式（`Gemini Starlight`） |
