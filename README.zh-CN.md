@@ -9,45 +9,71 @@
 一！我是 Gemini 猫娘，负责陪你敲代码！二！……二呢？咦，怎么有颗小麻薯趴在你的输入框上睡着啦？快醒醒，轮到咱们出场了呀！🐾
 
 <p align="center">
-  <img src="previews/chibi-pet-showcase.gif" alt="猫娘和星灵在输入框上巡逻，坐下打字、跳起托星，回程后打哈欠、眨眼比耶" width="680" />
+  <img src="previews/chibi-pet-showcase.gif" alt="Gemini 猫娘和星灵在输入框上巡逻，坐下敲代码、正面跳起托星、非镜像转身回程、伸懒腰揉眼睛并眨眼比耶" width="680" />
 </p>
 
-给 **Google Antigravity** 换上水彩星空。选一次 **Gemini Starlight**，白天是柔雾薰衣草，夜里是深空靛蓝。你负责写下第一行，我负责在输入框顶边给你加油！(๑•̀ㅂ•́)و✧
+给 **Google Antigravity** 换上成对**深色 + 浅色**水彩星空。选一次 **Gemini Starlight**，白天是柔雾薰衣草（`#f6f5fa`），夜里是深空靛蓝（`#0b0e1d`），搭配经 WCAG AA 对比度校验的界面与语法配色，以及输入框顶边整整 **524 帧**的动态 Q 版猫娘巡逻小剧场！(๑•̀ㅂ•́)و✧
 
-[带小队回家](#安装方式) · [看两片星空](#首页星空) · [角色署名与非商用许可](#鸣谢与开源协议)
+[六幕小剧场](#-v110--216-秒的六幕小剧场) · [首页星空](#首页星空) · [主题特性](#主题特性) · [安装方式](#安装方式) · [目录结构](#目录结构) · [鸣谢与开源协议](#鸣谢与开源协议)
+
+> **形象来源与版权声明：**
+> 本主题中的 Q 版 Gemini 猫娘是基于原作者 **ZipZipPipe（Bilibili）** 创作的 Gemini 拟人猫娘形象进行的非商用二次创作。本仓库采用 **[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)** 协议开源，**严禁用于任何商业用途**。详情请见[鸣谢与开源协议](#鸣谢与开源协议)。
+
+---
 
 ## 🐾 v1.1.0 · 21.6 秒的六幕小剧场
 
-1. **哒哒哒，出发！** 尾巴翘好，朝右走！星灵拖着一串小星屑追上来，差点撞到我的鞋跟。
-2. **啪嗒，开工！** 坐稳，掀开笔记本，左右爪轮流敲。整整 110 帧里，我偷偷朝你眨了一下眼，抓到了嘛？
-3. **跑通啦！** 我转过身，蹦起来，把这颗四角星捧给你！星灵也举起小爪子，啵、啵、啵，送你三颗爱心。💜
-4. **喂，说好数到三的！** 才喊了个「一」，星灵就往左飞啦！看我转身追它，金眼睛和星星发夹还在画面右边哦。
-5. **哈啊～** 伸个懒腰，揉揉眼睛……刚才跑得最快的那颗小麻薯，已经趴下睡着了。💤
-6. **三、二、一，耶！** 眨眼，比个剪刀手！诶嘿，星灵吓醒了，还记得挥爪。再来一圈喵！✌️
+**输入框巡逻**与**首页星空**现已共用同一套完整的 **524 帧、21.6 秒**六幕无缝循环：
+
+1. **0.00–3.96 秒 · 哒哒哒，出发！** 尾巴翘好，踩着 16 帧交替步伐与 7 种独立表情朝右出发！星灵拖着一串小星屑追上来，差点撞到我的鞋跟。
+2. **3.96–10.80 秒 · 啪嗒，开工！** 收脚、屈膝、坐稳，掀开星光笔记本左右爪轮流敲，最后流畅起身——整整 **110 帧**专属动画里，我还偷偷朝你眨了一下眼，抓到了嘛？
+3. **10.80–12.96 秒 · 跑通啦！** 转过身面向你，蹦起来捧起一颗闪耀的四角星！星灵也举起小爪子，啵、啵、啵，送你三颗爱心。💜
+4. **12.96–16.92 秒 · 喂，说好数到三的！** 才喊了个「一」，星灵就抢先往左飞啦！看我用**独立非镜像左向画稿**转身追它——左眼莓粉、右眼蜂蜜金，连右侧的星星发夹都没有反哦！
+5. **16.92–19.44 秒 · 哈啊～** 正面伸个大懒腰、打个哈欠再揉揉眼睛……刚才跑得最快的那颗小麻薯，已经趴下打盹啦。💤
+6. **19.44–21.60 秒 · 三、二、一，耶！** 正面小跳、眨眼、比个剪刀手！诶嘿，星灵被吓醒了，还记得赶紧挥爪。再来一圈喵！✌️
+
+<p align="center">
+  <img src="studies/walk-16/expressions.png" alt="Gemini 猫娘的五组核心表情特写：日常、好奇、浅笑、露小虎牙与星星眼开心笑" width="680" />
+</p>
+
+---
 
 ## 首页星空
 
-| 🌙 深空靛蓝 | ☀️ 柔雾薰衣草 |
+| 🌙 深空靛蓝（`深色`） | ☀️ 柔雾薰衣草（`浅色`） |
 | :---: | :---: |
-| ![深色首页，猫娘和星灵沿靛蓝星云间的光带巡逻](previews/gemini-starlight-dark.gif) | ![浅色首页，猫娘和星灵在薰衣草色星空下巡逻](previews/gemini-starlight-light.gif) |
+| ![深色首页，猫娘和星灵沿深空靛蓝水彩星云间的光带巡逻](previews/gemini-starlight-dark.gif) | ![浅色首页，猫娘和星灵在柔雾薰衣草水彩星空下巡逻](previews/gemini-starlight-light.gif) |
 
-**找流星挑战！** 在首页看我敲键盘时抬头一次，等我伸懒腰时再抬头一次。两颗都找到的话，第二个愿望分给星灵好不好呀？🌠
+**找流星挑战！** 在首页看我敲键盘时抬头一次（约 5.2 秒），等我伸懒腰时再抬头一次（约 17.3 秒）。两颗流星都找到的话，第二个愿望分给星灵好不好呀？🌠
 
-- **首页** 的动态 WebP 把六幕巡逻放在上方光带上，中央留给新对话。
-- **对话页** 的水彩星云和金色星图沿两侧淡出，正文和代码留在中间。
-- **输入框** 顶边的 SVG 会随窗口等比缩放。系统开启「减少动态效果」且客户端传递该设置时，我会抱着笔记本安静坐好，星灵守在旁边。首页 WebP 仍会播放。
+> **关于动图格式说明：** Antigravity 主题引擎原生支持动态 `.webp` 与动态 `.svg`（支持 CSS `@keyframes` 与系统减少动态效果设置），不支持直接将 `.gif` 作为壁纸加载。因此插件内部在 `assets/` 中使用清晰的动态 `.svg`（输入框上方）与 524 帧 `1344×756` 动态 `.webp`（首页），同时在 `previews/` 中提供同步的 `.gif` 动图，方便文档展示与分享。
+
+---
+
+## 主题特性
+
+- **成对深色 + 浅色模式（`Gemini Starlight`）** — 同一预设名下无缝切换深空靛蓝（`#0b0e1d`）与柔雾薰衣草（`#f6f5fa`），画布底色与水彩星云边缘自然融接。
+- **输入框顶边巡逻小队（`wallpapers.chatColumn`）** — 采用 `preserveAspectRatio="xMidYMax meet"` 的响应式动态 `.svg`，任意窗口宽度下鞋底均稳稳贴合输入框上沿；涵盖 524 帧 / 21.6 秒完整六幕循环、16 帧步态与 7 种表情、110 帧敲代码表演、正面互动动作、非镜像转身返程与全新星灵互动。
+- **动态星空首页（`wallpapers.home`）** — 524 帧（`1344×756`）动态 `.webp`，与输入框共享 21.6 秒六幕时间线，巡逻小队沿上方星光丝带穿行，伴随闪烁四角星与两次流星，中央保留清爽留白用于开启新对话。
+- **清爽对话背景（`wallpapers.chat`）** — 水彩星云与金色星图沿左右两侧柔和渐隐，正文阅读与代码区域干净通透、不干扰视线。
+- **高可读性与无障碍支持** —
+  - 正文、主按钮、行内代码、链接、状态徽章与代码语法高亮均在深浅双模式下针对 **WCAG AA** 对比度进行调校。
+  - 输入框动态 `.svg` 原生响应 `@media (prefers-reduced-motion: reduce)`：当系统开启「减少动态效果」且客户端传递该设置时，猫娘会抱着笔记本安静坐好，星灵守在身旁。*（首页动态 `.webp` 仍会继续播放。）*
+
+---
 
 ## 安装方式
 
-### 📦 下载即用
+### 📦 方式一：下载 Release 安装包
 
-1. 到 [GitHub Releases](https://github.com/Wings-030/Antigravity-Gemini-Theme/releases) 找到 `antigravity-gemini-theme-v1.1.0.zip`。如果还没看到这个版本，可以按下方步骤从包含新版的源码安装。
-2. 解压后，把整个 `antigravity-gemini-theme/` 文件夹放进 `~/.gemini/config/plugins/`。在 Windows 资源管理器地址栏输入 `%USERPROFILE%\.gemini\config\plugins\` 即可打开对应目录。
-3. 确认 `plugin.json` 就在 `antigravity-gemini-theme/` 这一层，然后[启用主题](#启用主题)。
+1. 直接下载 **[antigravity-gemini-theme-v1.1.0.zip](https://github.com/Wings-030/antigravity-gemini-theme/releases/download/v1.1.0/antigravity-gemini-theme-v1.1.0.zip)**（或前往 [GitHub Releases](https://github.com/Wings-030/antigravity-gemini-theme/releases) 查看历史版本与 `.sha256` 校验文件）。
+2. 解压后，将整个 `antigravity-gemini-theme/` 文件夹放入 `~/.gemini/config/plugins/`。
+   - **Windows 快捷方式：** 在资源管理器地址栏粘贴 `%USERPROFILE%\.gemini\config\plugins\` 即可直达。
+3. 确认 `plugin.json` 直接位于 `antigravity-gemini-theme/` 目录内，然后按下方步骤[启用主题](#启用主题)。
 
-### 🛠️ 从源码安装
+### 🛠️ 方式二：从源码安装或升级
 
-在仓库根目录运行对应命令，把插件复制到 Antigravity 全局插件目录（`~/.gemini/config/plugins/`）。从旧版升级也可以用同一条命令。
+克隆本仓库后，在仓库根目录执行对应平台命令，将插件文件复制到 Antigravity 全局插件目录（`~/.gemini/config/plugins/`）。从旧版升级同样执行该命令覆盖即可。
 
 #### Windows（PowerShell）
 
@@ -64,41 +90,57 @@ mkdir -p ~/.gemini/config/plugins/antigravity-gemini-theme
 cp -R plugin.json README.md README.zh-CN.md LICENSE themes assets ~/.gemini/config/plugins/antigravity-gemini-theme/
 ```
 
-> 请把文件复制到插件目录内。Antigravity 会忽略指向插件目录外部的壁纸链接。
+> 请直接复制文件，不要使用指向插件目录外部的符号链接——Antigravity 会忽略解析到插件根目录之外的壁纸资源。
 
 ### 启用主题
 
-1. 打开 Antigravity，在 **Plugins / Customizations → Gemini Starlight → Themes** 点击 **Apply**，或在 **Settings → Appearance → Preset** 选择 **Gemini Starlight**。
-2. 切换深色或浅色外观，打开 **New chat** 找流星，再进任意对话看看输入框上方。
-3. 看到两只小爪子在敲键盘了吗？好耶，今天也一起开工喵！😼
+1. 打开 Antigravity，进入 **Plugins / Customizations → Gemini Starlight → Themes** 点击 **Apply**，或在 **Settings → Appearance → Preset** 中选择 **Gemini Starlight**。
+2. 切换深色或浅色外观，打开 **New chat（首页）** 寻找两颗流星，再进入任意对话看看输入框上方。
+3. 看到两只小爪子在哒哒敲键盘了吗？好耶，今天也一起开工喵！😼
+
+---
 
 ## 目录结构
 
-安装时只需要下面这些文件。仓库里的 `previews/` 存放三份展示动图，`studies/` 保存原画、动作样片和制作脚本。
+安装到 `~/.gemini/config/plugins/antigravity-gemini-theme/` 及打包 Release ZIP 时仅需**插件必需文件**（`plugin.json`、双语文档、`LICENSE`、`themes/`、`assets/`）。仓库中另附 `previews/`、`studies/` 与 `scripts/`，用于动图预览、动画制作记录与自动化打包。
 
 ```text
 antigravity-gemini-theme/
-├── plugin.json
-├── README.md
-├── README.zh-CN.md
-├── LICENSE
+├── plugin.json                        # 插件清单（v1.1.0）
+├── README.md                          # 英文文档（默认）
+├── README.zh-CN.md                    # 简体中文文档
+├── LICENSE                            # CC BY-NC-SA 4.0 协议与角色署名声明
 ├── themes/
-│   ├── gemini-starlight-dark.json
-│   └── gemini-starlight-light.json
-└── assets/
-    ├── logo.svg
-    ├── home-dark.webp
-    ├── home-light.webp
-    ├── chat-dark.webp
-    ├── chat-light.webp
-    ├── chat-column-dark.svg
-    └── chat-column-light.svg
+│   ├── gemini-starlight-dark.json     # 深色模式配色、语法高亮与壁纸配置
+│   └── gemini-starlight-light.json    # 浅色模式配色、语法高亮与壁纸配置
+├── assets/
+│   ├── logo.svg                       # 插件图标
+│   ├── home-dark.webp                 # 524 帧动态首页壁纸（深色，1344×756）
+│   ├── home-light.webp                # 524 帧动态首页壁纸（浅色，1344×756）
+│   ├── chat-dark.webp                 # 边缘渐隐水彩对话背景（深色）
+│   ├── chat-light.webp                # 边缘渐隐水彩对话背景（浅色）
+│   ├── chat-column-dark.svg           # 524 帧六幕输入框巡逻动画（深色）
+│   └── chat-column-light.svg          # 524 帧六幕输入框巡逻动画（浅色）
+├── previews/                          # 仅仓库保留：同步 524 帧展示 GIF
+│   ├── chibi-pet-showcase.gif
+│   ├── gemini-starlight-dark.gif
+│   └── gemini-starlight-light.gif
+├── studies/                           # 仅仓库保留：原画、动作样片与构建脚本
+│   ├── walk-16/                       # 16 帧步态、表情特写与发版合成脚本
+│   ├── actions/                       # 打字、托星、转身、伸懒腰、比耶与星灵样片
+│   └── home/                          # 首页动态壁纸场景合成与校验脚本
+└── scripts/
+    └── package_release.py             # Release ZIP 与 SHA-256 打包脚本
 ```
+
+想看动画幕后制作过程？欢迎翻阅[动作制作记录](https://github.com/Wings-030/antigravity-gemini-theme/blob/main/studies/actions/README.md)、[步态与表情样片说明](https://github.com/Wings-030/antigravity-gemini-theme/blob/main/studies/walk-16/README.md)与[首页星空构建说明](https://github.com/Wings-030/antigravity-gemini-theme/blob/main/studies/home/README.md)。
+
+---
 
 ## 鸣谢与开源协议
 
-Gemini 拟人猫娘原设来自 **ZipZipPipe（Bilibili）**。本主题是基于该形象的非商用 Q 版二次创作，采用 **[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)** 协议，详见 [LICENSE](LICENSE)。
+Gemini 拟人猫娘原设来自 **ZipZipPipe（Bilibili）**。本主题是基于该形象的非商用 Q 版二次创作，采用 **[Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/)** 协议开源，详见 [LICENSE](LICENSE)。
 
-- **署名（BY）** 请保留原作者 ZipZipPipe 和本仓库的署名。
-- **非商用（NC）** 严禁任何商业用途，包括商品销售、品牌联名、广告推广、付费内容及直接或间接变现。
-- **相同方式共享（SA）** 分享修改或再创作的作品时，请沿用 CC BY-NC-SA 4.0 协议。
+- **署名（BY）** — 请保留原作者 **ZipZipPipe** 与本仓库的署名。
+- **非商用（NC）** — 严禁任何商业用途，包括商品销售、品牌联名、广告推广、付费内容及直接或间接变现。
+- **相同方式共享（SA）** — 分享修改或再创作的作品时，请沿用相同的 **CC BY-NC-SA 4.0** 协议。
