@@ -40,7 +40,7 @@ def package(tag, *, candidate=False):
         raw = f"https://raw.githubusercontent.com/Wings-030/Antigravity-Gemini-Theme/{tag}/"
         for doc in ("README.md", "README.zh-CN.md"):
             text = data[doc].decode()
-            data[doc] = re.sub(r'(src="|href="|\]\()(?=studies/|previews/)',
+            data[doc] = re.sub(r'(src="|srcset="|href="|\]\()(?=studies/|previews/)',
                                lambda m: m[0] + raw, text).encode()
 
     required = [manifest["logo"], "LICENSE"]
