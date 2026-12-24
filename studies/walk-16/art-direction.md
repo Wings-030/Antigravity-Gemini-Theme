@@ -2,6 +2,18 @@
 
 角色设计来自 ZipZipPipe（Bilibili），遵循仓库的 [CC BY-NC-SA 4.0 许可](../../LICENSE)。
 
+## B 版 · 日常表情
+
+[日常表情](calm.png) 以 A 版的 [笑脸主体](joy.png) 为底稿。保留头发、星形发饰、异瞳和服装，改为圆瞳、下垂的眼尾、圆形高光和小小的平嘴。两版共用同一套身体动作。
+
+<details>
+<summary>B 版日常表情 · 内置 ImageGen 提示词</summary>
+
+Precise expression and face design edit for a chibi animation. My uploaded PNG is the exact sprite layer. Please edit ONLY the facial features inside the face. Do NOT change the position, scale, angle, costume, hair, ears, silhouette, shoulder caps, art style, jewelry or cropping of this image. Keep its exact pixel registration so we can animate it. Keep the current transparent background as-is. Do not add arms, legs or other parts.
+Give this same chibi catgirl an irresistibly cute NEW FACE with a soft, calm, quietly curious everyday expression. A slightly vacant, innocent '...?' look, very relaxed. Very round and soft, sweet little mochi cheeks. The big change is the eyes. Replace the excited star-shaped pupils with beautifully detailed huge round glossy boba-like eyes with large rounded dark plum pupils, warm soft brown-violet lashes that curve gently DOWN at the outer corners, bright watery layered pink gemstone tones in the iris on the viewer's LEFT and warm glowing honey-gold tones on viewer's RIGHT, with two soft WHITE ROUND catchlights of different sizes in each eye, NO star inside either eye. Both eyes fully open, kind, glancing very subtly toward the viewer. Short soft eyebrows, no tension. Tiny pale pink oval blushes low on both cheeks with two little white glints, no heavy red stripes. A very very small closed neutral mouth, a tiny level soft line with no upturned corners, no pout, no smile, no frown. No teeth. Composed and endearingly adorable even at rest. Keep the iridescent multicolor four-pointed star hair clips and every strand of hair UNCHANGED, no other change outside the face. Premium Japanese hand painted anime game art, same weight delicate tinted ink and shading as original. Transparent PNG.
+
+</details>
+
 ## 笑脸精修
 
 [闭眼抿嘴稿](blink.png) 提供眨眼与抿嘴的局部画面。走路时默认抿嘴，微张嘴是两种嘴型之间的过渡。
