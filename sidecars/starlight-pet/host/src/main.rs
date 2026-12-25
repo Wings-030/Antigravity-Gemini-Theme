@@ -373,6 +373,7 @@ fn main() {
                     // 2. Track Antigravity window / composer rim
                     let anchor = if standalone_demo {
                         Some(tracker::AnchorRect {
+                            hwnd: 0,
                             x: 320,
                             rim_y: 720,
                             width: 760,
@@ -397,6 +398,23 @@ fn main() {
                     let x_px = anchor.x + nudge_x;
                     // Anchor shoes flush onto the composer top rim (+4px micro overlap)
                     let y_px = anchor.rim_y - h_px + nudge_y + (4.0 * dpi) as i32;
+
+                    // Hide automatically whenever another visible window covers the pet above Antigravity
+                    if !standalone_demo
+                        && tracker::platform::is_occluded_above(
+                            anchor.hwnd,
+                            x_px,
+                            y_px,
+                            x_px + w_px,
+                            y_px + h_px,
+                        )
+                    {
+                        if is_shown {
+                            let _ = bg_win.hide();
+                            is_shown = false;
+                        }
+                        continue;
+                    }
 
                     let target_rect = (x_px, y_px, w_px as u32, h_px as u32);
                     if last_rect != Some(target_rect) {

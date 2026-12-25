@@ -6,6 +6,8 @@
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct AnchorRect {
+    /// Native window handle (HWND on Windows) of the tracked Antigravity window
+    pub hwnd: isize,
     /// Physical left X of the overlay band
     pub x: i32,
     /// Physical top Y of the composer rim (pet stands on this line)
@@ -25,7 +27,9 @@ pub mod platform {
 
     use windows::core::VARIANT;
     use windows::Win32::Foundation::{BOOL, HWND, LPARAM, RECT};
-    use windows::Win32::Graphics::Dwm::{DwmGetWindowAttribute, DWMWA_EXTENDED_FRAME_BOUNDS};
+    use windows::Win32::Graphics::Dwm::{
+        DwmGetWindowAttribute, DWMWA_CLOAKED, DWMWA_EXTENDED_FRAME_BOUNDS,
+    };
     use windows::Win32::System::Com::{
         CoCreateInstance, CoInitializeEx, CLSCTX_INPROC_SERVER, COINIT_APARTMENTTHREADED,
     };
@@ -38,10 +42,11 @@ pub mod platform {
         UIA_DocumentControlTypeId, UIA_EditControlTypeId,
     };
     use windows::Win32::UI::WindowsAndMessaging::{
-        EnumWindows, GetForegroundWindow, GetWindowLongPtrW, GetWindowRect,
+        EnumWindows, GetForegroundWindow, GetWindow, GetWindowLongPtrW, GetWindowRect,
         GetWindowTextLengthW, GetWindowTextW, GetWindowThreadProcessId, IsIconic,
-        IsWindowVisible, SetWindowLongPtrW, SetWindowPos, GWL_EXSTYLE, HWND_TOPMOST,
-        SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW,
+        IsWindowVisible, SetWindowLongPtrW, SetWindowPos, GWL_EXSTYLE, GW_HWNDPREV, HWND_TOPMOST,
+        SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, WS_EX_LAYERED, WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW,
+        WS_EX_TRANSPARENT,
     };
 
     pub struct Tracker {
@@ -92,10 +97,12 @@ pub mod platform {
             }
 
             let focused = hwnd == fg;
+            let hwnd_raw = hwnd.0 as isize;
             if let Some(comp) = self.cached_composer {
                 let comp_w = (comp.right - comp.left).clamp(320, 960);
                 let pad_x = ((comp.right - comp.left) - comp_w) / 2;
                 return Some(AnchorRect {
+                    hwnd: hwnd_raw,
                     x: comp.left + pad_x,
                     rim_y: comp.top,
                     width: comp_w,
@@ -109,6 +116,7 @@ pub mod platform {
             let x = (center_x - stage_w / 2).clamp(win_rect.left + 20, win_rect.right - stage_w - 20);
             let rim_y = win_rect.bottom - 108;
             Some(AnchorRect {
+                hwnd: hwnd_raw,
                 x,
                 rim_y,
                 width: stage_w,
@@ -168,6 +176,69 @@ pub mod platform {
                 best
             }
         }
+    }
+
+    /// Returns true if any visible, non-cloaked, non-click-through window above
+    /// `agy_hwnd` in the Win32 Z-order overlaps at least 10% of the pet rectangle.
+    pub fn is_occluded_above(agy_hwnd_raw: isize, pet_l: i32, pet_t: i32, pet_r: i32, pet_b: i32) -> bool {
+        if agy_hwnd_raw == 0 {
+            return false;
+        }
+        let own_pid = std::process::id();
+        let pet_area = ((pet_r - pet_l).max(1) as i64) * ((pet_b - pet_t).max(1) as i64);
+        let mut cur = HWND(agy_hwnd_raw as *mut core::ffi::c_void);
+
+        unsafe {
+            for _ in 0..128 {
+                let Ok(prev) = GetWindow(cur, GW_HWNDPREV) else { break };
+                if prev.0.is_null() {
+                    break;
+                }
+                cur = prev;
+
+                if !IsWindowVisible(cur).as_bool() || IsIconic(cur).as_bool() {
+                    continue;
+                }
+
+                let mut pid: u32 = 0;
+                GetWindowThreadProcessId(cur, Some(&mut pid));
+                if pid == 0 || pid == own_pid {
+                    continue;
+                }
+
+                // Skip cloaked UWP / other-virtual-desktop windows
+                let mut cloaked: u32 = 0;
+                if DwmGetWindowAttribute(
+                    cur,
+                    DWMWA_CLOAKED,
+                    (&mut cloaked as *mut u32).cast(),
+                    std::mem::size_of::<u32>() as u32,
+                )
+                .is_ok()
+                    && cloaked != 0
+                {
+                    continue;
+                }
+
+                // Skip click-through transparent overlays
+                let ex = GetWindowLongPtrW(cur, GWL_EXSTYLE) as u32;
+                if (ex & WS_EX_TRANSPARENT.0) != 0 && (ex & WS_EX_LAYERED.0) != 0 {
+                    continue;
+                }
+
+                let Some(r) = get_frame_rect(cur) else { continue };
+                if (r.right - r.left) < 40 || (r.bottom - r.top) < 40 {
+                    continue;
+                }
+
+                let ix = (r.right.min(pet_r) - r.left.max(pet_l)).max(0) as i64;
+                let iy = (r.bottom.min(pet_b) - r.top.max(pet_t)).max(0) as i64;
+                if ix * iy * 10 >= pet_area {
+                    return true;
+                }
+            }
+        }
+        false
     }
 
     pub fn apply_overlay_ex_style(hwnd_raw: isize) {
@@ -335,12 +406,16 @@ pub mod platform {
         }
         pub fn find_anchor(&mut self) -> Option<AnchorRect> {
             Some(AnchorRect {
+                hwnd: 0,
                 x: 240,
                 rim_y: 720,
                 width: 760,
                 focused: true,
             })
         }
+    }
+    pub fn is_occluded_above(_agy_hwnd_raw: isize, _l: i32, _t: i32, _r: i32, _b: i32) -> bool {
+        false
     }
     pub fn apply_overlay_ex_style(_hwnd_raw: isize) {}
     pub fn ensure_topmost(_hwnd_raw: isize) {}
