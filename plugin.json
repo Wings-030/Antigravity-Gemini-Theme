@@ -1,7 +1,7 @@
 {
   "name": "antigravity-gemini-theme",
   "displayName": "Gemini Starlight",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Paired Dark & Light starry Gemini themes (HD Sidecar + pure-static Lite presets) with a zero-injection 60fps Tauri transparent chibi Gemini Catgirl & procedural vector star-spirit companion synced to official Lifecycle Hooks (CC BY-NC-SA 4.0).",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [

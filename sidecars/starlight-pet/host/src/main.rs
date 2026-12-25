@@ -180,7 +180,7 @@ fn main() {
     let standalone_demo = cli.standalone_demo;
 
     eprintln!(
-        "[starlight-pet] booting v2.0.0 (trayless) assets={} config={:?} state={:?} parent_pid={:?}",
+        "[starlight-pet] booting v2.0.1 (trayless) assets={} config={:?} state={:?} parent_pid={:?}",
         assets_root.display(),
         config_file,
         state_file,
