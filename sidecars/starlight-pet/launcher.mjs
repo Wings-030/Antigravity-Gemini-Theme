@@ -29,6 +29,7 @@ mkdirSync(PLUGIN_DATA, {recursive: true})
 
 const DEFAULT_CONFIG = Object.freeze({
   edition: 'hd',
+  lang: 'auto',
   visible: true,
   autoFollowHooks: true,
   mode: 'patrol',
@@ -39,12 +40,14 @@ const DEFAULT_CONFIG = Object.freeze({
 })
 
 const VALID_EDITIONS = new Set(['hd', 'lite'])
+const VALID_LANGS = new Set(['auto', 'en', 'zh'])
 const VALID_MODES = new Set(['patrol', 'working', 'celebrate', 'greet', 'rest'])
 const VALID_THEMES = new Set(['dark', 'light'])
 
 function normalizeConfig(input = {}, base = DEFAULT_CONFIG) {
   const next = {...base}
   if (VALID_EDITIONS.has(input.edition)) next.edition = input.edition
+  if (VALID_LANGS.has(input.lang)) next.lang = input.lang
   if (typeof input.visible === 'boolean') next.visible = input.visible
   if (typeof input.autoFollowHooks === 'boolean') next.autoFollowHooks = input.autoFollowHooks
   if (VALID_MODES.has(input.mode)) next.mode = input.mode

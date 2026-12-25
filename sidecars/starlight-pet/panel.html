@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -73,6 +73,13 @@
       flex-shrink: 0;
     }
     .header-meta { flex: 1; min-width: 0; }
+    .header-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
     .title {
       font-size: 15px;
       font-weight: 700;
@@ -83,6 +90,18 @@
       color: var(--muted);
       margin-top: 2px;
     }
+    .lang-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 120ms ease;
+    }
+    .lang-btn:hover { color: var(--text); background: var(--surface-hover); }
     .badge {
       display: inline-flex;
       align-items: center;
@@ -248,7 +267,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
-      max-width: 240px;
+      max-width: 260px;
       margin: 0 auto;
     }
     .dpad .chip { text-align: center; padding: 7px 6px; }
@@ -282,26 +301,29 @@
     <div class="header">
       <img class="logo" src="./logo.svg" alt="Gemini Starlight" />
       <div class="header-meta">
-        <div class="title">Gemini Starlight · 控制中心</div>
-        <div class="subtitle" id="hook-line">正在同步状态…</div>
+        <div class="title" id="t-title">Gemini Starlight · Control Center</div>
+        <div class="subtitle" id="hook-line">Syncing status…</div>
       </div>
-      <span class="badge" id="status-badge"><span class="dot"></span><span id="status-text">加载中</span></span>
+      <div class="header-actions">
+        <span class="badge" id="status-badge"><span class="dot"></span><span id="status-text">Loading</span></span>
+        <button class="lang-btn" id="btn-lang" title="Switch language">中文</button>
+      </div>
     </div>
 
     <!-- Edition Switcher: v2.0 HD Overlay vs v1.1 Pure-Static Lite -->
     <div class="card">
       <div class="section-title">
-        <span>运行模式 · Edition</span>
+        <span id="t-sec-edition">Edition</span>
         <span class="mono" id="platform-tag"></span>
       </div>
       <div class="edition-grid">
         <button class="edition-btn" id="ed-hd" data-edition="hd">
-          <span class="edition-name">✨ v2.0 高清悬浮桌宠</span>
-          <span class="edition-desc">222×222 零丢帧原画 + 60fps 纯矢量星星精灵 + AI Hooks 实时联动</span>
+          <span class="edition-name" id="t-ed-hd-name">✨ v2.0 HD Companion</span>
+          <span class="edition-desc" id="t-ed-hd-desc">222×222 full-frame sprites + 60fps vector Star Spirit + live AI Hooks</span>
         </button>
         <button class="edition-btn" id="ed-lite" data-edition="lite">
-          <span class="edition-name">🪶 v1.1 纯静态经典版</span>
-          <span class="edition-desc">关闭桌面悬浮层（0 额外进程），使用旧版 512 KiB 原生 SVG 巡逻壁纸</span>
+          <span class="edition-name" id="t-ed-lite-name">🪶 v1.1 Pure-Static Lite</span>
+          <span class="edition-desc" id="t-ed-lite-desc">Stops overlay process (0 extra RAM) and restores native 512 KiB animated SVG</span>
         </button>
       </div>
       <div class="hint-box" id="edition-hint"></div>
@@ -309,29 +331,29 @@
 
     <!-- Behavior & AI Hooks -->
     <div class="card" id="hd-behavior-card">
-      <div class="section-title"><span>互动与动作 · Behavior</span></div>
+      <div class="section-title"><span id="t-sec-behavior">Behavior & AI Hooks</span></div>
       <div class="row">
         <div>
-          <div class="row-label">显示桌面猫猫</div>
-          <div class="row-sub">临时藏起或重新唤出透明悬浮层</div>
+          <div class="row-label" id="t-vis-label">Show Companion</div>
+          <div class="row-sub" id="t-vis-sub">Toggle visibility of the transparent overlay</div>
         </div>
         <label class="switch"><input type="checkbox" id="chk-visible" /><span class="slider"></span></label>
       </div>
       <div class="row">
         <div>
-          <div class="row-label">自动跟随 AI 对话状态（Hooks）</div>
-          <div class="row-sub">思考/调工具时敲代码，完成时举星庆祝，空闲自动巡逻</div>
+          <div class="row-label" id="t-hooks-label">Follow AI Lifecycle Hooks</div>
+          <div class="row-sub" id="t-hooks-sub">Type while working, celebrate on completion, patrol when idle</div>
         </div>
         <label class="switch"><input type="checkbox" id="chk-hooks" /><span class="slider"></span></label>
       </div>
       <div>
-        <div class="row-sub" style="margin-bottom:6px">手动锁定动作（点击自动切换为手动模式）</div>
+        <div class="row-sub" id="t-mode-sub" style="margin-bottom:6px">Manual Pose Lock (switches Hooks to manual)</div>
         <div class="chips" id="mode-chips">
-          <button class="chip" data-mode="patrol">🐾 六幕巡逻</button>
-          <button class="chip" data-mode="working">💻 敲代码</button>
-          <button class="chip" data-mode="celebrate">🌟 举星庆祝</button>
-          <button class="chip" data-mode="greet">✌️ 比耶打招呼</button>
-          <button class="chip" data-mode="rest">💤 伸懒腰打盹</button>
+          <button class="chip" data-mode="patrol" id="t-m-patrol">🐾 6-Scene Patrol</button>
+          <button class="chip" data-mode="working" id="t-m-working">💻 Typing</button>
+          <button class="chip" data-mode="celebrate" id="t-m-celebrate">🌟 Celebrate</button>
+          <button class="chip" data-mode="greet" id="t-m-greet">✌️ Wink & Peace</button>
+          <button class="chip" data-mode="rest" id="t-m-rest">💤 Stretch & Nap</button>
         </div>
       </div>
     </div>
@@ -339,13 +361,13 @@
     <!-- Layout & Appearance -->
     <div class="card" id="hd-layout-card">
       <div class="section-title">
-        <span>尺寸与位置 · Layout</span>
-        <span class="mono" id="offset-label">X: 0 · Y: 0</span>
+        <span id="t-sec-layout">Size & Alignment</span>
+        <span class="mono" id="offset-label">X: 0px · Y: 0px</span>
       </div>
 
       <div>
         <div class="row" style="margin-bottom:6px">
-          <span class="row-label">桌宠缩放</span>
+          <span class="row-label" id="t-scale-label">Pet Scale</span>
           <span class="mono" id="scale-label">100%</span>
         </div>
         <div class="range-wrap">
@@ -359,46 +381,177 @@
       </div>
 
       <div>
-        <div class="row-sub" style="margin-bottom:8px">位置微调（实时贴合输入框上沿）</div>
+        <div class="row-sub" id="t-nudge-sub" style="margin-bottom:8px">Position Nudge (align above composer rim)</div>
         <div class="dpad">
           <span class="empty"></span>
-          <button class="chip" id="btn-up">↑ 上移</button>
+          <button class="chip" id="btn-up">↑ Up</button>
           <span class="empty"></span>
-          <button class="chip" id="btn-left">← 左移</button>
-          <button class="chip" id="btn-center">归零</button>
-          <button class="chip" id="btn-right">→ 右移</button>
+          <button class="chip" id="btn-left">← Left</button>
+          <button class="chip" id="btn-center">Reset</button>
+          <button class="chip" id="btn-right">→ Right</button>
           <span class="empty"></span>
-          <button class="chip" id="btn-down">↓ 下移</button>
+          <button class="chip" id="btn-down">↓ Down</button>
           <span class="empty"></span>
         </div>
       </div>
 
       <div>
-        <div class="row-sub" style="margin-bottom:6px">脚底星光光晕配色</div>
+        <div class="row-sub" id="t-glow-sub" style="margin-bottom:6px">Floor Starlight Glow</div>
         <div class="chips">
-          <button class="chip" data-theme="dark">🌙 深空靛蓝 (Dark)</button>
-          <button class="chip" data-theme="light">☀️ 雾紫浅色 (Light)</button>
+          <button class="chip" data-theme="dark" id="t-glow-dark">🌙 Deep Indigo (Dark)</button>
+          <button class="chip" data-theme="light" id="t-glow-light">☀️ Misty Lavender (Light)</button>
         </div>
       </div>
     </div>
 
     <div class="footer-bar">
       <span class="toast" id="toast"></span>
-      <button class="btn-ghost" id="btn-reset">恢复默认设置</button>
+      <button class="btn-ghost" id="btn-reset">Reset All Defaults</button>
     </div>
   </div>
 
   <script>
-    const MODE_TEXT = {
-      patrol: '六幕巡逻中',
-      working: '正在敲代码 💻',
-      celebrate: '任务完成庆祝 🌟',
-      greet: '比耶打招呼 ✌️',
-      rest: '伸懒腰打盹 💤',
+    const I18N = {
+      en: {
+        langToggle: '中文',
+        title: 'Gemini Starlight · Control Center',
+        secEdition: 'Edition',
+        edHdName: '✨ v2.0 HD Companion',
+        edHdDesc: '222×222 full-frame sprites + 60fps vector Star Spirit + live AI Hooks',
+        edLiteName: '🪶 v1.1 Pure-Static Lite',
+        edLiteDesc: 'Stops overlay process (0 extra RAM) and restores native 512 KiB animated SVG',
+        hintHd: '💡 Clean stardust ribbon + 60fps HD transparent companion active (zero double-cat, zero system tray).',
+        hintLite: '💡 Overlay stopped (0 extra process), and <code>Gemini Starlight</code> automatically hot-swapped back to the v1.1 pure-static 512 KiB animated SVG patrol!',
+        secBehavior: 'Behavior & AI Hooks',
+        visLabel: 'Show Companion',
+        visSub: 'Quickly hide or reveal the transparent overlay',
+        hooksLabel: 'Follow AI Lifecycle Hooks',
+        hooksSub: 'Type while working, celebrate on completion, patrol when idle',
+        modeSub: 'Manual Pose Lock (clicking switches off auto-hooks)',
+        modes: {
+          patrol: '🐾 6-Scene Patrol',
+          working: '💻 Typing',
+          celebrate: '🌟 Celebrate',
+          greet: '✌️ Wink & Peace',
+          rest: '💤 Stretch & Nap',
+        },
+        modeStatus: {
+          patrol: '6-Scene Patrol',
+          working: 'Typing 💻',
+          celebrate: 'Celebrating 🌟',
+          greet: 'Wink & Peace ✌️',
+          rest: 'Stretching & Napping 💤',
+        },
+        secLayout: 'Size & Alignment',
+        scaleLabel: 'Pet Scale',
+        nudgeSub: 'Position Nudge (fine-tune above composer)',
+        up: '↑ Up',
+        down: '↓ Down',
+        left: '← Left',
+        right: '→ Right',
+        center: 'Reset',
+        glowSub: 'Floor Starlight Glow',
+        glowDark: '🌙 Deep Indigo (Dark)',
+        glowLight: '☀️ Misty Lavender (Light)',
+        resetAll: 'Reset All Defaults',
+        badgeLite: 'Pure-Static Lite',
+        badgeNoBin: 'Overlay Binary Missing',
+        badgeHidden: 'Companion Hidden',
+        badgeRunning: 'HD 60fps Running',
+        badgeStarting: 'HD Starting…',
+        subAuto: s => `AI Hooks Active · State: ${s}`,
+        subManual: s => `Manual Pose · Current: ${s}`,
+        subLite: 'Overlay stopped (0 extra process) · Static SVG wallpaper active',
+        toastApplied: 'Applied live',
+        toastHd: 'Switched to v2.0 HD Companion',
+        toastLite: 'Switched to v1.1 Pure-Static Lite',
+        toastShown: 'Companion shown',
+        toastHidden: 'Companion hidden',
+        toastHooksOn: 'AI Hooks auto-follow enabled',
+        toastHooksOff: 'Switched to manual pose mode',
+        toastMode: m => `Pose locked: ${m}`,
+        toastScale: p => `Scale set to ${p}%`,
+        toastCentered: 'Position reset to (0, 0)',
+        toastReset: 'Restored all default settings',
+        toastLang: 'Language switched to English',
+      },
+      zh: {
+        langToggle: 'EN',
+        title: 'Gemini Starlight · 控制中心',
+        secEdition: '运行模式 · Edition',
+        edHdName: '✨ v2.0 高清悬浮桌宠',
+        edHdDesc: '222×222 零丢帧原画 + 60fps 纯矢量星星精灵 + AI Hooks 实时联动',
+        edLiteName: '🪶 v1.1 纯静态经典版',
+        edLiteDesc: '关闭桌面悬浮层（0 额外进程），自动切回旧版 512 KiB 原生动态 SVG',
+        hintHd: '💡 已自动启用纯净星尘背景 + 60fps 高清透明桌宠层（零重影、零系统托盘）。',
+        hintLite: '💡 悬浮层已关闭（0 额外进程），并已自动把 <code>Gemini Starlight</code> 主题热切回旧版 512 KiB 原生动态 SVG 巡逻猫猫！（无需手动改外观预设）',
+        secBehavior: '互动与动作 · Behavior',
+        visLabel: '显示桌面猫猫',
+        visSub: '临时藏起或重新唤出透明悬浮层',
+        hooksLabel: '自动跟随 AI 对话状态（Hooks）',
+        hooksSub: '思考/调工具时敲代码，完成时举星庆祝，空闲自动巡逻',
+        modeSub: '手动锁定动作（点击自动切换为手动模式）',
+        modes: {
+          patrol: '🐾 六幕巡逻',
+          working: '💻 敲代码',
+          celebrate: '🌟 举星庆祝',
+          greet: '✌️ 比耶打招呼',
+          rest: '💤 伸懒腰打盹',
+        },
+        modeStatus: {
+          patrol: '六幕巡逻中',
+          working: '正在敲代码 💻',
+          celebrate: '任务完成庆祝 🌟',
+          greet: '比耶打招呼 ✌️',
+          rest: '伸懒腰打盹 💤',
+        },
+        secLayout: '尺寸与位置 · Layout',
+        scaleLabel: '桌宠缩放',
+        nudgeSub: '位置微调（实时贴合输入框上沿）',
+        up: '↑ 上移',
+        down: '↓ 下移',
+        left: '← 左移',
+        right: '→ 右移',
+        center: '归零',
+        glowSub: '脚底星光光晕配色',
+        glowDark: '🌙 深空靛蓝 (Dark)',
+        glowLight: '☀️ 雾紫浅色 (Light)',
+        resetAll: '恢复默认设置',
+        badgeLite: '纯静态 Lite 模式',
+        badgeNoBin: '未检测到桌面宿主',
+        badgeHidden: '桌宠已隐藏',
+        badgeRunning: 'HD 60fps 运行中',
+        badgeStarting: 'HD 启动中…',
+        subAuto: s => `AI 联动已开启 · 当前状态：${s}`,
+        subManual: s => `手动锁定动作 · 当前动作：${s}`,
+        subLite: '悬浮桌宠已关闭（0 额外进程），旧版纯静态 SVG 壁纸生效中',
+        toastApplied: '已实时生效',
+        toastHd: '已切换至 v2.0 高清悬浮桌宠',
+        toastLite: '已切换至 v1.1 纯静态 Lite 模式',
+        toastShown: '已唤出猫猫',
+        toastHidden: '已隐藏猫猫',
+        toastHooksOn: '已开启 AI 状态联动',
+        toastHooksOff: '已切为手动模式',
+        toastMode: m => `已切换动作：${m}`,
+        toastScale: p => `缩放已设为 ${p}%`,
+        toastCentered: '位置已归零',
+        toastReset: '已恢复全部默认设置',
+        toastLang: '界面语言已切换为简体中文',
+      },
     }
 
     let state = null
     let toastTimer = null
+
+    function resolveLang() {
+      const cfgLang = state?.config?.lang
+      if (cfgLang === 'en' || cfgLang === 'zh') return cfgLang
+      return (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en'
+    }
+
+    function t() {
+      return I18N[resolveLang()]
+    }
 
     function showToast(msg) {
       const el = document.getElementById('toast')
@@ -415,14 +568,50 @@
       return res.json()
     }
 
-    async function updateConfig(patch, toastMsg = '已实时生效') {
+    async function updateConfig(patch, toastFn) {
       state = await api('./api/config', patch)
       render()
-      if (toastMsg) showToast(toastMsg)
+      if (typeof toastFn === 'function') showToast(toastFn(t()))
+      else if (toastFn) showToast(toastFn)
+    }
+
+    function applyStaticText(tr) {
+      document.documentElement.lang = resolveLang() === 'zh' ? 'zh-CN' : 'en'
+      document.getElementById('btn-lang').textContent = tr.langToggle
+      document.getElementById('t-title').textContent = tr.title
+      document.getElementById('t-sec-edition').textContent = tr.secEdition
+      document.getElementById('t-ed-hd-name').textContent = tr.edHdName
+      document.getElementById('t-ed-hd-desc').textContent = tr.edHdDesc
+      document.getElementById('t-ed-lite-name').textContent = tr.edLiteName
+      document.getElementById('t-ed-lite-desc').textContent = tr.edLiteDesc
+      document.getElementById('t-sec-behavior').textContent = tr.secBehavior
+      document.getElementById('t-vis-label').textContent = tr.visLabel
+      document.getElementById('t-vis-sub').textContent = tr.visSub
+      document.getElementById('t-hooks-label').textContent = tr.hooksLabel
+      document.getElementById('t-hooks-sub').textContent = tr.hooksSub
+      document.getElementById('t-mode-sub').textContent = tr.modeSub
+      for (const [k, label] of Object.entries(tr.modes)) {
+        document.getElementById(`t-m-${k}`).textContent = label
+      }
+      document.getElementById('t-sec-layout').textContent = tr.secLayout
+      document.getElementById('t-scale-label').textContent = tr.scaleLabel
+      document.getElementById('t-nudge-sub').textContent = tr.nudgeSub
+      document.getElementById('btn-up').textContent = tr.up
+      document.getElementById('btn-down').textContent = tr.down
+      document.getElementById('btn-left').textContent = tr.left
+      document.getElementById('btn-right').textContent = tr.right
+      document.getElementById('btn-center').textContent = tr.center
+      document.getElementById('t-glow-sub').textContent = tr.glowSub
+      document.getElementById('t-glow-dark').textContent = tr.glowDark
+      document.getElementById('t-glow-light').textContent = tr.glowLight
+      document.getElementById('btn-reset').textContent = tr.resetAll
     }
 
     function render() {
       if (!state?.config) return
+      const tr = t()
+      applyStaticText(tr)
+
       const c = state.config
       const isHd = c.edition === 'hd'
 
@@ -431,32 +620,21 @@
       const badge = document.getElementById('status-badge')
       const statusText = document.getElementById('status-text')
       badge.classList.toggle('lite', !isHd)
-      if (!isHd) {
-        statusText.textContent = '纯静态 Lite 模式'
-      } else if (!state.binaryAvailable) {
-        statusText.textContent = '未检测到桌面宿主'
-      } else if (!c.visible) {
-        statusText.textContent = '桌宠已隐藏'
-      } else {
-        statusText.textContent = state.overlayRunning ? 'HD 60fps 运行中' : 'HD 启动中…'
-      }
+      if (!isHd) statusText.textContent = tr.badgeLite
+      else if (!state.binaryAvailable) statusText.textContent = tr.badgeNoBin
+      else if (!c.visible) statusText.textContent = tr.badgeHidden
+      else statusText.textContent = state.overlayRunning ? tr.badgeRunning : tr.badgeStarting
 
       const hookState = state.hookState?.state || 'patrol'
       document.getElementById('hook-line').textContent = isHd
         ? (c.autoFollowHooks
-            ? `AI 联动已开启 · 当前状态：${MODE_TEXT[hookState] || hookState}`
-            : `手动锁定动作 · 当前动作：${MODE_TEXT[c.mode] || c.mode}`)
-        : '悬浮桌宠已关闭（0 额外进程），纯主题壁纸生效中'
+            ? tr.subAuto(tr.modeStatus[hookState] || hookState)
+            : tr.subManual(tr.modeStatus[c.mode] || c.mode))
+        : tr.subLite
 
       document.getElementById('ed-hd').classList.toggle('active', isHd)
       document.getElementById('ed-lite').classList.toggle('active', !isHd)
-
-      const hint = document.getElementById('edition-hint')
-      if (isHd) {
-        hint.innerHTML = '💡 已自动启用纯净星尘背景 + 60fps 高清透明桌宠层（零重影、零托盘）。'
-      } else {
-        hint.innerHTML = '💡 悬浮层已关闭（0 额外进程），并已自动把 <code>Gemini Starlight</code> 主题热切回旧版 512 KiB 原生动态 SVG 巡逻猫猫！（无需手动改外观预设）'
-      }
+      document.getElementById('edition-hint').innerHTML = isHd ? tr.hintHd : tr.hintLite
 
       document.getElementById('hd-behavior-card').classList.toggle('disabled', !isHd)
       document.getElementById('hd-layout-card').classList.toggle('disabled', !isHd)
@@ -482,24 +660,29 @@
       }
     }
 
-    // Wire interactions
+    document.getElementById('btn-lang').addEventListener('click', () => {
+      const next = resolveLang() === 'zh' ? 'en' : 'zh'
+      updateConfig({lang: next}, tr => tr.toastLang)
+    })
+
     document.querySelectorAll('[data-edition]').forEach(btn => {
       btn.addEventListener('click', () => {
         const edition = btn.dataset.edition
-        updateConfig({edition}, edition === 'hd' ? '已切换至 v2.0 高清悬浮桌宠' : '已切换至 v1.1 纯静态 Lite 模式')
+        updateConfig({edition}, tr => edition === 'hd' ? tr.toastHd : tr.toastLite)
       })
     })
 
     document.getElementById('chk-visible').addEventListener('change', e => {
-      updateConfig({visible: e.target.checked}, e.target.checked ? '已唤出猫猫' : '已隐藏猫猫')
+      updateConfig({visible: e.target.checked}, tr => e.target.checked ? tr.toastShown : tr.toastHidden)
     })
     document.getElementById('chk-hooks').addEventListener('change', e => {
-      updateConfig({autoFollowHooks: e.target.checked}, e.target.checked ? '已开启 AI 状态联动' : '已切为手动模式')
+      updateConfig({autoFollowHooks: e.target.checked}, tr => e.target.checked ? tr.toastHooksOn : tr.toastHooksOff)
     })
 
     document.querySelectorAll('#mode-chips .chip').forEach(btn => {
       btn.addEventListener('click', () => {
-        updateConfig({autoFollowHooks: false, mode: btn.dataset.mode}, `已切换动作：${btn.textContent.trim()}`)
+        const m = btn.dataset.mode
+        updateConfig({autoFollowHooks: false, mode: m}, tr => tr.toastMode(tr.modes[m]))
       })
     })
 
@@ -507,29 +690,30 @@
       document.getElementById('scale-label').textContent = `${e.target.value}%`
     })
     document.getElementById('rng-scale').addEventListener('change', e => {
-      updateConfig({scale: Number(e.target.value) / 100}, `缩放已设为 ${e.target.value}%`)
+      const pct = Number(e.target.value)
+      updateConfig({scale: pct / 100}, tr => tr.toastScale(pct))
     })
     document.querySelectorAll('[data-scale]').forEach(btn => {
       btn.addEventListener('click', () => {
         const s = Number(btn.dataset.scale)
-        updateConfig({scale: s}, `缩放已设为 ${Math.round(s * 100)}%`)
+        updateConfig({scale: s}, tr => tr.toastScale(Math.round(s * 100)))
       })
     })
 
-    document.getElementById('btn-up').addEventListener('click', () => updateConfig({nudgeY: (state?.config?.nudgeY || 0) - 12}))
-    document.getElementById('btn-down').addEventListener('click', () => updateConfig({nudgeY: (state?.config?.nudgeY || 0) + 12}))
-    document.getElementById('btn-left').addEventListener('click', () => updateConfig({nudgeX: (state?.config?.nudgeX || 0) - 24}))
-    document.getElementById('btn-right').addEventListener('click', () => updateConfig({nudgeX: (state?.config?.nudgeX || 0) + 24}))
-    document.getElementById('btn-center').addEventListener('click', () => updateConfig({nudgeX: 0, nudgeY: 0}, '位置已归零'))
+    document.getElementById('btn-up').addEventListener('click', () => updateConfig({nudgeY: (state?.config?.nudgeY || 0) - 12}, tr => tr.toastApplied))
+    document.getElementById('btn-down').addEventListener('click', () => updateConfig({nudgeY: (state?.config?.nudgeY || 0) + 12}, tr => tr.toastApplied))
+    document.getElementById('btn-left').addEventListener('click', () => updateConfig({nudgeX: (state?.config?.nudgeX || 0) - 24}, tr => tr.toastApplied))
+    document.getElementById('btn-right').addEventListener('click', () => updateConfig({nudgeX: (state?.config?.nudgeX || 0) + 24}, tr => tr.toastApplied))
+    document.getElementById('btn-center').addEventListener('click', () => updateConfig({nudgeX: 0, nudgeY: 0}, tr => tr.toastCentered))
 
     document.querySelectorAll('[data-theme]').forEach(btn => {
-      btn.addEventListener('click', () => updateConfig({theme: btn.dataset.theme}))
+      btn.addEventListener('click', () => updateConfig({theme: btn.dataset.theme}, tr => tr.toastApplied))
     })
 
     document.getElementById('btn-reset').addEventListener('click', async () => {
       state = await api('./api/reset', {})
       render()
-      showToast('已恢复全部默认设置')
+      showToast(t().toastReset)
     })
 
     async function poll() {

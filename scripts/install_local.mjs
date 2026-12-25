@@ -47,10 +47,18 @@ const builtBin = [
 
 if (builtBin) {
   const dstBinDir = path.join(TARGET, 'sidecars/starlight-pet/bin')
+  const dstExe = path.join(dstBinDir, exeName)
   mkdirSync(dstBinDir, {recursive: true})
-  copyFileSync(builtBin, path.join(dstBinDir, exeName))
-  const mb = (statSync(builtBin).size / 1024 / 1024).toFixed(2)
-  console.log(`[install] Installed HD Companion binary (${exeName}, ${mb} MiB)`)
+  const srcStat = statSync(builtBin)
+  const sameSizeAndOlder = existsSync(dstExe)
+    && statSync(dstExe).size === srcStat.size
+    && statSync(dstExe).mtimeMs >= srcStat.mtimeMs
+  if (sameSizeAndOlder) {
+    console.log(`[install] HD Companion binary unchanged (${exeName}, ${(srcStat.size / 1024 / 1024).toFixed(2)} MiB)`)
+  } else {
+    copyFileSync(builtBin, dstExe)
+    console.log(`[install] Installed HD Companion binary (${exeName}, ${(srcStat.size / 1024 / 1024).toFixed(2)} MiB)`)
+  }
 } else {
   console.log(`[install] No compiled ${exeName} found yet; installed native themes + hooks (build with 'cargo build --release' in sidecars/starlight-pet/host).`)
 }
