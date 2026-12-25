@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 786" preserveAspectRatio="xMidYMax meet">
+  <defs>
+    <linearGradient id="stardustLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#93C5FD" stop-opacity="0.34"/>
+      <stop offset="50%" stop-color="#818CF8" stop-opacity="0.48"/>
+      <stop offset="78%" stop-color="#93C5FD" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      .tw-a{animation:tw 2.7s ease-in-out infinite}
+      .tw-b{animation:tw 3.6s ease-in-out -.9s infinite}
+      .tw-c{animation:tw 2.4s ease-in-out -1.6s infinite}
+      @keyframes tw{0%,100%{opacity:.25}50%{opacity:.88}}
+      @media (prefers-reduced-motion:reduce){.tw-a,.tw-b,.tw-c{animation:none;opacity:.55}}
+    </style>
+  </defs>
+  <path class="tw-a" d="M128 730Q129 736 135 737Q129 738 128 744Q127 738 121 737Q127 736 128 730Z" fill="#818CF8"/>
+  <path class="tw-b" d="M712 722Q713 727 718 728Q713 729 712 734Q711 729 706 728Q711 727 712 722Z" fill="#E5B869"/>
+  <path class="tw-c" d="M420 712Q421 716 425 717Q421 718 420 722Q419 718 415 717Q419 716 420 712Z" fill="#A78BFA"/>
+  <circle class="tw-b" cx="236" cy="754" r="1.6" fill="#818CF8"/>
+  <circle class="tw-a" cx="604" cy="750" r="1.5" fill="#E5B869"/>
+  <rect x="70" y="784" width="700" height="2" rx="1" fill="url(#stardustLine)"/>
+</svg>
