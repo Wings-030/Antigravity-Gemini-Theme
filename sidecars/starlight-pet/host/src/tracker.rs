@@ -43,10 +43,9 @@ pub mod platform {
     };
     use windows::Win32::UI::WindowsAndMessaging::{
         EnumWindows, GetForegroundWindow, GetWindow, GetWindowLongPtrW, GetWindowRect,
-        GetWindowTextLengthW, GetWindowTextW, GetWindowThreadProcessId, IsIconic,
-        IsWindowVisible, SetWindowLongPtrW, SetWindowPos, GWL_EXSTYLE, GW_HWNDPREV, HWND_TOPMOST,
-        SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, WS_EX_LAYERED, WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW,
-        WS_EX_TRANSPARENT,
+        GetWindowThreadProcessId, IsIconic, IsWindowVisible, SetWindowLongPtrW, SetWindowPos,
+        GWL_EXSTYLE, GW_HWNDPREV, HWND_TOPMOST, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE,
+        WS_EX_LAYERED, WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW, WS_EX_TRANSPARENT,
     };
 
     pub struct Tracker {
@@ -348,7 +347,8 @@ pub mod platform {
     }
 
     unsafe fn is_antigravity_window(hwnd: HWND, pid: u32) -> bool {
-        // Primary check: executable name contains "antigravity"
+        // Strictly match the Antigravity desktop executable (never browser tabs or editors
+        // whose window titles happen to contain "Antigravity").
         if let Ok(handle) = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, false, pid) {
             let mut buf = [0u16; 512];
             let mut len = buf.len() as u32;
@@ -364,25 +364,8 @@ pub mod platform {
                 let exe = OsString::from_wide(&buf[..len as usize])
                     .to_string_lossy()
                     .to_lowercase();
-                if exe.ends_with("antigravity.exe") || exe.contains("\\antigravity\\") {
+                if exe.ends_with("\\antigravity.exe") || exe == "antigravity.exe" {
                     // Exclude tiny hidden helper windows
-                    if let Some(r) = get_frame_rect(hwnd) {
-                        if (r.right - r.left) >= 320 && (r.bottom - r.top) >= 240 {
-                            return true;
-                        }
-                    }
-                }
-            }
-        }
-
-        // Secondary fallback: window title contains "Antigravity"
-        let len = GetWindowTextLengthW(hwnd);
-        if len > 0 && len < 256 {
-            let mut buf = vec![0u16; (len + 1) as usize];
-            let got = GetWindowTextW(hwnd, &mut buf);
-            if got > 0 {
-                let title = String::from_utf16_lossy(&buf[..got as usize]);
-                if title.contains("Antigravity") && !title.contains("Gemini Starlight Companion") {
                     if let Some(r) = get_frame_rect(hwnd) {
                         if (r.right - r.left) >= 320 && (r.bottom - r.top) >= 240 {
                             return true;
