@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="previews/readme/hero-dark.webp" />
     <source media="(prefers-color-scheme: light)" srcset="previews/readme/hero-light.webp" />
-    <img src="previews/readme/hero-dark.webp" alt="Gemini Starlight — Antigravity 成对深浅星空主题" width="100%" />
+    <img src="previews/readme/hero-dark.webp" alt="Gemini Starlight — Antigravity 成对深浅星空主题与 60fps 高清桌宠" width="100%" />
   </picture>
 </p>
 
@@ -11,9 +11,10 @@
 </p>
 
 <p align="center">
-  <a href="#-v110--216-秒的六幕小剧场">六幕小剧场</a> ·
+  <a href="#-60fps-高清桌宠与内置控制中心">高清桌宠</a> ·
+  <a href="#-216-秒的六幕小剧场">六幕小剧场</a> ·
   <a href="#首页星空">首页星空</a> ·
-  <a href="#主题特性">主题特性</a> ·
+  <a href="#特性与安全合规">特性与安全</a> ·
   <a href="#安装方式">安装方式</a> ·
   <a href="#目录结构">目录结构</a> ·
   <a href="#鸣谢与开源协议">鸣谢与开源协议</a>
@@ -32,20 +33,41 @@
   </picture>
 </p>
 
-给 **Google Antigravity** 换上成对**深色 + 浅色**水彩星空。选一次 **Gemini Starlight**，白天是柔雾薰衣草（`#f6f5fa`），夜里是深空靛蓝（`#0b0e1d`），搭配经 WCAG AA 对比度校验的界面与语法配色，以及输入框顶边整套动态 Q 版猫娘巡逻小剧场！(๑•̀ㅂ•́)و✧
+给 **Google Antigravity** 换上成对**深色 + 浅色**水彩星空——白天是柔雾薰衣草（`#f6f5fa`），夜里是深空靛蓝（`#0b0e1d`）——搭配经 WCAG AA 对比度校验的界面与语法配色、零注入 **60fps 高清桌宠悬浮层**、随 AI 对话实时联动的官方 **Lifecycle Hooks**、零系统托盘的 **Antigravity 内置控制中心**，并内置**纯静态 Lite 动态 SVG 模式**随时一键切换！(๑•̀ㅂ•́)و✧
 
 > **形象来源与版权声明：**
 > 本主题中的 Q 版 Gemini 猫娘是基于原作者 **ZipZipPipe（Bilibili）** 创作的 Gemini 拟人猫娘形象进行的非商用二次创作。本仓库采用 **[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)** 协议开源，**严禁用于任何商业用途**。详情请见[鸣谢与开源协议](#鸣谢与开源协议)。
 
 ---
 
-## 🐾 v1.1.0 · 21.6 秒的六幕小剧场
+## ✨ 60fps 高清桌宠与内置控制中心
+
+完全基于 Google Antigravity 官方插件原语（`themes`、`sidecars`、`hooks.json`）构建 —— **零 CDP 注入、零 `app.asar` 客户端改包**：
+
+| 核心能力 | 说明 |
+| :--- | :--- |
+| 🎨 **全帧高清原画** | 通过 Tauri v2 本地自定义协议加载 7 张全帧高清 WebP 精灵图（`222×222 px @ q=92`、零抽帧、3× 视网膜级独立表情贴图），搭配 **60fps 无限分辨率纯矢量星星精灵**（`spirit-rig.js`）。 |
+| 🧠 **官方 AI Hooks 实时状态联动** | 通过 `hooks.json` 跟随真实编程节奏：`SessionStart` 眨眼比耶打招呼、`PreInvocation` / `PreToolUse` 坐下翻开星光笔记本敲代码、`Stop` 完成任务时举起四角星欢呼并狂冒三颗爱心，空闲时自动巡逻打盹。 |
+| 🎛️ **零系统托盘 · 插件内置控制中心** | 直接在 Antigravity 右侧栏 **Overview → Plugins → Gemini Starlight**（或插件详情页 **UI Plugins**）打开控制面板；内置 **English / 简体中文** 一键切换、动作锁定、缩放滑条（`70%–140%`）、上下左右位置微调、光晕配色与显示开关，**不占用 Windows 系统托盘**。 |
+| 🪶 **HD 高清 & 纯静态 Lite 双模式** | 在控制中心随时切换 **高清悬浮桌宠** 与 **纯静态 Lite 模式**：切到 Lite 会自动关停悬浮进程（0 额外内存），并自动把 `Gemini Starlight` 主题热切为原生 512 KiB 动态 SVG 巡逻猫猫，无需手动去设置里切换预设。 |
+| 🪟 **鼠标穿透 & Z-order 遮挡自动隐藏** | 100% 鼠标穿透、永不抢焦点（`WS_EX_NOACTIVATE`）、始终保持 100% 实心清晰显示；通过 Win32 Z-order 实时遮挡检测，其他窗口盖住 Antigravity 时**毫秒级自动隐藏**，切回或左右分屏未遮挡时自动现身。 |
+
+### 平台支持一览
+
+| 平台 | 支持能力 |
+| :--- | :--- |
+| **Windows 10 / 11** | 完整 **60fps 高清桌宠悬浮层** + AI Hooks 联动 + 内置控制中心 + 深浅双主题（HD 与 Lite 模式） |
+| **macOS / Linux** | 成对深浅 WCAG AA 主题 + **纯静态 Lite** 动态 SVG 巡逻猫猫 + 动态星空首页 + 内置控制中心 |
+
+---
+
+## 🐾 21.6 秒的六幕小剧场
 
 <p align="center">
   <img src="previews/chibi-pet-showcase.gif" alt="Gemini 猫娘和星灵在输入框上巡逻，坐下敲代码、正面跳起托星、非镜像转身回程、伸懒腰揉眼睛并眨眼比耶" width="680" />
 </p>
 
-> **实机画质与体积说明：** 受 Google Antigravity 客户端主题壁纸的硬性体积限制（动态 `.svg` 不超过 **512 KiB**、动态 `.webp` 不超过 **4 MiB**），插件实际加载的 `assets/` 资源经过了针对性压缩与帧率平衡。因此客户端实机运行时的清晰度与细微帧密度可能会略逊于上方完整母版录制的预览图，属于平台规格限制下的最优折中。
+> **高清版与纯静态 Lite 画质说明：** 在 **高清悬浮桌宠**模式（Windows）下，下方六幕动画均以完整 `222×222 px`（`q=92`、零丢帧）叠加 60fps 纯矢量星灵实时渲染；在 **纯静态 Lite** 模式（跨平台静态壁纸）下，`assets/chat-column-*.svg` 需适配客户端 **≤ 512 KiB** 上限（`assets/home-*.webp` 需 **≤ 4 MiB**），因此纯静态 SVG 清晰度会略逊于 HD 桌宠模式。
 
 <table>
   <tr>
@@ -104,19 +126,23 @@
 
 **找流星挑战！** 在首页看我敲键盘时抬头一次（约 5.2 秒），等我伸懒腰时再抬头一次（约 17.3 秒）。两颗流星都找到的话，第二个愿望分给星灵好不好呀？🌠
 
-> **关于动图格式说明：** Antigravity 主题引擎原生支持动态 `.webp`（`≤ 4 MiB`）与动态 `.svg`（`≤ 512 KiB`，支持 CSS `@keyframes` 与系统减少动态效果设置），不支持直接加载 `.gif` 壁纸。插件运行时加载 `assets/` 下的客户端优化版 `.svg` 与 `.webp`，`previews/` 仅用于文档展示与分享。
+> **关于动图格式说明：** Antigravity 主题引擎原生支持动态 `.webp`（`≤ 4 MiB`）与动态 `.svg`（`≤ 512 KiB`，支持 CSS `@keyframes` 与系统减少动态效果设置），不支持直接加载 `.gif` 壁纸。`assets/` 下存放原生壁纸与高清精灵图包 `pet-hd/`，`previews/` 仅用于文档展示与分享。
 
 ---
 
-## 主题特性
+## 特性与安全合规
 
-- **成对深色 + 浅色模式（`Gemini Starlight`）** — 同一预设名下无缝切换深空靛蓝（`#0b0e1d`）与柔雾薰衣草（`#f6f5fa`），画布底色与水彩星云边缘自然融接。
-- **输入框顶边巡逻小队（`wallpapers.chatColumn`）** — 采用 `preserveAspectRatio="xMidYMax meet"` 的响应式动态 `.svg`（`≤ 512 KiB`），任意窗口宽度下鞋底均稳稳贴合输入框上沿；涵盖完整 21.6 秒六幕循环、独立行走表情层、非镜像左向返程、正面互动动作与全新星灵互动。
-- **动态星空首页（`wallpapers.home`）** — 524 帧（`1344×756`，`≤ 4 MiB`）动态 `.webp`，与输入框共享 21.6 秒六幕时间线，巡逻小队沿上方星光丝带穿行，伴随闪烁四角星与两次流星，中央保留清爽留白用于开启新对话。
+- **两套成对深浅预设，兼顾画质与轻量** —
+  - **`Gemini Starlight`**（主预设）：深空靛蓝（`#0b0e1d`）与柔雾薰衣草（`#f6f5fa`）；HD 模式下聊天栏使用极轻星尘丝带（`< 2 KiB` SVG）避免重影，在控制中心切换为 Lite 时自动热切为动态 SVG 猫猫。
+  - **`Gemini Starlight (Lite)`**（纯静态预设）：始终使用零后台进程的 512 KiB 动态 SVG 巡逻壁纸，适合 macOS / Linux 或极简模式。
+- **动态星空首页（`wallpapers.home`）** — 524 帧（`1344×756`，`≤ 4 MiB`）动态 `.webp`，与输入框共享 21.6 秒六幕时间线，巡逻小队沿上方星光丝带穿行，伴随闪烁四角星与两次流星。
 - **清爽对话背景（`wallpapers.chat`）** — 水彩星云与金色星图沿左右两侧柔和渐隐，正文阅读与代码区域干净通透、不干扰视线。
 - **高可读性与无障碍支持** —
   - 正文、主按钮、行内代码、链接、状态徽章与代码语法高亮均在深浅双模式下针对 **WCAG AA** 对比度进行调校。
-  - 输入框动态 `.svg` 原生响应 `@media (prefers-reduced-motion: reduce)`：当系统开启「减少动态效果」且客户端传递该设置时，猫娘会抱着笔记本安静坐好，星灵守在身旁。*（首页动态 `.webp` 仍会继续播放。）*
+  - 纯静态 Lite 输入框动态 `.svg` 原生响应 `@media (prefers-reduced-motion: reduce)`：开启「减少动态效果」时猫娘会抱着笔记本安静坐好。
+- **零注入与隐私安全** —
+  - 严格使用 Antigravity 官方插件能力（`plugin.json`、`themes/*.json`、`hooks.json`、`sidecars/`）。
+  - **零 CDP 注入**、**零 `app.asar` 改包**、**零对话内容读取**、**零联网遥测**；窗口定位与遮挡检测仅调用只读 Win32 / UI Automation 边界矩形接口。
 
 ---
 
@@ -126,73 +152,95 @@
 
 ### 📦 方式一：下载 Release 安装包
 
-1. 直接下载 **[antigravity-gemini-theme-v1.1.0.zip](https://github.com/Wings-030/Antigravity-Gemini-Theme/releases/download/v1.1.0/antigravity-gemini-theme-v1.1.0.zip)**（或前往 [GitHub Releases](https://github.com/Wings-030/Antigravity-Gemini-Theme/releases) 查看历史版本与 `.sha256` 校验文件）。
+1. 前往 **[GitHub Releases](https://github.com/Wings-030/Antigravity-Gemini-Theme/releases)** 下载最新版本安装包与 `.sha256` 校验文件。
 2. 解压后，将整个 `antigravity-gemini-theme/` 文件夹放入 `~/.gemini/config/plugins/`。
    - **Windows 快捷方式：** 在资源管理器地址栏粘贴 `%USERPROFILE%\.gemini\config\plugins\` 即可直达。
-3. 确认 `plugin.json` 直接位于 `antigravity-gemini-theme/` 目录内，然后按下方步骤[启用主题](#启用主题)。
+3. 确认 `plugin.json` 直接位于 `antigravity-gemini-theme/` 目录内，然后按下方步骤[启用主题与控制中心](#启用主题与控制中心)。
 
 <br clear="right" />
 
-### 🛠️ 方式二：从源码安装或升级
+### 🛠️ 方式二：从源码编译与安装
 
-克隆本仓库后，在仓库根目录执行对应平台命令，将插件文件复制到 Antigravity 全局插件目录（`~/.gemini/config/plugins/`）。从旧版升级同样执行该命令覆盖即可。
+需要 **Node.js 20+**；在 Windows 上编译 60fps 高清悬浮桌宠还需安装 **Rust 工具链**（`cargo`）。
 
-#### Windows（PowerShell）
+#### Windows（高清桌宠 + 主题）
 
 ```powershell
-$target = "$env:USERPROFILE\.gemini\config\plugins\antigravity-gemini-theme"
-New-Item -ItemType Directory -Force -Path $target | Out-Null
-Copy-Item -Recurse -Force plugin.json, README.md, README.zh-CN.md, LICENSE, themes, assets -Destination $target
+# 1. 编译无托盘 Tauri v2 透明悬浮宿主（约 6.5 MiB）
+cd sidecars\starlight-pet\host
+cargo build --release
+cd ..\..\..
+
+# 2. 一键同步主题、高清精灵图、Hooks、控制中心与可执行文件到 Antigravity
+node scripts/install_local.mjs
 ```
 
-#### macOS / Linux
+#### macOS / Linux（主题 + 纯静态 Lite 巡逻 + 控制中心）
 
 ```bash
-mkdir -p ~/.gemini/config/plugins/antigravity-gemini-theme
-cp -R plugin.json README.md README.zh-CN.md LICENSE themes assets ~/.gemini/config/plugins/antigravity-gemini-theme/
+node scripts/install_local.mjs
 ```
 
 > 请直接复制文件，不要使用指向插件目录外部的符号链接——Antigravity 会忽略解析到插件根目录之外的壁纸资源。
 
-### 启用主题
+### 启用主题与控制中心
 
-1. 打开 Antigravity，进入 **Plugins / Customizations → Gemini Starlight → Themes** 点击 **Apply**，或在 **Settings → Appearance → Preset** 中选择 **Gemini Starlight**。
-2. 切换深色或浅色外观，打开 **New chat（首页）** 寻找两颗流星，再进入任意对话看看输入框上方。
-3. 看到两只小爪子在哒哒敲键盘了吗？好耶，今天也一起开工喵！😼
+1. 打开 Antigravity，进入 **Plugins / Customizations → Gemini Starlight**（首次安装或更新后请重启/刷新一次 Antigravity 以注册 Sidecar 与 Hooks）。
+2. 在 **Themes** 中点击 **Apply** 启用 **Gemini Starlight**（macOS/Linux 可选 **Gemini Starlight (Lite)**），也可随时在 **Settings → Appearance → Preset** 切换。
+3. 打开右侧栏 **Overview → Plugins → Gemini Starlight**（或插件详情页的 **UI Plugins** 标签），即可实时切换 **HD 高清桌宠 ↔ 纯静态 Lite**、**EN / 中文**、AI Hooks 联动、手动动作、缩放比例与 X/Y 位置微调。
+4. 看到清晰锐利的两只小爪子在哒哒敲键盘了吗？好耶，今天也一起开工喵！😼
 
 ---
 
 ## 目录结构
 
-安装到 `~/.gemini/config/plugins/antigravity-gemini-theme/` 及打包 Release ZIP 时仅需**插件必需文件**（`plugin.json`、双语文档、`LICENSE`、`themes/`、`assets/`）。仓库中另附 `previews/`、`studies/` 与 `scripts/`，用于展示图、原画素材与自动化构建。
+执行 `node scripts/install_local.mjs` 与 `scripts/package_release.py` 时仅会同步/打包**插件运行必需文件**（`plugin.json`、`hooks.json`、双语文档、`LICENSE`、`themes/`、`assets/`、`companion/` 与 `sidecars/starlight-pet/` 运行文件）。`previews/`、`studies/` 与 Rust 编译缓存仅保留在源码仓库中。
 
 ```text
 antigravity-gemini-theme/
-├── plugin.json                        # 插件清单（v1.1.0）
+├── plugin.json                        # 插件清单
+├── hooks.json                         # 官方生命周期 Hooks（AI 状态实时联动）
 ├── README.md                          # 英文文档（默认）
 ├── README.zh-CN.md                    # 简体中文文档
 ├── LICENSE                            # CC BY-NC-SA 4.0 协议与角色署名声明
 ├── themes/
-│   ├── gemini-starlight-dark.json     # 深色模式配色、语法高亮与壁纸配置
-│   └── gemini-starlight-light.json    # 浅色模式配色、语法高亮与壁纸配置
+│   ├── gemini-starlight-dark.json     # 主预设·深色（随控制中心自动切换 HD/Lite 壁纸）
+│   ├── gemini-starlight-light.json    # 主预设·浅色（随控制中心自动切换 HD/Lite 壁纸）
+│   ├── gemini-starlight-lite-dark.json   # 纯静态 Lite 深色预设（零悬浮进程）
+│   └── gemini-starlight-lite-light.json  # 纯静态 Lite 浅色预设（零悬浮进程）
+├── companion/
+│   ├── hook-reporter.mjs              # 极速原子状态写入器（$PLUGIN_DATA/state.json）
+│   └── overlay-ui/
+│       ├── index.html                 # 透明桌宠渲染舞台（支持 ?preview=1 浏览器调试）
+│       ├── engine.js                  # 60fps HiDPI Canvas 引擎与 AI 状态机
+│       └── spirit-rig.js              # 无限分辨率 60fps 纯矢量星星精灵骨骼
+├── sidecars/
+│   └── starlight-pet/
+│       ├── sidecar.json               # 官方 Sidecar 清单（has_web_ui: true，右侧栏面板）
+│       ├── launcher.mjs               # SidecarApp 控制中心服务 + 悬浮层进程管家
+│       ├── panel.html                 # 中英双语（EN/中文）插件内置控制中心界面
+│       └── host/                      # Tauri v2 / Rust 无托盘穿透悬浮宿主源码
+│           ├── Cargo.toml
+│           ├── tauri.conf.json
+│           └── src/
+│               ├── main.rs            # 自定义 petassets 协议 + 配置/状态热监听
+│               └── tracker.rs         # 只读 Win32/UIA 窗口锚定 + Z-order 遮挡检测
 ├── assets/
 │   ├── logo.svg                       # 插件图标
 │   ├── home-dark.webp                 # 524 帧动态首页壁纸（深色，<= 4 MiB）
 │   ├── home-light.webp                # 524 帧动态首页壁纸（浅色，<= 4 MiB）
 │   ├── chat-dark.webp                 # 边缘渐隐水彩对话背景（深色）
 │   ├── chat-light.webp                # 边缘渐隐水彩对话背景（浅色）
-│   ├── chat-column-dark.svg           # 六幕输入框巡逻动画（深色，<= 512 KiB）
-│   └── chat-column-light.svg          # 六幕输入框巡逻动画（浅色，<= 512 KiB）
+│   ├── chat-column-hd-dark.svg        # HD 模式极轻星尘丝带（深色）
+│   ├── chat-column-hd-light.svg       # HD 模式极轻星尘丝带（浅色）
+│   ├── chat-column-dark.svg           # 纯静态 Lite 六幕巡逻 SVG（深色，<= 512 KiB）
+│   ├── chat-column-light.svg          # 纯静态 Lite 六幕巡逻 SVG（浅色，<= 512 KiB）
+│   └── pet-hd/                        # 全帧 222×222 高清 WebP 精灵图包 + manifest.json
 ├── previews/                          # 仅仓库保留：展示 GIF 与 README 装饰图
-│   ├── chibi-pet-showcase.gif
-│   ├── gemini-starlight-dark.gif
-│   ├── gemini-starlight-light.gif
-│   └── readme/                        # 双色 Hero 横幅、透明巡逻分割线与六幕贴纸
 ├── studies/                           # 仅仓库保留：原画、动作素材与构建脚本
-│   ├── walk-16/                       # 步态、表情特写与发版合成脚本
-│   ├── actions/                       # 打字、托星、转身、伸懒腰、比耶与星灵素材
-│   └── home/                          # 首页动态壁纸场景合成与校验脚本
 └── scripts/
+    ├── export_hd_pet.mjs              # 从 studies/ 母带导出 222×222 全帧高清精灵图包
+    ├── install_local.mjs              # 一键同步安装插件到 ~/.gemini/config/plugins/
     ├── optimize_assets.mjs            # 壁纸压缩优化脚本（适配 <=512 KiB SVG 与 <=4 MiB WebP 限制）
     └── package_release.py             # Release ZIP 与 SHA-256 打包脚本
 ```
