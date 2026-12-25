@@ -453,9 +453,9 @@
 
       const hint = document.getElementById('edition-hint')
       if (isHd) {
-        hint.innerHTML = '💡 搭配外观预设 <code>Gemini Starlight</code> 使用效果最佳（背景无重影，猫猫由 60fps 高清透明层渲染）。'
+        hint.innerHTML = '💡 已自动启用纯净星尘背景 + 60fps 高清透明桌宠层（零重影、零托盘）。'
       } else {
-        hint.innerHTML = '💡 悬浮层已自动关闭！请前往 <b>Settings → Appearance → Preset</b> 选择 <code>Gemini Starlight (Lite)</code> 即可启用旧版纯静态 512 KiB 动态 SVG 巡逻猫猫。'
+        hint.innerHTML = '💡 悬浮层已关闭（0 额外进程），并已自动把 <code>Gemini Starlight</code> 主题热切回旧版 512 KiB 原生动态 SVG 巡逻猫猫！（无需手动改外观预设）'
       }
 
       document.getElementById('hd-behavior-card').classList.toggle('disabled', !isHd)

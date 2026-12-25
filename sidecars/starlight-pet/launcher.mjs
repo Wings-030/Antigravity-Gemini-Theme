@@ -145,7 +145,36 @@ function stopOverlay() {
   try { c.kill() } catch {}
 }
 
+function syncThemeWallpapers(edition) {
+  const isLite = edition === 'lite'
+  for (const mode of ['dark', 'light']) {
+    const themePath = path.join(PLUGIN_ROOT, 'themes', `gemini-starlight-${mode}.json`)
+    if (!existsSync(themePath)) continue
+    try {
+      const theme = JSON.parse(readFileSync(themePath, 'utf8'))
+      const wantSrc = isLite
+        ? `assets/chat-column-${mode}.svg`
+        : `assets/chat-column-hd-${mode}.svg`
+      if (theme?.wallpapers?.chatColumn?.src !== wantSrc) {
+        theme.wallpapers = theme.wallpapers || {}
+        theme.wallpapers.chatColumn = {
+          ...(theme.wallpapers.chatColumn || {}),
+          src: wantSrc,
+          rendering: 'auto',
+          opacity: 1,
+        }
+        const tmp = `${themePath}.${process.pid}.tmp`
+        writeFileSync(tmp, JSON.stringify(theme, null, 2) + '\n', 'utf8')
+        renameSync(tmp, themePath)
+      }
+    } catch (err) {
+      console.error(`[starlight-pet] failed to sync theme ${themePath}:`, err?.message || err)
+    }
+  }
+}
+
 function syncOverlayProcess() {
+  syncThemeWallpapers(currentConfig.edition)
   if (currentConfig.edition === 'hd') {
     startOverlay()
   } else {
