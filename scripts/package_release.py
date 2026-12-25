@@ -21,7 +21,18 @@ def package(tag, *, candidate=False):
     if not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?", tag):
         raise ValueError("Expected a tag like v1.0.3 or v1.0.4-rc.1")
 
-    paths = ("plugin.json", "README.md", "README.zh-CN.md", "LICENSE", "themes", "assets")
+    paths = (
+        "plugin.json",
+        "hooks.json",
+        "README.md",
+        "README.zh-CN.md",
+        "LICENSE",
+        "themes",
+        "assets",
+        "companion",
+        "sidecars/starlight-pet/sidecar.json",
+        "sidecars/starlight-pet/launcher.mjs",
+    )
     if candidate:
         # A local review build can show its previews before the release tag exists.
         files = git("ls-files", "--", *paths, "previews/*.gif")
@@ -29,6 +40,14 @@ def package(tag, *, candidate=False):
     else:
         files = git("ls-tree", "-r", "--name-only", "HEAD", "--", *paths)
         data = {path: git("show", "HEAD:" + path) for path in files.decode().splitlines()}
+
+    # Bundle prebuilt Tauri companion binary if present in sidecars/starlight-pet/bin/
+    bin_dir = ROOT / "sidecars" / "starlight-pet" / "bin"
+    if bin_dir.is_dir():
+        for bin_file in bin_dir.iterdir():
+            if bin_file.is_file() and bin_file.name.startswith("starlight-pet"):
+                rel = bin_file.relative_to(ROOT).as_posix()
+                data[rel] = bin_file.read_bytes()
     manifest = json.loads(data["plugin.json"])
     if manifest["name"] != NAME:
         raise ValueError("Unexpected plugin name")
