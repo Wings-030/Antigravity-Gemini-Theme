@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gemini Starlight HD Companion</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: transparent;
+      pointer-events: none;
+    }
+    body.preview-mode {
+      background: radial-gradient(circle at 50% 25%, #1c2246 0%, #0b0e1d 70%);
+      pointer-events: auto;
+      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+      color: #eef0ff;
+    }
+    body.preview-mode.light {
+      background: radial-gradient(circle at 50% 25%, #ffffff 0%, #edeaf7 75%);
+      color: #1e2138;
+    }
+    #stage-wrap {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      transition: opacity 180ms ease-out;
+      will-change: opacity;
+    }
+    #stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    #spirit-layer, #cat-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+    #preview-hud {
+      display: none;
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(15, 19, 42, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+      align-items: center;
+      flex-wrap: wrap;
+      z-index: 10;
+      pointer-events: auto;
+    }
+    body.preview-mode #preview-hud { display: flex; }
+    body.preview-mode.light #preview-hud {
+      background: rgba(255, 255, 255, 0.85);
+      border-color: rgba(124, 58, 237, 0.25);
+    }
+    #preview-hud button {
+      background: rgba(155, 140, 255, 0.16);
+      color: inherit;
+      border: 1px solid rgba(155, 140, 255, 0.35);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 120ms ease, transform 80ms ease;
+    }
+    #preview-hud button:hover { background: rgba(155, 140, 255, 0.32); }
+    #preview-hud button.active {
+      background: #9b8cff;
+      color: #0b0e1d;
+      border-color: transparent;
+    }
+    #preview-status {
+      font-size: 11px;
+      opacity: 0.78;
+      padding-left: 6px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    #composer-mock {
+      display: none;
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(720px, 90vw);
+      height: 92px;
+      border-radius: 18px;
+      background: rgba(20, 25, 51, 0.92);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+      padding: 16px 20px;
+      color: rgba(238, 240, 255, 0.48);
+      font-size: 14px;
+    }
+    body.preview-mode #composer-mock { display: block; }
+    body.preview-mode.light #composer-mock {
+      background: rgba(255, 255, 255, 0.94);
+      color: rgba(30, 33, 56, 0.5);
+    }
+    body.preview-mode #stage-wrap {
+      bottom: 116px;
+      height: 220px;
+      top: auto;
+    }
+  </style>
+</head>
+<body>
+  <div id="preview-hud">
+    <button data-state="patrol" class="active">Patrol (6-Scene)</button>
+    <button data-state="working">Working (Typing)</button>
+    <button data-state="celebrate">Celebrate</button>
+    <button data-state="greet">Greet (Peace)</button>
+    <button data-state="rest">Rest (Stretch)</button>
+    <button id="btn-theme">Dark / Light</button>
+    <span id="preview-status">Loading HD sprites…</span>
+  </div>
+
+  <div id="stage-wrap">
+    <div id="stage">
+      <svg id="spirit-layer" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet"></svg>
+      <canvas id="cat-canvas"></canvas>
+    </div>
+  </div>
+
+  <div id="composer-mock">Ask anything… (Preview mock composer rim)</div>
+
+  <script type="module" src="./engine.js"></script>
+</body>
+</html>
