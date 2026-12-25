@@ -12,7 +12,35 @@ concurrency:
   group: release-${{ github.ref }}
 
 jobs:
+  build-windows:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Rust stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: sidecars/starlight-pet/host -> target
+
+      - name: Build trayless Tauri v2 HD Companion (Windows x64)
+        working-directory: sidecars/starlight-pet/host
+        run: cargo build --release --locked
+
+      - name: Upload Windows companion binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: starlight-pet-win64
+          path: sidecars/starlight-pet/host/target/release/starlight-pet.exe
+          if-no-files-found: error
+
   release:
+    needs: build-windows
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -22,12 +50,20 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Download Windows companion binary
+        uses: actions/download-artifact@v4
+        with:
+          name: starlight-pet-win64
+          path: sidecars/starlight-pet/bin
+
       - name: Build and verify the installable plugin
         run: |
+          ls -lh sidecars/starlight-pet/bin/starlight-pet.exe
           python3 scripts/package_release.py "$TAG"
           cd dist
           sha256sum --check *.zip.sha256
           unzip -t *.zip
+          unzip -l *.zip | grep "sidecars/starlight-pet/bin/starlight-pet.exe"
 
       - name: Publish ZIP and checksum
         env:
