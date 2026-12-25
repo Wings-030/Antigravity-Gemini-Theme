@@ -1,0 +1,11 @@
+{
+  "command": "node",
+  "args": ["launcher.mjs"],
+  "restart_policy": "on_failure",
+  "display_name": "Gemini Starlight · HD Companion Overlay",
+  "description": "Zero-injection transparent 60fps HD chibi Gemini Catgirl & procedural vector Star Spirit overlay anchored above the Antigravity composer via read-only window tracking and official Lifecycle Hooks.",
+  "has_web_ui": false,
+  "agent_permissions": {
+    "allows_user_interactions": false
+  }
+}
