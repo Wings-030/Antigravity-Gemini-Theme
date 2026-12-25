@@ -27,8 +27,17 @@ const LOGO_SVG = path.join(PLUGIN_ROOT, 'assets', 'logo.svg')
 
 mkdirSync(PLUGIN_DATA, {recursive: true})
 
+const exeName = process.platform === 'win32' ? 'starlight-pet.exe' : 'starlight-pet'
+const binaryPath = [
+  path.join(__dirname, 'bin', exeName),
+  path.join(__dirname, 'host', 'target', 'release', exeName),
+  path.join(__dirname, 'host', 'target', 'debug', exeName),
+].find(p => existsSync(p)) || null
+
+const hasHdAssets = existsSync(path.join(ASSETS_DIR, 'manifest.json'))
+
 const DEFAULT_CONFIG = Object.freeze({
-  edition: 'hd',
+  edition: (binaryPath && hasHdAssets) ? 'hd' : 'lite',
   lang: 'auto',
   visible: true,
   autoFollowHooks: true,
@@ -88,15 +97,6 @@ function readHookState() {
   } catch {}
   return {state: 'patrol', event: null, updatedAt: null}
 }
-
-const exeName = process.platform === 'win32' ? 'starlight-pet.exe' : 'starlight-pet'
-const binaryPath = [
-  path.join(__dirname, 'bin', exeName),
-  path.join(__dirname, 'host', 'target', 'release', exeName),
-  path.join(__dirname, 'host', 'target', 'debug', exeName),
-].find(p => existsSync(p)) || null
-
-const hasHdAssets = existsSync(path.join(ASSETS_DIR, 'manifest.json'))
 
 let currentConfig = loadConfig()
 if (!existsSync(CONFIG_FILE)) {
