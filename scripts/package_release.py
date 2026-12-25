@@ -32,6 +32,7 @@ def package(tag, *, candidate=False):
         "companion",
         "sidecars/starlight-pet/sidecar.json",
         "sidecars/starlight-pet/launcher.mjs",
+        "sidecars/starlight-pet/panel.html",
     )
     if candidate:
         # A local review build can show its previews before the release tag exists.

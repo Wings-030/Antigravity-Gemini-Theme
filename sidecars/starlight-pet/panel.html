@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gemini Starlight</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #0f1224;
+      --surface: #171c36;
+      --surface-hover: #1f2648;
+      --border: rgba(167, 139, 250, 0.22);
+      --border-strong: rgba(167, 139, 250, 0.55);
+      --text: #eef0ff;
+      --muted: #9ca3c9;
+      --accent: #9b8cff;
+      --accent-soft: rgba(155, 140, 255, 0.16);
+      --accent-fg: #0b0e1d;
+      --ok: #5eead4;
+      --ok-soft: rgba(94, 234, 212, 0.14);
+      --warn: #fcd34d;
+      --warn-soft: rgba(252, 211, 77, 0.14);
+      --radius: 12px;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f6f5fa;
+        --surface: #ffffff;
+        --surface-hover: #f0edfa;
+        --border: rgba(91, 75, 196, 0.16);
+        --border-strong: rgba(91, 75, 196, 0.55);
+        --text: #1e1b3a;
+        --muted: #666387;
+        --accent: #5b4bc4;
+        --accent-soft: rgba(91, 75, 196, 0.10);
+        --accent-fg: #ffffff;
+        --ok: #0f766e;
+        --ok-soft: rgba(15, 118, 110, 0.10);
+        --warn: #b45309;
+        --warn-soft: rgba(180, 83, 9, 0.10);
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .wrap {
+      max-width: 520px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+    .header-meta { flex: 1; min-width: 0; }
+    .title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--ok-soft);
+      color: var(--ok);
+      white-space: nowrap;
+    }
+    .badge.lite {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card.disabled {
+      opacity: 0.48;
+      pointer-events: none;
+    }
+    .section-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .edition-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .edition-btn {
+      text-align: left;
+      background: transparent;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      cursor: pointer;
+      transition: border-color 140ms ease, background 140ms ease, transform 80ms ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .edition-btn:hover { background: var(--surface-hover); }
+    .edition-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .edition-name { font-weight: 700; font-size: 13px; }
+    .edition-desc { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+    .hint-box {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 11px;
+      line-height: 1.5;
+    }
+    .hint-box code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 11.5px;
+      color: var(--text);
+      background: rgba(128, 128, 160, 0.16);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .row-label { font-weight: 600; font-size: 13px; }
+    .row-sub { font-size: 11.5px; color: var(--muted); }
+    .switch {
+      position: relative;
+      width: 40px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: rgba(140, 140, 170, 0.35);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 150ms ease;
+    }
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      left: 3px;
+      top: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform 150ms ease;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    }
+    .switch input:checked + .slider { background: var(--accent); }
+    .switch input:checked + .slider::before { transform: translateX(18px); }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .chip {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 120ms ease;
+    }
+    .chip:hover { background: var(--surface-hover); }
+    .chip.active {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: transparent;
+    }
+    .range-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .dpad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      max-width: 240px;
+      margin: 0 auto;
+    }
+    .dpad .chip { text-align: center; padding: 7px 6px; }
+    .dpad .empty { visibility: hidden; }
+    .footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 2px;
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .btn-ghost:hover { color: var(--text); background: var(--surface-hover); }
+    .toast {
+      font-size: 11.5px;
+      color: var(--ok);
+      min-height: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <img class="logo" src="./logo.svg" alt="Gemini Starlight" />
+      <div class="header-meta">
+        <div class="title">Gemini Starlight · 控制中心</div>
+        <div class="subtitle" id="hook-line">正在同步状态…</div>
+      </div>
+      <span class="badge" id="status-badge"><span class="dot"></span><span id="status-text">加载中</span></span>
+    </div>
+
+    <!-- Edition Switcher: v2.0 HD Overlay vs v1.1 Pure-Static Lite -->
+    <div class="card">
+      <div class="section-title">
+        <span>运行模式 · Edition</span>
+        <span class="mono" id="platform-tag"></span>
+      </div>
+      <div class="edition-grid">
+        <button class="edition-btn" id="ed-hd" data-edition="hd">
+          <span class="edition-name">✨ v2.0 高清悬浮桌宠</span>
+          <span class="edition-desc">222×222 零丢帧原画 + 60fps 纯矢量星星精灵 + AI Hooks 实时联动</span>
+        </button>
+        <button class="edition-btn" id="ed-lite" data-edition="lite">
+          <span class="edition-name">🪶 v1.1 纯静态经典版</span>
+          <span class="edition-desc">关闭桌面悬浮层（0 额外进程），使用旧版 512 KiB 原生 SVG 巡逻壁纸</span>
+        </button>
+      </div>
+      <div class="hint-box" id="edition-hint"></div>
+    </div>
+
+    <!-- Behavior & AI Hooks -->
+    <div class="card" id="hd-behavior-card">
+      <div class="section-title"><span>互动与动作 · Behavior</span></div>
+      <div class="row">
+        <div>
+          <div class="row-label">显示桌面猫猫</div>
+          <div class="row-sub">临时藏起或重新唤出透明悬浮层</div>
+        </div>
+        <label class="switch"><input type="checkbox" id="chk-visible" /><span class="slider"></span></label>
+      </div>
+      <div class="row">
+        <div>
+          <div class="row-label">自动跟随 AI 对话状态（Hooks）</div>
+          <div class="row-sub">思考/调工具时敲代码，完成时举星庆祝，空闲自动巡逻</div>
+        </div>
+        <label class="switch"><input type="checkbox" id="chk-hooks" /><span class="slider"></span></label>
+      </div>
+      <div>
+        <div class="row-sub" style="margin-bottom:6px">手动锁定动作（点击自动切换为手动模式）</div>
+        <div class="chips" id="mode-chips">
+          <button class="chip" data-mode="patrol">🐾 六幕巡逻</button>
+          <button class="chip" data-mode="working">💻 敲代码</button>
+          <button class="chip" data-mode="celebrate">🌟 举星庆祝</button>
+          <button class="chip" data-mode="greet">✌️ 比耶打招呼</button>
+          <button class="chip" data-mode="rest">💤 伸懒腰打盹</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Layout & Appearance -->
+    <div class="card" id="hd-layout-card">
+      <div class="section-title">
+        <span>尺寸与位置 · Layout</span>
+        <span class="mono" id="offset-label">X: 0 · Y: 0</span>
+      </div>
+
+      <div>
+        <div class="row" style="margin-bottom:6px">
+          <span class="row-label">桌宠缩放</span>
+          <span class="mono" id="scale-label">100%</span>
+        </div>
+        <div class="range-wrap">
+          <input type="range" id="rng-scale" min="70" max="140" step="5" value="100" />
+        </div>
+        <div class="chips" style="margin-top:8px">
+          <button class="chip" data-scale="0.8">80%</button>
+          <button class="chip" data-scale="1">100%</button>
+          <button class="chip" data-scale="1.25">125%</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="row-sub" style="margin-bottom:8px">位置微调（实时贴合输入框上沿）</div>
+        <div class="dpad">
+          <span class="empty"></span>
+          <button class="chip" id="btn-up">↑ 上移</button>
+          <span class="empty"></span>
+          <button class="chip" id="btn-left">← 左移</button>
+          <button class="chip" id="btn-center">归零</button>
+          <button class="chip" id="btn-right">→ 右移</button>
+          <span class="empty"></span>
+          <button class="chip" id="btn-down">↓ 下移</button>
+          <span class="empty"></span>
+        </div>
+      </div>
+
+      <div>
+        <div class="row-sub" style="margin-bottom:6px">脚底星光光晕配色</div>
+        <div class="chips">
+          <button class="chip" data-theme="dark">🌙 深空靛蓝 (Dark)</button>
+          <button class="chip" data-theme="light">☀️ 雾紫浅色 (Light)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bar">
+      <span class="toast" id="toast"></span>
+      <button class="btn-ghost" id="btn-reset">恢复默认设置</button>
+    </div>
+  </div>
+
+  <script>
+    const MODE_TEXT = {
+      patrol: '六幕巡逻中',
+      working: '正在敲代码 💻',
+      celebrate: '任务完成庆祝 🌟',
+      greet: '比耶打招呼 ✌️',
+      rest: '伸懒腰打盹 💤',
+    }
+
+    let state = null
+    let toastTimer = null
+
+    function showToast(msg) {
+      const el = document.getElementById('toast')
+      el.textContent = msg
+      clearTimeout(toastTimer)
+      toastTimer = setTimeout(() => { el.textContent = '' }, 1800)
+    }
+
+    async function api(url, body) {
+      const opts = body !== undefined
+        ? {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)}
+        : {method: 'GET'}
+      const res = await fetch(url, opts)
+      return res.json()
+    }
+
+    async function updateConfig(patch, toastMsg = '已实时生效') {
+      state = await api('./api/config', patch)
+      render()
+      if (toastMsg) showToast(toastMsg)
+    }
+
+    function render() {
+      if (!state?.config) return
+      const c = state.config
+      const isHd = c.edition === 'hd'
+
+      document.getElementById('platform-tag').textContent = state.platform || ''
+
+      const badge = document.getElementById('status-badge')
+      const statusText = document.getElementById('status-text')
+      badge.classList.toggle('lite', !isHd)
+      if (!isHd) {
+        statusText.textContent = '纯静态 Lite 模式'
+      } else if (!state.binaryAvailable) {
+        statusText.textContent = '未检测到桌面宿主'
+      } else if (!c.visible) {
+        statusText.textContent = '桌宠已隐藏'
+      } else {
+        statusText.textContent = state.overlayRunning ? 'HD 60fps 运行中' : 'HD 启动中…'
+      }
+
+      const hookState = state.hookState?.state || 'patrol'
+      document.getElementById('hook-line').textContent = isHd
+        ? (c.autoFollowHooks
+            ? `AI 联动已开启 · 当前状态：${MODE_TEXT[hookState] || hookState}`
+            : `手动锁定动作 · 当前动作：${MODE_TEXT[c.mode] || c.mode}`)
+        : '悬浮桌宠已关闭（0 额外进程），纯主题壁纸生效中'
+
+      document.getElementById('ed-hd').classList.toggle('active', isHd)
+      document.getElementById('ed-lite').classList.toggle('active', !isHd)
+
+      const hint = document.getElementById('edition-hint')
+      if (isHd) {
+        hint.innerHTML = '💡 搭配外观预设 <code>Gemini Starlight</code> 使用效果最佳（背景无重影，猫猫由 60fps 高清透明层渲染）。'
+      } else {
+        hint.innerHTML = '💡 悬浮层已自动关闭！请前往 <b>Settings → Appearance → Preset</b> 选择 <code>Gemini Starlight (Lite)</code> 即可启用旧版纯静态 512 KiB 动态 SVG 巡逻猫猫。'
+      }
+
+      document.getElementById('hd-behavior-card').classList.toggle('disabled', !isHd)
+      document.getElementById('hd-layout-card').classList.toggle('disabled', !isHd)
+
+      document.getElementById('chk-visible').checked = Boolean(c.visible)
+      document.getElementById('chk-hooks').checked = Boolean(c.autoFollowHooks)
+
+      for (const btn of document.querySelectorAll('#mode-chips .chip')) {
+        btn.classList.toggle('active', !c.autoFollowHooks && btn.dataset.mode === c.mode)
+      }
+
+      const pct = Math.round((c.scale || 1) * 100)
+      document.getElementById('rng-scale').value = String(pct)
+      document.getElementById('scale-label').textContent = `${pct}%`
+      for (const btn of document.querySelectorAll('[data-scale]')) {
+        btn.classList.toggle('active', Math.abs(Number(btn.dataset.scale) - c.scale) < 0.01)
+      }
+
+      document.getElementById('offset-label').textContent = `X: ${c.nudgeX}px · Y: ${c.nudgeY}px`
+
+      for (const btn of document.querySelectorAll('[data-theme]')) {
+        btn.classList.toggle('active', btn.dataset.theme === c.theme)
+      }
+    }
+
+    // Wire interactions
+    document.querySelectorAll('[data-edition]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const edition = btn.dataset.edition
+        updateConfig({edition}, edition === 'hd' ? '已切换至 v2.0 高清悬浮桌宠' : '已切换至 v1.1 纯静态 Lite 模式')
+      })
+    })
+
+    document.getElementById('chk-visible').addEventListener('change', e => {
+      updateConfig({visible: e.target.checked}, e.target.checked ? '已唤出猫猫' : '已隐藏猫猫')
+    })
+    document.getElementById('chk-hooks').addEventListener('change', e => {
+      updateConfig({autoFollowHooks: e.target.checked}, e.target.checked ? '已开启 AI 状态联动' : '已切为手动模式')
+    })
+
+    document.querySelectorAll('#mode-chips .chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        updateConfig({autoFollowHooks: false, mode: btn.dataset.mode}, `已切换动作：${btn.textContent.trim()}`)
+      })
+    })
+
+    document.getElementById('rng-scale').addEventListener('input', e => {
+      document.getElementById('scale-label').textContent = `${e.target.value}%`
+    })
+    document.getElementById('rng-scale').addEventListener('change', e => {
+      updateConfig({scale: Number(e.target.value) / 100}, `缩放已设为 ${e.target.value}%`)
+    })
+    document.querySelectorAll('[data-scale]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const s = Number(btn.dataset.scale)
+        updateConfig({scale: s}, `缩放已设为 ${Math.round(s * 100)}%`)
+      })
+    })
+
+    document.getElementById('btn-up').addEventListener('click', () => updateConfig({nudgeY: (state?.config?.nudgeY || 0) - 12}))
+    document.getElementById('btn-down').addEventListener('click', () => updateConfig({nudgeY: (state?.config?.nudgeY || 0) + 12}))
+    document.getElementById('btn-left').addEventListener('click', () => updateConfig({nudgeX: (state?.config?.nudgeX || 0) - 24}))
+    document.getElementById('btn-right').addEventListener('click', () => updateConfig({nudgeX: (state?.config?.nudgeX || 0) + 24}))
+    document.getElementById('btn-center').addEventListener('click', () => updateConfig({nudgeX: 0, nudgeY: 0}, '位置已归零'))
+
+    document.querySelectorAll('[data-theme]').forEach(btn => {
+      btn.addEventListener('click', () => updateConfig({theme: btn.dataset.theme}))
+    })
+
+    document.getElementById('btn-reset').addEventListener('click', async () => {
+      state = await api('./api/reset', {})
+      render()
+      showToast('已恢复全部默认设置')
+    })
+
+    async function poll() {
+      try {
+        state = await api('./api/status')
+        render()
+      } catch {}
+    }
+
+    poll()
+    setInterval(poll, 2500)
+  </script>
+</body>
+</html>

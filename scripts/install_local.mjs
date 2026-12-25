@@ -28,6 +28,7 @@ const items = [
   'companion',
   'sidecars/starlight-pet/sidecar.json',
   'sidecars/starlight-pet/launcher.mjs',
+  'sidecars/starlight-pet/panel.html',
 ]
 
 for (const rel of items) {
