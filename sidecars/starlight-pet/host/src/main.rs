@@ -5,33 +5,47 @@ mod tracker;
 use serde::{Deserialize, Serialize};
 use std::fs;
 use std::path::{Path, PathBuf};
-use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant, SystemTime};
 use tauri::http::{Method, Response, StatusCode};
-use tauri::menu::{Menu, MenuItem, PredefinedMenuItem};
-use tauri::tray::TrayIconBuilder;
 use tauri::{Emitter, Manager, PhysicalPosition, PhysicalSize};
 
 const STAGE_HEIGHT_LOGICAL: f64 = 210.0;
 
-#[derive(Debug, Clone)]
-struct SharedControl {
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct UserConfigFile {
+    #[serde(default = "default_edition")]
+    edition: String,
+    #[serde(default = "default_true")]
     visible: bool,
+    #[serde(default = "default_true")]
     auto_follow_hooks: bool,
+    #[serde(default = "default_mode")]
     mode: String,
+    #[serde(default = "default_theme")]
     theme: String,
+    #[serde(default = "default_scale")]
     scale: f64,
+    #[serde(default)]
     nudge_x: i32,
+    #[serde(default)]
     nudge_y: i32,
 }
 
-impl Default for SharedControl {
+fn default_edition() -> String { "hd".into() }
+fn default_true() -> bool { true }
+fn default_mode() -> String { "patrol".into() }
+fn default_theme() -> String { "dark".into() }
+fn default_scale() -> f64 { 1.0 }
+
+impl Default for UserConfigFile {
     fn default() -> Self {
         Self {
+            edition: default_edition(),
             visible: true,
             auto_follow_hooks: true,
-            mode: "patrol".to_string(),
-            theme: "dark".to_string(),
+            mode: default_mode(),
+            theme: default_theme(),
             scale: 1.0,
             nudge_x: 0,
             nudge_y: 0,
@@ -39,7 +53,7 @@ impl Default for SharedControl {
     }
 }
 
-#[derive(Debug, Clone, Serialize)]
+#[derive(Debug, Clone, Serialize, PartialEq)]
 struct PetStatePayload {
     mode: String,
     theme: String,
@@ -55,6 +69,7 @@ struct HookStateFile {
 struct CliArgs {
     assets_dir: PathBuf,
     state_file: Option<PathBuf>,
+    config_file: Option<PathBuf>,
     parent_pid: Option<u32>,
     standalone_demo: bool,
 }
@@ -63,6 +78,7 @@ fn parse_args() -> CliArgs {
     let args: Vec<String> = std::env::args().collect();
     let mut assets_dir: Option<PathBuf> = std::env::var_os("STARLIGHT_ASSETS_DIR").map(PathBuf::from);
     let mut state_file: Option<PathBuf> = std::env::var_os("STARLIGHT_STATE_FILE").map(PathBuf::from);
+    let mut config_file: Option<PathBuf> = std::env::var_os("STARLIGHT_CONFIG_FILE").map(PathBuf::from);
     let mut parent_pid: Option<u32> = None;
     let mut standalone_demo = false;
 
@@ -77,6 +93,10 @@ fn parse_args() -> CliArgs {
                 state_file = Some(PathBuf::from(&args[i + 1]));
                 i += 1;
             }
+            "--config-file" if i + 1 < args.len() => {
+                config_file = Some(PathBuf::from(&args[i + 1]));
+                i += 1;
+            }
             "--parent-pid" if i + 1 < args.len() => {
                 parent_pid = args[i + 1].parse::<u32>().ok();
                 i += 1;
@@ -87,9 +107,13 @@ fn parse_args() -> CliArgs {
         i += 1;
     }
 
-    if state_file.is_none() {
-        if let Some(plugin_data) = std::env::var_os("PLUGIN_DATA") {
-            state_file = Some(PathBuf::from(plugin_data).join("state.json"));
+    if let Some(plugin_data) = std::env::var_os("PLUGIN_DATA") {
+        let base = PathBuf::from(plugin_data);
+        if state_file.is_none() {
+            state_file = Some(base.join("state.json"));
+        }
+        if config_file.is_none() {
+            config_file = Some(base.join("config.json"));
         }
     }
 
@@ -97,6 +121,7 @@ fn parse_args() -> CliArgs {
     CliArgs {
         assets_dir: resolved_assets,
         state_file,
+        config_file,
         parent_pid,
         standalone_demo,
     }
@@ -130,14 +155,15 @@ fn mime_for(path: &Path) -> &'static str {
     }
 }
 
-fn emit_state(app: &tauri::AppHandle, ctrl: &SharedControl) {
-    let payload = PetStatePayload {
-        mode: ctrl.mode.clone(),
-        theme: ctrl.theme.clone(),
-        scale: ctrl.scale,
-        manual: !ctrl.auto_follow_hooks,
-    };
-    let _ = app.emit("pet://state", payload);
+fn read_config(path: &Option<PathBuf>) -> UserConfigFile {
+    if let Some(ref p) = path {
+        if let Ok(raw) = fs::read_to_string(p) {
+            if let Ok(cfg) = serde_json::from_str::<UserConfigFile>(&raw) {
+                return cfg;
+            }
+        }
+    }
+    UserConfigFile::default()
 }
 
 #[tauri::command]
@@ -149,13 +175,14 @@ fn main() {
     let cli = parse_args();
     let assets_root = cli.assets_dir.clone();
     let state_file = cli.state_file.clone();
+    let config_file = cli.config_file.clone();
     let parent_pid = cli.parent_pid;
     let standalone_demo = cli.standalone_demo;
-    let control = Arc::new(Mutex::new(SharedControl::default()));
 
     eprintln!(
-        "[starlight-pet] booting v2.0.0 assets={} state={:?} parent_pid={:?}",
+        "[starlight-pet] booting v2.0.0 (trayless) assets={} config={:?} state={:?} parent_pid={:?}",
         assets_root.display(),
+        config_file,
         state_file,
         parent_pid
     );
@@ -173,7 +200,6 @@ fn main() {
                     .unwrap();
             }
             let raw_path = request.uri().path().trim_start_matches('/');
-            // Prevent path traversal; only allow single-segment filenames inside assets/pet-hd
             let safe_name = Path::new(raw_path).file_name();
             if let Some(name) = safe_name {
                 let target = assets_root.join(name);
@@ -203,103 +229,14 @@ fn main() {
             let handle = app.handle().clone();
             let window = app.get_webview_window("pet").expect("missing pet window");
 
-            // 100% click-through & non-activating overlay
+            // 100% click-through & non-activating overlay (zero system tray icon)
             let _ = window.set_ignore_cursor_events(true);
             #[cfg(windows)]
             if let Ok(hwnd) = window.hwnd() {
                 tracker::platform::apply_overlay_ex_style(hwnd.0 as isize);
             }
 
-            // Build system tray menu
-            let m_auto = MenuItem::with_id(app, "mode_auto", "Auto (Follow AI Hooks)", true, None::<&str>)?;
-            let m_patrol = MenuItem::with_id(app, "mode_patrol", "Patrol (6-Scene Loop)", true, None::<&str>)?;
-            let m_work = MenuItem::with_id(app, "mode_working", "Working (Laptop Typing)", true, None::<&str>)?;
-            let m_rest = MenuItem::with_id(app, "mode_rest", "Rest (Stretch & Nap)", true, None::<&str>)?;
-            let sep1 = PredefinedMenuItem::separator(app)?;
-            let m_dark = MenuItem::with_id(app, "theme_dark", "Glow: Dark Indigo", true, None::<&str>)?;
-            let m_light = MenuItem::with_id(app, "theme_light", "Glow: Light Lavender", true, None::<&str>)?;
-            let sep2 = PredefinedMenuItem::separator(app)?;
-            let m_s80 = MenuItem::with_id(app, "scale_80", "Size: 80%", true, None::<&str>)?;
-            let m_s100 = MenuItem::with_id(app, "scale_100", "Size: 100%", true, None::<&str>)?;
-            let m_s125 = MenuItem::with_id(app, "scale_125", "Size: 125%", true, None::<&str>)?;
-            let m_up = MenuItem::with_id(app, "nudge_up", "Nudge Up (-12px)", true, None::<&str>)?;
-            let m_down = MenuItem::with_id(app, "nudge_down", "Nudge Down (+12px)", true, None::<&str>)?;
-            let m_left = MenuItem::with_id(app, "nudge_left", "Nudge Left (-24px)", true, None::<&str>)?;
-            let m_right = MenuItem::with_id(app, "nudge_right", "Nudge Right (+24px)", true, None::<&str>)?;
-            let m_reset = MenuItem::with_id(app, "nudge_reset", "Reset Position", true, None::<&str>)?;
-            let sep3 = PredefinedMenuItem::separator(app)?;
-            let m_toggle = MenuItem::with_id(app, "toggle_vis", "Show / Hide Pet", true, None::<&str>)?;
-            let m_quit = MenuItem::with_id(app, "quit", "Quit Gemini Starlight Pet", true, None::<&str>)?;
-
-            let menu = Menu::with_items(
-                app,
-                &[
-                    &m_auto, &m_patrol, &m_work, &m_rest, &sep1,
-                    &m_dark, &m_light, &sep2,
-                    &m_s80, &m_s100, &m_s125, &m_up, &m_down, &m_left, &m_right, &m_reset, &sep3,
-                    &m_toggle, &m_quit,
-                ],
-            )?;
-
-            let tray_ctrl = control.clone();
-            let tray_win = window.clone();
-            let mut tray_builder = TrayIconBuilder::new()
-                .menu(&menu)
-                .tooltip("Gemini Starlight · HD Companion");
-            if let Some(icon) = app.default_window_icon().cloned() {
-                tray_builder = tray_builder.icon(icon);
-            }
-            tray_builder
-                .on_menu_event(move |app, event| {
-                    let id = event.id.as_ref();
-                    if id == "quit" {
-                        app.exit(0);
-                        return;
-                    }
-                    let mut c = tray_ctrl.lock().unwrap();
-                    match id {
-                        "mode_auto" => {
-                            c.auto_follow_hooks = true;
-                            c.mode = "patrol".into();
-                        }
-                        "mode_patrol" => {
-                            c.auto_follow_hooks = false;
-                            c.mode = "patrol".into();
-                        }
-                        "mode_working" => {
-                            c.auto_follow_hooks = false;
-                            c.mode = "working".into();
-                        }
-                        "mode_rest" => {
-                            c.auto_follow_hooks = false;
-                            c.mode = "rest".into();
-                        }
-                        "theme_dark" => c.theme = "dark".into(),
-                        "theme_light" => c.theme = "light".into(),
-                        "scale_80" => c.scale = 0.80,
-                        "scale_100" => c.scale = 1.00,
-                        "scale_125" => c.scale = 1.25,
-                        "nudge_up" => c.nudge_y -= 12,
-                        "nudge_down" => c.nudge_y += 12,
-                        "nudge_left" => c.nudge_x -= 24,
-                        "nudge_right" => c.nudge_x += 24,
-                        "nudge_reset" => {
-                            c.nudge_x = 0;
-                            c.nudge_y = 0;
-                        }
-                        "toggle_vis" => {
-                            c.visible = !c.visible;
-                            if !c.visible {
-                                let _ = tray_win.hide();
-                            }
-                        }
-                        _ => {}
-                    }
-                    emit_state(app, &c);
-                })
-                .build(app)?;
-
-            // Sidecar clean shutdown when parent launcher process exits
+            // Clean shutdown when parent sidecar launcher exits
             if let Some(ppid) = parent_pid {
                 let exit_handle = handle.clone();
                 std::thread::spawn(move || {
@@ -309,35 +246,40 @@ fn main() {
                 });
             }
 
-            // Main tracker + proximity fade + Hook state.json watcher loop
-            let bg_ctrl = control.clone();
+            // Main tracker + occlusion + live config.json + Hook state.json loop
             let bg_win = window.clone();
             let bg_handle = handle.clone();
             std::thread::spawn(move || {
                 let mut tracker = tracker::platform::Tracker::new();
-                let mut last_rect: Option<(i32, i32, u32, u32)> = None;
-                let mut is_shown = false;
+                let mut cfg = read_config(&config_file);
+                let mut last_cfg_mtime: Option<SystemTime> = config_file
+                    .as_ref()
+                    .and_then(|p| fs::metadata(p).ok()?.modified().ok());
                 let mut last_state_mtime: Option<SystemTime> = None;
                 let mut last_hook_event = Instant::now();
-                let mut last_hook_mode = String::from("patrol");
+                let mut hook_mode = String::from("patrol");
+                let mut last_emitted: Option<PetStatePayload> = None;
+                let mut last_rect: Option<(i32, i32, u32, u32)> = None;
+                let mut is_shown = false;
 
-                // Give the webview a brief moment to boot before first state emit
+                // Wait briefly for WebView2 JS listener before initial state emit
                 std::thread::sleep(Duration::from_millis(350));
-                {
-                    let c = bg_ctrl.lock().unwrap();
-                    emit_state(&bg_handle, &c);
-                }
 
                 loop {
-                    std::thread::sleep(Duration::from_millis(75));
+                    // 1. Hot-reload plugin UI settings from config.json
+                    if let Some(ref cf) = config_file {
+                        if let Ok(meta) = fs::metadata(cf) {
+                            if let Ok(mtime) = meta.modified() {
+                                if last_cfg_mtime != Some(mtime) {
+                                    last_cfg_mtime = Some(mtime);
+                                    cfg = read_config(&config_file);
+                                }
+                            }
+                        }
+                    }
 
-                    let (want_visible, auto_hooks, scale, nudge_x, nudge_y) = {
-                        let c = bg_ctrl.lock().unwrap();
-                        (c.visible, c.auto_follow_hooks, c.scale, c.nudge_x, c.nudge_y)
-                    };
-
-                    // 1. Poll Hook state.json if auto-following
-                    if auto_hooks {
+                    // 2. Poll Hook state.json when auto-following AI Hooks
+                    if cfg.auto_follow_hooks {
                         if let Some(ref sf) = state_file {
                             if let Ok(meta) = fs::metadata(sf) {
                                 if let Ok(mtime) = meta.modified() {
@@ -347,12 +289,7 @@ fn main() {
                                             if let Ok(parsed) = serde_json::from_str::<HookStateFile>(&raw) {
                                                 if let Some(st) = parsed.state {
                                                     last_hook_event = Instant::now();
-                                                    if st != last_hook_mode {
-                                                        last_hook_mode = st.clone();
-                                                        let mut c = bg_ctrl.lock().unwrap();
-                                                        c.mode = st;
-                                                        emit_state(&bg_handle, &c);
-                                                    }
+                                                    hook_mode = st;
                                                 }
                                             }
                                         }
@@ -361,17 +298,33 @@ fn main() {
                             }
                         }
 
-                        // Return gracefully to patrol after prolonged idle in non-patrol mode
-                        if last_hook_mode == "working" && last_hook_event.elapsed() > Duration::from_secs(45) {
-                            last_hook_mode = "patrol".into();
-                            let mut c = bg_ctrl.lock().unwrap();
-                            c.mode = "patrol".into();
-                            emit_state(&bg_handle, &c);
+                        if hook_mode == "working" && last_hook_event.elapsed() > Duration::from_secs(45) {
+                            hook_mode = "patrol".into();
                         }
                     }
 
-                    // 2. Track Antigravity window / composer rim
-                    let anchor = if standalone_demo {
+                    let active_mode = if cfg.auto_follow_hooks {
+                        hook_mode.clone()
+                    } else {
+                        cfg.mode.clone()
+                    };
+
+                    let payload = PetStatePayload {
+                        mode: active_mode,
+                        theme: cfg.theme.clone(),
+                        scale: cfg.scale.clamp(0.65, 1.5),
+                        manual: !cfg.auto_follow_hooks,
+                    };
+                    if last_emitted.as_ref() != Some(&payload) {
+                        let _ = bg_handle.emit("pet://state", &payload);
+                        last_emitted = Some(payload);
+                    }
+
+                    // 3. Edition & visibility gate: hide overlay cleanly in Pure-Static Lite mode
+                    let want_visible = cfg.visible && cfg.edition != "lite";
+                    let anchor = if !want_visible {
+                        None
+                    } else if standalone_demo {
                         Some(tracker::AnchorRect {
                             hwnd: 0,
                             x: 320,
@@ -383,23 +336,23 @@ fn main() {
                         tracker.find_anchor()
                     };
 
-                    if !want_visible || anchor.is_none() {
+                    if anchor.is_none() {
                         if is_shown {
                             let _ = bg_win.hide();
                             is_shown = false;
                         }
+                        std::thread::sleep(Duration::from_millis(75));
                         continue;
                     }
 
                     let anchor = anchor.unwrap();
                     let dpi = bg_win.scale_factor().unwrap_or(1.0);
-                    let h_px = ((STAGE_HEIGHT_LOGICAL * scale.max(0.6) * dpi).round() as i32).max(120);
+                    let h_px = ((STAGE_HEIGHT_LOGICAL * cfg.scale.clamp(0.65, 1.5) * dpi).round() as i32).max(120);
                     let w_px = anchor.width.clamp(320, (960.0 * dpi) as i32);
-                    let x_px = anchor.x + nudge_x;
-                    // Anchor shoes flush onto the composer top rim (+4px micro overlap)
-                    let y_px = anchor.rim_y - h_px + nudge_y + (4.0 * dpi) as i32;
+                    let x_px = anchor.x + cfg.nudge_x;
+                    let y_px = anchor.rim_y - h_px + cfg.nudge_y + (4.0 * dpi) as i32;
 
-                    // Hide automatically whenever another visible window covers the pet above Antigravity
+                    // 4. Auto-hide whenever another visible window covers the pet above Antigravity
                     if !standalone_demo
                         && tracker::platform::is_occluded_above(
                             anchor.hwnd,
@@ -413,6 +366,7 @@ fn main() {
                             let _ = bg_win.hide();
                             is_shown = false;
                         }
+                        std::thread::sleep(Duration::from_millis(75));
                         continue;
                     }
 
@@ -435,6 +389,8 @@ fn main() {
                         );
                         is_shown = true;
                     }
+
+                    std::thread::sleep(Duration::from_millis(75));
                 }
             });
 
